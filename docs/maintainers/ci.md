@@ -1,6 +1,6 @@
 # CI for this repository (maintainers)
 
-**Bottom line:** since 20 Dec 2026 the three workflows in `.github/workflows/` run only when a maintainer starts
+**Bottom line:** since 20 Dec 2026 the workflows in `.github/workflows/` run only when a maintainer starts
 them by hand. Nothing runs on a push, a pull request, a tag or a schedule, so nothing uses Actions minutes unasked.
 Start a run from the Actions tab, or turn the automatic triggers back on as below.
 
@@ -12,6 +12,7 @@ Actions tab → pick the workflow → **Run workflow** → choose the branch (or
 |---|---|---|
 | `ci` | manifest check, `aidlc try`, full self-test | `matrix` off: Linux, Python 3.13 only. On: Linux, macOS and Windows × Python 3.9 and 3.13. `os`: limit the matrix, for example `["windows-latest"]` |
 | `agent-flags` | installs the agent CLIs and runs `./aidlc harness flags` | none |
+| `codeql` | CodeQL code scanning (Python and workflow files, security-extended queries); results under Security → Code scanning | none |
 | `release` | on a `v*` tag only: VERSION check, self-test, zip, checksums, file list, draft release | pick the tag; on a branch it stops at the VERSION check |
 
 From a terminal: `gh workflow run ci --ref <branch> -f matrix=true -f os='["windows-latest"]'`.
@@ -23,6 +24,7 @@ Each file has its original triggers as comments under `on:`. Remove the `#` from
 - `ci.yml`: `pull_request:` (Linux on every pull request) and `push: branches: [main]` (full matrix on main).
 - `agent-flags.yml`: the weekly `schedule:` (Mondays 06:17 UTC).
 - `release.yml`: `push: tags: ["v*"]` (a draft release for each pushed tag).
+- `codeql.yml`: `push` to main, `pull_request` and a weekly `schedule` (Mondays 04:23 UTC).
 
 ## Minutes
 
