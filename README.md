@@ -141,7 +141,7 @@ in [FEATURES.md](FEATURES.md).
 | Live builds through adapters | **not run**: needs your account and key |
 | Model providers | wire formats tested against a local mock only; **no live call** |
 | macOS, Python 3.9 | full self-test passed on GitHub's runners (macOS 3.9 and 3.13, Linux 3.9), 20 Dec 2026 |
-| Windows | `./aidlc try` passed on GitHub's runners (3.9 and 3.13); the full self-test has **not completed** there yet |
+| Windows | `./aidlc try` passes; the full self-test passes **198 of 214** on Python 3.9 and 3.13 (21 Dec 2026). The 16 failures (symlinks, sandbox probes, the headless-agent path) are [BL-001](backlog/BL-001-windows-full-self-test-passes.md) |
 | `get.ps1` | written, **not run** |
 | Root workflows | `ci` runs on every pull request (Linux) and every push to main (Linux, macOS, Windows); CodeQL on pull requests, main and weekly ([CI](docs/maintainers/ci.md)) |
 | Real projects | one pilot on an older version (3.4); v4 has not run on a real backlog yet |
