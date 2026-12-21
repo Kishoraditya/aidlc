@@ -1,0 +1,45 @@
+# CodeQL code scanning, advanced setup (this file, not GitHub's "default setup": turn default setup off if it is on).
+# Scans the kit's Python and these workflow files with the security-extended query suite and uploads results to
+# Security → Code scanning. Free on public repositories.
+name: codeql
+# Paused like the other workflows: runs only when started by hand (Actions tab > Run workflow). To run it
+# automatically, restore the commented lines below (see docs/maintainers/ci.md).
+on:
+  # push:
+  #   branches: [main]
+  # pull_request:
+  # schedule:
+  #   - cron: "23 4 * * 1"   # Mondays 04:23 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  analyze:
+    name: analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, actions]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+          config: |
+            paths-ignore:
+              - releases
+              - aidlc-kit/.aidlc/tests
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}
