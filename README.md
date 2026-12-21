@@ -140,8 +140,8 @@ in [FEATURES.md](FEATURES.md).
 | Agent adapter flags | checked against `--help` of Claude Code 2.1.353, Codex CLI 0.179.0, Gemini CLI 0.74.1, OpenCode 1.19.6, Amp and mini-SWE-agent 3.1.0 (no model call) |
 | Live builds through adapters | **not run**: needs your account and key |
 | Model providers | wire formats tested against a local mock only; **no live call** |
-| macOS, Python 3.9 | full self-test passed on GitHub's runners (macOS 3.9 and 3.13, Linux 3.9), 20 Dec 2026 |
-| Windows | `./aidlc try` passes; the full self-test passes **198 of 214** on Python 3.9 and 3.13 (21 Dec 2026). The 16 failures (symlinks, sandbox probes, the headless-agent path) are [BL-001](backlog/BL-001-windows-full-self-test-passes.md) |
+| macOS, Python 3.9 | full self-test passed on GitHub's runners (macOS 3.9 and 3.13, Linux 3.9), 21 Dec 2026 |
+| Windows | full self-test passes (214 of 214) on GitHub's runners, Python 3.9 and 3.13, 21 Dec 2026; `get.ps1` still **not run** |
 | `get.ps1` | written, **not run** |
 | Root workflows | `ci` runs on every pull request (Linux) and every push to main (Linux, macOS, Windows); CodeQL on pull requests, main and weekly ([CI](docs/maintainers/ci.md)) |
 | Real projects | one pilot on an older version (3.4); v4 has not run on a real backlog yet |

@@ -36,6 +36,5 @@ on pull requests). Those come from the Advanced Security settings, not from thes
 
 - 20 Dec 2026 (private repository, PR #4): Linux (Python 3.13 and 3.9) and macOS (3.13 and 3.9) passed the full
   self-test. Windows (3.9 and 3.13) passed `./aidlc try`; the full self-test had not completed there.
-- 21 Dec 2026 (public repository, PR #4): Linux 3.9 and 3.13 passed; macOS 3.9 passed. Windows 3.9 and 3.13: 198 of
-  214 self-tests pass, the same 16 fail on both (backlog task BL-001), so `ci` on `main` stays red on Windows until
-  that is fixed.
+- 21 Dec 2026 (public repository): the full matrix passes. Linux, macOS and Windows, Python 3.9 and 3.13, 214 of 214
+  self-tests each. Windows needed the fixes in PR #5 (BL-001); its self-test takes about 35 minutes there.
