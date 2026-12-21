@@ -141,7 +141,7 @@ in [FEATURES.md](FEATURES.md).
 | Live builds through adapters | **not run**: needs your account and key |
 | Model providers | wire formats tested against a local mock only; **no live call** |
 | macOS, Python 3.9 | full self-test passed on GitHub's runners (macOS 3.9 and 3.13, Linux 3.9), 21 Dec 2026 |
-| Windows | full self-test passes (214 of 214) on GitHub's runners, Python 3.9 and 3.13, 21 Dec 2026; `get.ps1` still **not run** |
+| Windows | full self-test passes (214 of 214) on GitHub's runners, Python 3.9 and 3.13, 21 Dec 2026 (with PR #5) |
 | `get.ps1` | written, **not run** |
 | Root workflows | `ci` runs on every pull request (Linux) and every push to main (Linux, macOS, Windows); CodeQL on pull requests, main and weekly ([CI](docs/maintainers/ci.md)) |
 | Real projects | one pilot on an older version (3.4); v4 has not run on a real backlog yet |
