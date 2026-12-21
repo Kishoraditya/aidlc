@@ -153,7 +153,7 @@
   ".aidlc/evals/evidence-v3.5/sandbox-adversarial.json": "ee3407304c4658f99762b989978029d2dd8698da04f8b457fbd064e8c72d27d3",
   ".aidlc/evals/evidence-v3.5/selftest-pythons.json": "333bc9e8631fd2b80cffb2c21f9191af9c77e9591eca31a3f0510119e8ab66b5",
   ".aidlc/evals/evidence-v3.5/selftest.json": "6b905432985671b1f6b1698a3f621c4b42a7d85191439dc2abf8448484a3bba1",
-  ".aidlc/kit/history.json": "1f478a759f2d78f1f48875be5d7c9ced6074ff994fd059464ccd148250235a64",
+  ".aidlc/kit/history.json": "92b55e137cd93d0ef75a5d916b48e0a7e3612d11eb8bed0108327335ba9e2800",
   ".aidlc/plugins/README.md": "7c943f38e43d279574c018eedc0ca50fe134ff07dc0fd1c9ce44bde976fc3fba",
   ".aidlc/policy/capabilities.json": "cc511f88eccedcb1486cbaffe586bf3436a8ee172a477994e8edf0a36d59f28a",
   ".aidlc/policy/guard-rules.json": "2f0417e91718b51c479257a08d6de7ff0f2940e8d78560e41e67fe51f5d62f2b",
@@ -286,7 +286,7 @@
   ".aidlc/templates/threat-model.md": "1566c251d21c8a101199ad8c88c76979ff0c27d9c6ab980f9be4d3b10cf145f1",
   ".aidlc/templates/user-story.md": "28c7bc1f073539914572085a3af60c2aebf5a69dde101ce60f463f0d5d5f6fb0",
   ".aidlc/tests/test_collab.py": "d0a0aa52d12b423e48b0ea31bdf7ccf3808210a6ef0364a610cf108f338f0d37",
-  ".aidlc/tests/test_coverage.py": "8270a1de78e1f0d50f11d77ae4dbf8e85f067bd9d9209ad9fe03d54d96692c28",
+  ".aidlc/tests/test_coverage.py": "f9d1550d7e54d63f5289b5f0fd1626bf7e13a681928a59d6c0521e54560bab57",
   ".aidlc/tests/test_framework.py": "235eab63d0739e48e1e069a45a95c290732b9a1f37cbd452e38d0d37043aa35d",
   ".aidlc/tests/test_inception.py": "cc5a03abc83bf01f05b404e2230f855a54a186a6993bf714bc988f335391514f",
   ".aidlc/tests/test_infrastructure.py": "8bfc243f510208be0051fffd3bdc5eedb993eeb136a778b8c2635c44a7a25040",
@@ -337,6 +337,6 @@
   "install.sh": "70d933a296df1cd0d994a774fca5c4a4f3a9d8b6a421fba30c12ac0bb9d665c3"
  },
  "kit": "aidlc",
- "ts": "2026-12-21T11:33:56Z",
+ "ts": "2026-12-21T12:16:35Z",
  "version": "4.1.0"
 }

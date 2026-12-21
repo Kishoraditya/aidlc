@@ -223,7 +223,7 @@ class TestCoverage(unittest.TestCase):
         txt = rec.read_text()
         self.assertRegex(txt, r"(?i)source")
         self.assertRegex(txt, r"(?i)assumption|fact|confidence")
-        r = self.run_(f"./aidlc research check {rec.relative_to(d)}", check=False)
+        r = self.run_(f"./aidlc research check {rec.relative_to(d).as_posix()}", check=False)   # POSIX: the command runs in bash
         self.assertIn("research", r.stdout.lower())
         r1 = self.run_("./aidlc blocker TASK-0001 --log 'requests.exceptions.ConnectionError: Max retries exceeded'")
         r2 = self.run_("./aidlc blocker TASK-0001 --log 'requests.exceptions.ConnectionError: Max retries exceeded'")
