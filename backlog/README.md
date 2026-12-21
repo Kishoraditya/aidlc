@@ -11,12 +11,14 @@ says why these tasks come in this order.
 ## How to pick up a task
 
 1. Read the task file and [CONTRIBUTING.md](../CONTRIBUTING.md).
-2. Find the issue titled with the task id (for example `BL-004: …`), or open one. Comment that you're taking it.
-   If nobody has posted on a claimed task for 14 days, it's free again.
+2. Find the issue titled with the task id (for example `BL-004: …`); every task file has one, created and kept in
+   step by the `backlog-sync` workflow, and it shows on the [project board](../docs/maintainers/project-board.md).
+   Comment that you're taking it. If nobody has posted on a claimed task for 14 days, it's free again.
 3. Work on a branch named after the task: `bl-004-adapter-flags`.
-4. Open a pull request that names the task id, ticks each acceptance criterion it meets, and says what you couldn't
+4. Open a pull request that names the task id and says `Closes #<issue number>`, ticks each acceptance criterion it meets, and says what you couldn't
    test.
-5. A maintainer reviews. When it merges, set `status: done` in the task file in the same pull request.
+5. A maintainer reviews. Set `status: done` in the task file in the same pull request; when it merges, the issue
+   closes and the task moves to Done on the board.
 
 ## For AI agents
 
@@ -59,5 +61,5 @@ which one, and never edit approval, ledger or policy code to make a check pass.
 
 ## Proposing a new task
 
-Open a feature request with the problem first. Once a maintainer agrees, add a file here with the next free id,
-copying the fields from any task above. Keep each task small enough for one pull request.
+Open a **Planned task** issue (or a feature request) with the problem first. Once a maintainer agrees, add a file
+here with the next free id, copying the fields from any task above. Keep each task small enough for one pull request.

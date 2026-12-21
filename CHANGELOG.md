@@ -6,6 +6,10 @@ Repository-level changes (docs, community files, workflows) are listed here.
 
 ## [Unreleased]
 
+### Added
+- Project board support: the `backlog-sync` workflow keeps one issue per backlog task and the labels in
+  `.github/labels.yml` in step; a Planned task issue form; setup steps in `docs/maintainers/project-board.md`.
+
 ### Changed
 - The wiki mirrors the docs, rebuilt by the `wiki` workflow on every docs change (edit `docs/`, not the wiki).
 - Dependabot keeps the pinned GitHub Actions current; code-of-conduct reports have an email contact.

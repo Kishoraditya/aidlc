@@ -70,6 +70,7 @@ SECTIONS: list[tuple[str, list[tuple[str, str]]]] = [
         ("docs/maintainers/releasing.md", "Maintainers-releasing"),
         ("docs/maintainers/publishing.md", "Maintainers-publishing"),
         ("docs/maintainers/ci.md", "Maintainers-CI"),
+        ("docs/maintainers/project-board.md", "Maintainers-project-board"),
     ]),
 ]
 PAGES = {src: name for _, items in SECTIONS for src, name in items}

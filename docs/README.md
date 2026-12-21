@@ -44,4 +44,4 @@ Pick the page for what you want to do. Every page opens with the point, then the
 | [Good first contributions](contributing/good-first-contributions.md) | small, well-defined tasks for newcomers, most of them reading and testing |
 | [Testing task list](contributing/testing-tasks.md) | scenarios S1 to S10 with pass conditions and a report template |
 | [Feedback](feedback.md) | where to say what worked and what did not |
-| [Maintainers: releasing](maintainers/releasing.md), [publishing](maintainers/publishing.md), [CI](maintainers/ci.md) | release steps, repository settings, running and re-enabling CI |
+| [Maintainers: releasing](maintainers/releasing.md), [publishing](maintainers/publishing.md), [CI](maintainers/ci.md), [project board](maintainers/project-board.md) | release steps, repository settings, running and re-enabling CI, how issues and tasks reach the board |

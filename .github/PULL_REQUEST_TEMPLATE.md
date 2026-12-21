@@ -25,4 +25,5 @@
 - [ ] Commits carry an `Assisted-by:` trailer.
 
 ## Backlog task
-<!-- e.g. Closes BL-004. Tick the task's acceptance criteria this change meets. -->
+<!-- e.g. BL-004, Closes #12 (the task's issue, so the board links them). Tick the task's acceptance criteria this
+     change meets, and set `status: done` in the task file if it is finished. -->
