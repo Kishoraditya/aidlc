@@ -18,6 +18,9 @@
 - name: task
   color: bfd4f2
   description: A proposed piece of planned work, before it becomes a backlog file
+- name: accepted
+  color: 0e8a16
+  description: A maintainer accepted this planned task; a bot pull request adds it to backlog/
 - name: backlog
   color: fbca04
   description: A task from backlog/, kept in step with its file

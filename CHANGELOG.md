@@ -7,8 +7,9 @@ Repository-level changes (docs, community files, workflows) are listed here.
 ## [Unreleased]
 
 ### Added
-- Project board support: the `backlog-sync` workflow keeps one issue per backlog task and the labels in
-  `.github/labels.yml` in step; a Planned task issue form; setup steps in `docs/maintainers/project-board.md`.
+- Project board support, both ways: `backlog-sync` keeps one issue per backlog task and the labels in
+  `.github/labels.yml` in step; `backlog-from-board` writes claims, finished work and accepted planned tasks back to
+  the task files in a pull request; a Planned task issue form; setup steps in `docs/maintainers/project-board.md`.
 
 ### Changed
 - The wiki mirrors the docs, rebuilt by the `wiki` workflow on every docs change (edit `docs/`, not the wiki).

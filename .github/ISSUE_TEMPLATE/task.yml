@@ -5,8 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Tasks that a maintainer accepts become a file in `backlog/`, and that file then gets its own `BL-0xx` issue
-        on the project board automatically. For a bug, use the bug report form; for a rough idea, start a discussion.
+        When a maintainer labels this issue `accepted`, a bot pull request turns it into a task file in `backlog/`
+        with the next free `BL-0xx` id, and this issue becomes that task's issue on the project board. For a bug, use
+        the bug report form; for a rough idea, start a discussion.
   - type: textarea
     id: why
     attributes:
@@ -32,6 +33,11 @@ body:
     id: files
     attributes:
       label: Likely files
+  - type: textarea
+    id: done
+    attributes:
+      label: How to show it's done
+      description: The evidence a reviewer will look for (a test, a report, a recording).
   - type: dropdown
     id: type
     attributes:

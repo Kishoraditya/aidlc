@@ -13,7 +13,8 @@ says why these tasks come in this order.
 1. Read the task file and [CONTRIBUTING.md](../CONTRIBUTING.md).
 2. Find the issue titled with the task id (for example `BL-004: …`); every task file has one, created and kept in
    step by the `backlog-sync` workflow, and it shows on the [project board](../docs/maintainers/project-board.md).
-   Comment that you're taking it. If nobody has posted on a claimed task for 14 days, it's free again.
+   Comment that you're taking it; a maintainer assigns you, and the file is marked `claimed` for you. If nobody has
+   posted on a claimed task for 14 days, it's free again.
 3. Work on a branch named after the task: `bl-004-adapter-flags`.
 4. Open a pull request that names the task id and says `Closes #<issue number>`, ticks each acceptance criterion it meets, and says what you couldn't
    test.
@@ -33,8 +34,9 @@ which one, and never edit approval, ledger or policy code to make a check pass.
 | `type` | `feature`, `test` (run something and report), `docs` or `chore` |
 | `size` | S: under a day. M: a few days. L: a week or more, open an issue to agree the design first |
 | `risk` | aidlc's own risk classes: XS, S, M, L, R. The same ones the kit uses for task contracts |
-| `status` | `open`, `claimed`, `done` |
+| `status` | `open`, `claimed`, `done` (kept in step with the issue: assigned means claimed, closed means done) |
 | `needs` | accounts, platforms or budget you need |
+| `issue` | optional: the issue number, when the task came from an accepted Planned task issue |
 
 ## Tasks
 
@@ -61,5 +63,5 @@ which one, and never edit approval, ledger or policy code to make a check pass.
 
 ## Proposing a new task
 
-Open a **Planned task** issue (or a feature request) with the problem first. Once a maintainer agrees, add a file
-here with the next free id, copying the fields from any task above. Keep each task small enough for one pull request.
+Open a **Planned task** issue with the problem first. When a maintainer labels it `accepted`, a bot pull request
+adds the file here with the next free id. You can also add a file by hand, copying the fields from any task above. Keep each task small enough for one pull request.

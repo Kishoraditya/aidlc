@@ -151,5 +151,116 @@ class Labels(unittest.TestCase):
         self.assertEqual(plan[0][1]["current_name"], "Bug")
 
 
+FORM = """### Why
+
+Agents lose track of long tasks.
+
+### Scope
+
+- **In:** a resume command
+- **Out:** UI
+
+### Acceptance criteria
+
+- When `aidlc resume` runs, it shall print the last step.
+
+### Likely files
+
+_No response_
+
+### How to show it's done
+
+_No response_
+
+### Type
+
+feature
+
+### Size
+
+S: under a day
+
+### Risk class (your guess; a maintainer confirms)
+
+not sure
+
+### What someone needs to do it
+
+none
+"""
+
+
+class IssuesToFiles(unittest.TestCase):
+    def test_status_follows_the_board(self):
+        t = task()
+        base = issue_for(t)
+        self.assertIsNone(sb.file_status_from_issue(t, base))
+        self.assertEqual(sb.file_status_from_issue(t, {**base, "assignees": [{"login": "a"}]}), "claimed")
+        self.assertEqual(sb.file_status_from_issue(task(status="claimed"), {**base, "assignees": []}), "open")
+        self.assertEqual(sb.file_status_from_issue(t, {**base, "state": "closed", "state_reason": "completed"}), "done")
+        self.assertIsNone(sb.file_status_from_issue(t, {**base, "state": "closed", "state_reason": "not_planned"}))
+        self.assertEqual(sb.file_status_from_issue(task(status="done"), base), "open")
+        self.assertIsNone(sb.file_status_from_issue(task(status="done"), {**base, "state": "closed"}))
+
+    def test_set_front_matter_replaces_or_adds(self):
+        self.assertIn("status: done", sb.set_front_matter(TASK, "status", "done"))
+        self.assertNotIn("status: open", sb.set_front_matter(TASK, "status", "done"))
+        added = sb.set_front_matter(TASK, "issue", "12")
+        self.assertEqual(sb.parse_task(added, "x.md").issue, 12)
+
+    def test_accepted_proposal_becomes_a_task_file_in_the_same_format(self):
+        issue = {"number": 31, "title": "Task: Resume a stopped task", "body": FORM, "state": "open",
+                 "labels": [{"name": "task"}, {"name": "accepted"}]}
+        path, text = sb.proposal_to_file(issue, "BL-019")
+        self.assertEqual(path, "backlog/BL-019-resume-a-stopped-task.md")
+        t = sb.parse_task(text, path)
+        self.assertEqual((t.id, t.title, t.type, t.size, t.risk, t.status, t.issue),
+                         ("BL-019", "Resume a stopped task", "feature", "S", "M", "open", 31))
+        self.assertEqual(t.labels, ["enhancement"])
+        self.assertEqual(list(t.sections), ["Why", "Scope", "Likely files", "Acceptance criteria",
+                                            "How to show it's done", "Before you start"])
+        self.assertIn("it shall print", t.sections["Acceptance criteria"])
+        self.assertNotIn("No response", text)
+
+    def test_the_proposal_issue_becomes_the_task_issue(self):
+        _, text = sb.proposal_to_file({"number": 31, "title": "Resume", "body": FORM}, "BL-019")
+        t = sb.parse_task(text, "backlog/BL-019-resume.md")
+        proposal = {"number": 31, "title": "Resume", "body": FORM, "state": "open", "labels": [{"name": "task"}]}
+        self.assertIs(sb.find_issue("BL-019", [proposal], t.issue), proposal)
+        (kind, patch), = sb.plan_issue(t, proposal, REPO)
+        self.assertEqual(kind, "update")
+        self.assertEqual(patch["title"], "BL-019: Resume")
+        self.assertIn("task", patch["labels"])
+
+    def test_readme_table_is_rebuilt_from_files_unchanged_today(self):
+        tasks = sb.load_tasks(ROOT)
+        text = (ROOT / "backlog/README.md").read_text()
+        self.assertEqual(sb.update_readme(text, tasks), text)
+
+    def test_plan_files_end_to_end(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "backlog").mkdir()
+            (root / "backlog/BL-042-do-the-thing.md").write_text(TASK)
+            (root / "backlog/README.md").write_text("# B\n\n## Tasks\n\n| old |\n|---|\n\n## After\n")
+            tasks = sb.load_tasks(root)
+            closed = {**issue_for(tasks[0]), "state": "closed", "state_reason": "completed"}
+            proposal = {"number": 50, "title": "Resume", "body": FORM, "state": "open",
+                        "labels": [{"name": "task"}, {"name": "accepted"}]}
+            not_accepted = {**proposal, "number": 51, "labels": [{"name": "task"}]}
+            changes = sb.plan_files(tasks, [closed, proposal, not_accepted], root)
+            self.assertEqual(sorted(changes), ["backlog/BL-042-do-the-thing.md", "backlog/BL-043-resume.md",
+                                               "backlog/README.md"])
+            self.assertIn("status: done", changes["backlog/BL-042-do-the-thing.md"])
+            self.assertIn("| [BL-042](BL-042-do-the-thing.md) | Do the thing (done) |", changes["backlog/README.md"])
+            self.assertIn("[BL-043](BL-043-resume.md)", changes["backlog/README.md"])
+            self.assertTrue(changes["backlog/README.md"].endswith("## After\n"))
+            # once the new file exists, the same proposal makes no second file
+            (root / "backlog/BL-043-resume.md").write_text(changes["backlog/BL-043-resume.md"])
+            again = sb.plan_files(sb.load_tasks(root), [proposal], root)
+            self.assertNotIn("backlog/BL-044-resume.md", again)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2,6 +2,7 @@
 # repository, so planned work shows on the project board next to bug reports and pull requests.
 # The task file is the source of truth; scripts/sync_backlog.py says exactly what it changes (it never deletes).
 # Pull requests that touch these files get the tests and a dry run (a printed plan, no writes).
+# The other direction (board -> files) is .github/workflows/backlog-from-board.yml.
 # How the board picks the issues up: docs/maintainers/project-board.md.
 name: backlog-sync
 on:
@@ -19,6 +20,7 @@ on:
       - "scripts/sync_backlog.py"
       - "scripts/tests/**"
       - ".github/workflows/backlog-sync.yml"
+      - ".github/workflows/backlog-from-board.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,6 +44,7 @@ jobs:
         run: |
           python3 scripts/sync_backlog.py labels --dry-run
           python3 scripts/sync_backlog.py issues --dry-run
+          python3 scripts/sync_backlog.py files --dry-run
   sync:
     needs: check
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

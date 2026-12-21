@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""sync_backlog.py: keep GitHub labels and one issue per backlog task in step with the repository.
+"""sync_backlog.py: keep the backlog task files, their GitHub issues and the labels in step, both ways.
 
 Why: the backlog lives in `backlog/BL-*.md`, where tasks are planned and reviewed in pull requests. The project board
 on GitHub shows issues and pull requests, not files. This script gives every task file one issue, so planned work
@@ -8,9 +8,14 @@ The file stays the source of truth: never edit a synced issue's body by hand, ed
 
 What it does:
   labels   creates or updates every label in `.github/labels.yml`. It never deletes a label.
-  issues   for each task file: creates the issue `BL-0xx: <title>` if none exists (open or closed), keeps its title,
-           body and backlog labels in step, and closes it as completed when `status: done`. It never reopens an
-           issue and never removes a label a person added; it only swaps old `size:` and `risk:` labels.
+  issues   files -> issues. For each task file: creates the issue `BL-0xx: <title>` if none exists (open or closed),
+           keeps its title, body and backlog labels in step, and closes it as completed when `status: done`. It
+           never reopens an issue and never removes a label a person added; it only swaps old `size:` and `risk:`.
+  files    issues -> files, written to the working tree only (the workflow puts them in a pull request for a person
+           to merge). It sets `status:` from the board: an assignee means `claimed`, none means `open`, closed as
+           completed means `done`, reopened means `open` again. A "Planned task" issue labelled `accepted` becomes a
+           new task file with the next free id, in the same format, and that issue becomes the task's issue
+           (`issue:` in the front matter). It also rebuilds the task table in `backlog/README.md`.
 
 Limits: the YAML in `.github/labels.yml` and in task front matter is a small fixed subset (see the parsers below),
 because `scripts/` is stdlib only. It does not touch the project board itself: GitHub's built-in project workflows
@@ -19,6 +24,7 @@ add the issues to the board (docs/maintainers/project-board.md).
 Usage (the workflow .github/workflows/backlog-sync.yml runs it on main):
   GITHUB_TOKEN=... python3 scripts/sync_backlog.py labels [--dry-run]
   GITHUB_TOKEN=... python3 scripts/sync_backlog.py issues [--dry-run]
+  python3 scripts/sync_backlog.py files [--dry-run]       (workflow: .github/workflows/backlog-from-board.yml)
 """
 from __future__ import annotations
 
@@ -56,6 +62,7 @@ class Task:
     needs: str
     path: str
     sections: dict[str, str] = field(default_factory=dict)
+    issue: int | None = None
 
     @property
     def issue_title(self) -> str:
@@ -135,6 +142,7 @@ def parse_task(text: str, path: str) -> Task:
         needs=_scalar(meta.get("needs", "")),
         path=path,
         sections={k: v.strip() for k, v in sections.items()},
+        issue=int(_scalar(meta["issue"])) if _scalar(meta.get("issue", "")).isdigit() else None,
     )
 
 
@@ -205,8 +213,13 @@ def issue_body(task: Task, repo: str, branch: str = "main") -> str:
     return "\n".join(parts).strip() + "\n"
 
 
-def find_issue(task_id: str, issues: list[dict]) -> dict | None:
-    """The issue for a task: one carrying its marker first, else the oldest titled with its id."""
+def find_issue(task_id: str, issues: list[dict], number: int | None = None) -> dict | None:
+    """The issue for a task: the one its file names (`issue:`), then one carrying its marker, else the oldest titled
+    with its id."""
+    if number is not None:
+        named = [i for i in issues if i.get("number") == number]
+        if named:
+            return named[0]
     marker = MARKER.format(id=task_id)
     by_marker = [i for i in issues if marker in (i.get("body") or "")]
     if by_marker:
@@ -255,6 +268,157 @@ def plan_labels(wanted: list[dict[str, str]], existing: list[dict]) -> list[tupl
         elif (have.get("color", "").lower(), have.get("description") or "") != (lab["color"], lab["description"]):
             actions.append(("update", {**lab, "current_name": have["name"]}))
     return actions
+
+
+# --------------------------------------------------------------------------- issues -> files
+
+NO_RESPONSE = "_No response_"
+TYPE_LABELS = {"feature": ["enhancement"], "test": ["test-report"], "docs": ["docs"], "chore": []}
+BEFORE_YOU_START = ("Read [the backlog guide](README.md) and [CONTRIBUTING.md](../CONTRIBUTING.md). Comment on the "
+                    "matching issue, or open\none titled `{id}: {title}`, so nobody duplicates the work.")
+
+
+def file_status_from_issue(task: Task, issue: dict | None) -> str | None:
+    """The status the board says the file should have, or None when the file is already right."""
+    if issue is None:
+        return None
+    if issue.get("state") == "closed":
+        if issue.get("state_reason") in (None, "completed") and task.status != "done":
+            return "done"
+        return None
+    if task.status == "done":
+        return "open"  # a person reopened a finished task's issue
+    wanted = "claimed" if issue.get("assignees") else "open"
+    return wanted if wanted != task.status else None
+
+
+def set_front_matter(text: str, key: str, value: str) -> str:
+    """Set `key: value` in a task file's front matter, adding the key before the closing `---` if it is missing."""
+    lines = text.split("\n")
+    end = lines.index("---", 1)
+    for n in range(1, end):
+        if lines[n].split(":", 1)[0].strip() == key:
+            lines[n] = f"{key}: {value}"
+            return "\n".join(lines)
+    lines.insert(end, f"{key}: {value}")
+    return "\n".join(lines)
+
+
+def parse_form(body: str) -> dict[str, str]:
+    """Read an issue-form body: `### Label` headings, each followed by its answer."""
+    fields: dict[str, str] = {}
+    current = None
+    for line in (body or "").replace("\r\n", "\n").split("\n"):
+        if line.startswith("### "):
+            current = line[4:].strip()
+            fields[current] = ""
+        elif current is not None:
+            fields[current] += line + "\n"
+    return {k: ("" if v.strip() == NO_RESPONSE else v.strip()) for k, v in fields.items()}
+
+
+def _form(fields: dict[str, str], prefix: str) -> str:
+    for key, value in fields.items():
+        if key.lower().startswith(prefix.lower()):
+            return value
+    return ""
+
+
+def slugify(title: str, limit: int = 48) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+    return slug[:limit].strip("-") or "task"
+
+
+def proposal_to_file(issue: dict, task_id: str) -> tuple[str, str]:
+    """Turn an accepted "Planned task" issue into a task file in the backlog's own format."""
+    fields = parse_form(issue.get("body") or "")
+    title = re.sub(r"^(task|planned task)\s*:\s*", "", (issue.get("title") or "").strip(), flags=re.I) or "Untitled"
+    kind = (_form(fields, "Type") or "feature").split()[0].lower()
+    size = (_form(fields, "Size") or "M").split(":")[0].strip()
+    risk = _form(fields, "Risk").strip()
+    if risk not in ("XS", "S", "M", "L", "R"):
+        risk = "M"  # unsure: agents take only XS and S, so a maintainer confirms first
+    labels = TYPE_LABELS.get(kind, [])
+    needs = _form(fields, "What someone needs") or "none"
+    header = [
+        "---",
+        f"id: {task_id}",
+        f"title: {title}",
+        f"type: {kind}",
+        f"size: {size}",
+        f"risk: {risk}",
+        "status: open",
+        f"labels: [{', '.join(labels)}]",
+        f"needs: {needs}",
+        f"issue: {issue['number']}",
+        "---",
+        "",
+        f"# {task_id}: {title}",
+    ]
+    sections = [
+        ("Why", _form(fields, "Why")),
+        ("Scope", _form(fields, "Scope")),
+        ("Likely files", _form(fields, "Likely files") or "To be found."),
+        ("Acceptance criteria", _form(fields, "Acceptance criteria")),
+        ("How to show it's done", _form(fields, "How to show") or "A pull request that meets each criterion above."),
+        ("Before you start", BEFORE_YOU_START.format(id=task_id, title=title)),
+    ]
+    body = "\n".join(header)
+    for heading, text in sections:
+        body += f"\n\n## {heading}\n{text.strip()}"
+    return f"backlog/{task_id}-{slugify(title)}.md", body + "\n"
+
+
+def render_table(tasks: list[Task]) -> str:
+    rows = ["| Id | Task | Type | Size | Risk | You need |", "|---|---|---|---|---|---|"]
+    for t in sorted(tasks, key=lambda x: x.id):
+        name = t.path.rsplit("/", 1)[-1]
+        title = t.title + (" (done)" if t.done else "")
+        rows.append(f"| [{t.id}]({name}) | {title} | {t.type} | {t.size} | {t.risk} | {t.needs} |")
+    return "\n".join(rows)
+
+
+def update_readme(text: str, tasks: list[Task]) -> str:
+    """Replace the table under `## Tasks` in backlog/README.md with one built from the task files."""
+    lines = text.split("\n")
+    start = lines.index("## Tasks")
+    first = next(n for n in range(start + 1, len(lines)) if lines[n].startswith("|"))
+    last = first
+    while last + 1 < len(lines) and lines[last + 1].startswith("|"):
+        last += 1
+    return "\n".join(lines[:first] + render_table(tasks).split("\n") + lines[last + 1:])
+
+
+def plan_files(tasks: list[Task], issues: list[dict], root: Path) -> dict[str, str]:
+    """Every file under root that should change, as path -> new text."""
+    changes: dict[str, str] = {}
+    for task in tasks:
+        status = file_status_from_issue(task, find_issue(task.id, issues, task.issue))
+        if status:
+            text = (root / task.path).read_text(encoding="utf-8")
+            changes[task.path] = set_front_matter(text, "status", status)
+    taken = {t.issue for t in tasks if t.issue}
+    next_num = max([int(t.id[3:]) for t in tasks] or [0]) + 1
+    accepted = [i for i in issues if i.get("state") == "open" and i["number"] not in taken
+                and {"task", "accepted"} <= {lab["name"] if isinstance(lab, dict) else lab for lab in i.get("labels", [])}
+                and not TITLE_RE.match(i.get("title") or "")]
+    new_tasks = []
+    for issue in sorted(accepted, key=lambda i: i["number"]):
+        task_id = f"BL-{next_num:03d}"
+        next_num += 1
+        path, text = proposal_to_file(issue, task_id)
+        changes[path] = text
+        new_tasks.append(parse_task(text, path))
+    current = []
+    for task in tasks:
+        current.append(parse_task(changes[task.path], task.path) if task.path in changes else task)
+    readme = root / "backlog" / "README.md"
+    if readme.exists():
+        old = readme.read_text(encoding="utf-8")
+        new = update_readme(old, current + new_tasks)
+        if new != old:
+            changes["backlog/README.md"] = new
+    return changes
 
 
 # --------------------------------------------------------------------------- GitHub
@@ -318,7 +482,7 @@ def run_issues(gh: GitHub, dry_run: bool) -> int:
     issues = [i for i in gh.paged("/issues?state=all") if "pull_request" not in i]
     changes = 0
     for task in tasks:
-        issue = find_issue(task.id, issues)
+        issue = find_issue(task.id, issues, task.issue)
         for kind, payload in plan_issue(task, issue, gh.repo):
             if kind == "note":
                 print(f"note: {payload['text']}")
@@ -340,18 +504,31 @@ def run_issues(gh: GitHub, dry_run: bool) -> int:
     return 0
 
 
+def run_files(gh: GitHub, dry_run: bool, root: Path = ROOT) -> int:
+    tasks = load_tasks(root)
+    issues = [i for i in gh.paged("/issues?state=all") if "pull_request" not in i]
+    changes = plan_files(tasks, issues, root)
+    for path, text in sorted(changes.items()):
+        print(f"{'would write' if dry_run else 'wrote'} {path}")
+        if not dry_run:
+            (root / path).write_text(text, encoding="utf-8")
+    print(f"files: {len(changes)} to change{' (dry run)' if dry_run else ''}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("what", choices=["labels", "issues"])
+    parser.add_argument("what", choices=["labels", "issues", "files"])
     parser.add_argument("--dry-run", action="store_true", help="print what would change; write nothing")
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", DEFAULT_REPO))
     args = parser.parse_args(argv)
     token = os.environ.get("GITHUB_TOKEN", "")
-    if not token and not args.dry_run:
+    if not token and not args.dry_run and args.what != "files":
         print("GITHUB_TOKEN is not set (use --dry-run to only print the plan)", file=sys.stderr)
         return 2
     gh = GitHub(args.repo, token)
-    return run_labels(gh, args.dry_run) if args.what == "labels" else run_issues(gh, args.dry_run)
+    runner = {"labels": run_labels, "issues": run_issues, "files": run_files}[args.what]
+    return runner(gh, args.dry_run)
 
 
 if __name__ == "__main__":
