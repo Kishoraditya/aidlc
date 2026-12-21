@@ -45,7 +45,7 @@ def register(path: str, kind: str, source: str = "", generator: str = "", quiet:
     p = (ROOT / path)
     if not p.exists():
         raise SystemExit(f"❌ {path} not found")
-    rel = str(p.resolve().relative_to(ROOT.resolve()))
+    rel = p.resolve().relative_to(ROOT.resolve()).as_posix()
     r = _reg()
     cur = r["fixtures"].get(rel, {"history": []})
     digest = sha256_file(p)
@@ -114,7 +114,7 @@ def synth(schema: str, rows: int = 25, seed: int = 7, out: str | None = None) ->
             lines.append(f"INSERT INTO {table} ({', '.join(c for c, _ in cols)}) VALUES ({', '.join(vals)});")
     outp.write_text("\n".join(lines) + "\n")
     register(outp.relative_to(ROOT).as_posix(), "synthetic", source=f"schema {schema}", generator=f"aidlc data synth --schema {schema} --rows {rows} --seed {seed}", quiet=True)
-    say(f"✅ {len(tables)} table(s) × {rows} rows → {outp.relative_to(ROOT)} (deterministic, seed {seed})")
+    say(f"✅ {len(tables)} table(s) × {rows} rows → {outp.relative_to(ROOT).as_posix()} (deterministic, seed {seed})")
     return outp
 
 

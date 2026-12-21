@@ -251,7 +251,7 @@ def onboard(mode: str = "status", link: str | None = None) -> None:
                 break
             f.write_text(txt)
     filled, total = onboard_completeness()
-    say(f"Enterprise context: {filled}/{total} answered ({(100 * filled // total) if total else 0}%) in {d.relative_to(ROOT)}")
+    say(f"Enterprise context: {filled}/{total} answered ({(100 * filled // total) if total else 0}%) in {d.relative_to(ROOT).as_posix()}")
     for f in files:
         t = f.read_text()
         tot = len(re.findall(r"^\s*A:", t, re.M))
@@ -689,7 +689,7 @@ def release(action: str, version: str, by: str = "", yes: bool = False) -> None:
         write_json(rdir / "provenance.json", prov)
         ok = not problems and score >= load_config()["release"]["min_readiness"]
         say(f"{'✅' if ok else '❌'} release {version}: readiness {score}/100, {len(tids)} tasks, problems: {problems or 'none'}")
-        say(f"   provenance + SBOM → {rdir.relative_to(ROOT)}. Next (human): `aidlc approve {version} --by human:<name>`")
+        say(f"   provenance + SBOM → {rdir.relative_to(ROOT).as_posix()}. Next (human): `aidlc approve {version} --by human:<name>`")
     elif action == "tag":
         ap = [json.loads(l) for l in (STATE / "approvals.jsonl").read_text().splitlines()] if (STATE / "approvals.jsonl").exists() else []
         if not any(a["target"] == version and a["status"] == "approved" for a in ap):

@@ -11,6 +11,7 @@ import fnmatch
 import json
 import os
 import re
+import shutil
 import smtplib
 import subprocess
 import threading
@@ -51,7 +52,7 @@ def owners_for(path: str, rules: list[tuple[str, list[str]]] | None = None) -> l
 
 
 def _gh(args: list[str]) -> tuple[int, str]:
-    p = subprocess.run(["gh", *args], cwd=ROOT, capture_output=True, text=True)
+    p = subprocess.run([shutil.which("gh") or "gh", *args], cwd=ROOT, capture_output=True, text=True)   # full path: gh.cmd shims on Windows
     return p.returncode, p.stdout + p.stderr
 
 

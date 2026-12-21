@@ -73,7 +73,7 @@ def eval_run(agent_cmd: str, limit: int = 20) -> None:
     out = AIDLC / "evals" / "results" / f"{now()[:10]}-{hashlib.sha1(agent_cmd.encode()).hexdigest()[:6]}.json"
     write_json(out, {"agent": agent_cmd, "policy": policy_hash(), "results": results,
                      "pass_rate": sum(r["passed"] for r in results) / max(1, sum(r["total"] for r in results))})
-    say(f"✅ eval → {out.relative_to(ROOT)}")
+    say(f"✅ eval → {out.relative_to(ROOT).as_posix()}")
 
 
 def upgrade(src: str) -> None:

@@ -390,7 +390,7 @@ def _new_deps(base: str) -> list[tuple[str, str, str]]:
         if oldtxt:
             tmp = Path(tempfile.mkdtemp()) / Path(f).name
             tmp.write_text(oldtxt)
-            old = {d["name"] for d in an.parse_dependencies([str(tmp)])}      # absolute: ROOT / abs == abs
+            old = {d["name"] for d in an.parse_dependencies([tmp.as_posix()])}   # absolute (POSIX form, also on Windows): ROOT / abs == abs
             shutil.rmtree(tmp.parent, ignore_errors=True)
         eco = "npm" if f.endswith("package.json") else "pypi"
         out += [(n, eco, f) for n in sorted(new - old)]

@@ -169,16 +169,17 @@ def check_flags(timeout: int = 20) -> list[dict]:
     import subprocess
     rows = []
     for name, ad in ADAPTERS.items():
-        if not ad["bin"] or not shutil.which(ad["bin"]):
+        exe = shutil.which(ad["bin"]) if ad["bin"] else None
+        if not exe:                                  # full path: on Windows an npm-installed CLI is a .cmd file
             continue
         flags = re.findall(r"(?<!\S)(--?[A-Za-z][\w-]*)", ad["cmd"])
         values = re.findall(r"--[\w-]+\s+([A-Za-z][\w-]+)", ad["cmd"])      # enum values such as acceptEdits
         try:
-            p = subprocess.run([ad["bin"], "--help"], capture_output=True, text=True, timeout=timeout)
+            p = subprocess.run([exe, "--help"], capture_output=True, text=True, timeout=timeout)
             help_ = p.stdout + p.stderr
             sub = ad["cmd"].split()[1] if len(ad["cmd"].split()) > 1 and not ad["cmd"].split()[1].startswith("-") else ""
             if sub:                                  # flags of a subcommand live in `<bin> <sub> --help`
-                q = subprocess.run([ad["bin"], sub, "--help"], capture_output=True, text=True, timeout=timeout)
+                q = subprocess.run([exe, sub, "--help"], capture_output=True, text=True, timeout=timeout)
                 help_ += q.stdout + q.stderr
         except (OSError, subprocess.TimeoutExpired) as e:
             rows.append({"adapter": name, "ok": False, "missing": [], "error": type(e).__name__})
@@ -198,7 +199,7 @@ def run(a) -> int:
         for r in rows if not getattr(a, "json", False) else []:
             say(f"  {'✅' if r['ok'] else '❌'} {r['adapter']:<10} " + (f"missing in --help: {', '.join(r['missing'])}" if r["missing"]
                 else r.get("error") or f"{len(r['checked'])} flag(s) found in --help"))
-        if not rows:
+        if not rows and not getattr(a, "json", False):     # --json prints only JSON
             say("  no adapter CLI is installed here: nothing to check (./aidlc harness agents)")
         return 1 if any(not r["ok"] for r in rows) else 0
     if act == "agents":

@@ -34,7 +34,7 @@ def research_new(question: str, task: str | None) -> Path:
     p = d / f"research-{rid}.md"
     p.write_text((AIDLC / "templates" / "research-record.md").read_text().replace("R-000", rid).replace("<question>", question)
                  .replace("YYYY-MM-DD", now()[:10]))
-    say(f"✅ {p.relative_to(ROOT)}")
+    say(f"✅ {p.relative_to(ROOT).as_posix()}")
     return p
 
 
@@ -117,7 +117,7 @@ def blocker(task: str, logfile: str, title: str = "") -> Path:
     if not p.exists():
         p.write_text("\n".join(lines) + "\n")
     event("block", "blocked", task, "blocker", signature=sig, duplicates=len(dupes))
-    say(f"✅ {p.relative_to(ROOT)} (signature {sig}{', DUPLICATE of ' + dupes[0] if dupes and dupes[0] != p.relative_to(ROOT).as_posix() else ''})")
+    say(f"✅ {p.relative_to(ROOT).as_posix()} (signature {sig}{', DUPLICATE of ' + dupes[0] if dupes and dupes[0] != p.relative_to(ROOT).as_posix() else ''})")
     return p
 
 

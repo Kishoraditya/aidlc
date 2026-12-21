@@ -74,14 +74,14 @@ _HOME = re.compile(r"(/home/|/Users/|C:\\\\Users\\\\|C:/Users/)[^/\\\s]+", re.I)
 def _repo_paths() -> list[str]:
     """Every spelling of the repo path: as given, resolved, and without macOS's /private prefix (/var is /private/var)."""
     paths = {str(ROOT), os.path.realpath(str(ROOT))}
-    for p in list(paths):
-        if p.startswith("/private/"):
-            paths.add(p[len("/private"):])
     if os.name == "nt":                           # Git Bash spells C:\x\y as /c/x/y, and Python may print either slash
         for p in list(paths):
             paths.add(p.replace("\\", "/"))
             if len(p) > 2 and p[1] == ":":
                 paths.add("/" + p[0].lower() + p[2:].replace("\\", "/"))
+    for p in list(paths):                         # after the slash forms, so a POSIX-style path on Windows counts too
+        if p.startswith("/private/"):
+            paths.add(p[len("/private"):])
     return sorted(paths, key=len, reverse=True)
 
 

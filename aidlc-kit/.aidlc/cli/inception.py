@@ -275,7 +275,7 @@ def run(action: str | None, args) -> int:
         return approve(args.arg, args.by or "", args.reason or "", args.yes, confirm=action == "confirm")
     if action == "clickdummy":
         p = build_clickdummy()
-        say(f"✅ {p.relative_to(ROOT)}: {len(parse_screens())} screens, one file, works offline. Share it; collect the downloaded "
+        say(f"✅ {p.relative_to(ROOT).as_posix()}: {len(parse_screens())} screens, one file, works offline. Share it; collect the downloaded "
             "feedback with ./aidlc inception feedback import --file <file>")
         return 0
     if action == "feedback":
@@ -292,7 +292,7 @@ def run(action: str | None, args) -> int:
         elif sub != "summary":
             raise SystemExit("usage: aidlc inception feedback add|import|summary")
         p = feedback_summary()
-        say(f"📝 {p.relative_to(ROOT)} ({len(load_feedback())} entries)")
+        say(f"📝 {p.relative_to(ROOT).as_posix()} ({len(load_feedback())} entries)")
         return 0
     if action == "tasks":
         made = make_tasks()

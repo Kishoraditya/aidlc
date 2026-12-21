@@ -264,7 +264,7 @@ def build(quiet: bool = False) -> dict:
     model = json.loads(redact(json.dumps(model)))
     write_json(REPO_JSON, model)
     if not quiet:
-        say(f"✅ repository intelligence → {REPO_JSON.relative_to(ROOT)}")
+        say(f"✅ repository intelligence → {REPO_JSON.relative_to(ROOT).as_posix()}")
         say(f"   languages: {', '.join(f'{k} {v}' for k, v in list(model['languages'].items())[:5]) or '-'}")
         say(f"   frameworks: {', '.join(model['frameworks']) or '-'} · endpoints: {len(api)} · workers: {len(workers)} · consumers: {len(consumers)}")
         say(f"   entry points: {len(entry)} · ORM models: {len(models)} · tests: {len(test_files)} files · CI: {ci_model.get('provider') or 'none'}")

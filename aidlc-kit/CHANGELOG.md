@@ -5,6 +5,16 @@ Versioning: [SemVer](https://semver.org/). Each entry references its `TASK-####`
 
 ## [Unreleased]
 
+### Fixed (Windows, found by the first full Windows CI run: 16 of 214 self-tests failed)
+- Paths printed and recorded by the CLI are POSIX on every OS (research records, fixture registry, capability checks,
+  sandbox tamper detection), so records match across machines and harness tampering is detected on Windows.
+- Agent and shell commands with Windows drive paths run in Git Bash with forward slashes (`aidlc_lib.posix_paths`).
+- The weak sandbox keeps the few environment variables Windows programs need to start (SYSTEMROOT, PATHEXT, TEMP, …).
+- Agent CLIs and `gh` are run by their full path, so npm-style `.cmd` shims work; `harness flags --json` prints only JSON.
+- Skill folders copied instead of linked (Git Bash `ln -s`) count as kit files while they match the kit's skills.
+- `doctor`/support scrubbing covers macOS `/private` paths written with either slash.
+- Self-tests: Windows-runnable fake CLIs, directory symlinks, and the exec bit checked in git's index on Windows.
+
 ## [4.1.0] - pre-release (merged for testing, not tagged)
 First users. Everything a newcomer meets in the first ten minutes, plus the gaps the 100-tool comparison found.
 Feature tracker section 53. Licence: MIT (`.aidlc/LICENSE`).

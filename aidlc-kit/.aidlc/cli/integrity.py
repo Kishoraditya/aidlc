@@ -286,7 +286,16 @@ def kit_owned(f: str) -> bool:
         return True
     inst = (read_json(AIDLC / "kit" / "installed.json", {}) or {}).get("files") or {}
     p = ROOT / f
-    return f in inst and p.is_file() and sha(p.read_bytes()) == inst[f]
+    if f in inst and p.is_file() and sha(p.read_bytes()) == inst[f]:
+        return True
+    # A skill link that became a copy (Windows: Git Bash `ln -s` copies, and repair falls back to copytree) is still
+    # the kit's while it matches the kit skill byte for byte. Found on Windows CI: 15 skills showed as unpinned.
+    m = re.match(r"\.claude/skills/([^/]+)/(.+)$", f)
+    if m:
+        src = f".aidlc/skills/{m.group(1)}/{m.group(2)}"
+        if kit_owned(src) and (ROOT / src).is_file() and p.is_file():     # the source itself must be unedited kit
+            return p.read_bytes() == (ROOT / src).read_bytes()
+    return False
 
 
 def extensions_scan(quiet: bool = False) -> dict:

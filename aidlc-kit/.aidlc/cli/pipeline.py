@@ -580,7 +580,7 @@ def run(task: str | None = None, headless: bool = False, resume_run: dict | None
             commit_state(ctx["task"], "context ready, executing")
             pkg = task_dir(ctx["task"]) / "context-package.md"
             say(f"  [{i:>2}/15] {step:<13} ⏸  your turn\n\n"
-                f"▶ Implement {ctx['task']} now using ONLY {pkg.relative_to(ROOT)}\n"
+                f"▶ Implement {ctx['task']} now using ONLY {pkg.relative_to(ROOT).as_posix()}\n"
                 f"  Test-first; commit with trailers. When done, run the SAME command again:\n"
                 f"      ./aidlc build-and-test next\n  It will verify, request approval, save evidence and the handoff.")
             return ctx

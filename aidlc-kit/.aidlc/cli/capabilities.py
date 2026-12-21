@@ -59,9 +59,15 @@ def _match(path: str, globs: list[str]) -> bool:
 def _rel(path: str) -> str:
     p = Path(path)
     try:
-        return str((p if p.is_absolute() else (Path.cwd() / p)).resolve().relative_to(ROOT.resolve()))
+        return (p if p.is_absolute() else (Path.cwd() / p)).resolve().relative_to(ROOT.resolve()).as_posix()
     except ValueError:
-        return str(p)          # outside the repo → never matches write globs
+        return p.as_posix()    # outside the repo → never matches write globs
+    except OSError:            # Windows: resolve() can fail on some links; realpath still follows them
+        real = Path(os.path.realpath(p if p.is_absolute() else Path.cwd() / p))
+        try:
+            return real.relative_to(Path(os.path.realpath(ROOT))).as_posix()
+        except ValueError:
+            return p.as_posix()
 
 
 # ------------------------------------------------------------------------------------- generation

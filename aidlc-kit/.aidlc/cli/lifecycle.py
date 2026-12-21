@@ -313,7 +313,7 @@ def repair(yes: bool = False) -> list[str]:
     out = []
     for d in (LOCAL, STATE / "tasks", STATE / "logs"):
         if not d.exists():
-            out.append(f"create {d.relative_to(ROOT)}")
+            out.append(f"create {d.relative_to(ROOT).as_posix()}")
             if yes:
                 d.mkdir(parents=True, exist_ok=True)
     for rel in ("aidlc", ".aidlc/cli/aidlc.py", ".aidlc/policy/guard.py", ".aidlc/cli/sandbox_ns.sh"):
@@ -357,7 +357,7 @@ def repair(yes: bool = False) -> list[str]:
             import governance as gv
             gv.write_lock()
     for half in sorted(ROOT.rglob("*.aidlc-new"))[:20]:
-        out.append(f"unmerged upgrade file: {half.relative_to(ROOT)} (merge by hand, then delete it)")
+        out.append(f"unmerged upgrade file: {half.relative_to(ROOT).as_posix()} (merge by hand, then delete it)")
     return out
 
 

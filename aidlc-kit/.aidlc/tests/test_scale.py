@@ -98,11 +98,17 @@ class TestScale(unittest.TestCase):
         d = Path(tempfile.mkdtemp(prefix="aidlc-eject-"))
         shutil.copytree(self.d, d / "r", symlinks=True)
         d = d / "r"
-        (d / "aidlc").chmod(0o644)
+        if os.name == "posix":
+            (d / "aidlc").chmod(0o644)
+            fix = "chmod +x aidlc"
+        else:                                    # Windows: no exec bit on disk; it lives in git's index (core.filemode=false)
+            sh("git update-index --chmod=-x aidlc", d)
+            fix = "git update-index --chmod=+x aidlc"
         r = sh("python3 .aidlc/cli/aidlc.py doctor --repair", d)
-        self.assertIn("chmod +x aidlc", r.stdout)
+        self.assertIn(fix, r.stdout)
         sh("python3 .aidlc/cli/aidlc.py doctor --repair --yes", d)
         self.assertTrue(os.access(d / "aidlc", os.X_OK))
+        self.assertTrue(sh("git ls-files -s aidlc", d).stdout.startswith("100755"), "executable in git's index too")
         r = sh("./aidlc eject", d)
         self.assertIn("would remove .aidlc/cli", r.stdout)
         self.assertTrue((d / ".aidlc/cli").exists(), "dry run by default")

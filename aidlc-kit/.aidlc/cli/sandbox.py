@@ -44,6 +44,10 @@ NS_SCRIPT = Path(__file__).resolve().parent / "sandbox_ns.sh"
 AIDLC_PASS = {"AIDLC_AGENT", "AIDLC_TASK", "AIDLC_ROLE", "AIDLC_MODEL", "AIDLC_TRACE_ID", "AIDLC_SESSION_TOKEN",
               "AIDLC_DB", "AIDLC_SQLITE", "AIDLC_PORT_OFFSET", "AIDLC_RUN_ID"}
 BASE_ENV = ["PATH", "LANG", "LC_ALL", "LC_CTYPE", "TERM", "TZ", "TMPDIR", "SHELL", "USER", "LOGNAME"]
+# Windows programs need these to start at all (Python without SYSTEMROOT cannot seed its RNG; without PATHEXT
+# nothing finds .cmd shims). None of them carries a secret. Found on Windows CI: every agent run failed.
+WINDOWS_ENV = ["SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "COMSPEC", "PATHEXT", "TEMP", "TMP", "USERNAME", "PROGRAMDATA",
+               "PROGRAMFILES", "PROGRAMFILES(X86)", "NUMBER_OF_PROCESSORS", "PROCESSOR_ARCHITECTURE"]
 STATUS_FILE = LOCAL / "sandbox" / "status.json"
 
 
@@ -110,7 +114,7 @@ def best_backend() -> str:
 
 def _secret_files(workdir: Path) -> list[str]:
     """Absolute paths of harness secrets present in the workdir (masked inside containers and bubblewrap)."""
-    return [str(workdir / rel) for rel in SECRET_PATHS if (workdir / rel).is_file()]
+    return [(workdir / rel).as_posix() for rel in SECRET_PATHS if (workdir / rel).is_file()]
 
 
 def profile_for(autonomy: str) -> str:
@@ -134,7 +138,7 @@ def _env(profile: dict, credentials: list[str], network: str, home: str | None) 
     v3.3: AIDLC_* is an allowlist, not a prefix match — AIDLC_SIGNING_KEY and friends never enter a sandbox.
     """
     s = settings()
-    keep = set(BASE_ENV) | set(s["env_passthrough"]) | set(credentials) | AIDLC_PASS
+    keep = set(BASE_ENV) | set(s["env_passthrough"]) | set(credentials) | AIDLC_PASS | (set(WINDOWS_ENV) if os.name == "nt" else set())
     env = {k: v for k, v in os.environ.items() if k in keep}
     if home:
         env["HOME"] = home
@@ -209,8 +213,8 @@ def build_command(cmd: str, backend: str, profile: dict, workdir: Path, env: dic
     if backend == "unshare" and network == "none":
         return ["unshare", "-rnpf", "--mount-proc", "sh", "-c", cmd]
     if os.name == "nt":                          # no sandbox backend on Windows: run through Git Bash, never cmd.exe
-        from aidlc_lib import bash_exe
-        return [bash_exe(), "-c", cmd]
+        from aidlc_lib import bash_exe, posix_paths
+        return [bash_exe(), "-c", posix_paths(cmd)]
     return ["sh", "-c", cmd]
 
 
@@ -227,7 +231,7 @@ def _tamper_snapshot(workdir: Path) -> dict[str, str]:
         files = [p] if p.is_file() else ([x for x in p.rglob("*") if x.is_file()] if p.is_dir() else [])
         for f in files:
             try:
-                out[str(f.relative_to(workdir))] = hashlib.sha256(f.read_bytes()).hexdigest()
+                out[f.relative_to(workdir).as_posix()] = hashlib.sha256(f.read_bytes()).hexdigest()
             except OSError:
                 pass
     return out

@@ -203,9 +203,13 @@ class TestCollab(unittest.TestCase):
 
         def fake(reviews):
             data = {"number": 7, "headRefOid": head, "author": {"login": "bot-claude"}, "files": [{"path": "src/calc/ops.py"}], "reviews": reviews}
-            (bin_dir / "gh").write_text("#!/bin/sh\ncat <<'J'\n" + json.dumps(data) + "\nJ\n")
-            (bin_dir / "gh").chmod(0o755)
-        env = {"PATH": f"{bin_dir}:{os.environ['PATH']}"}
+            (bin_dir / "pr.json").write_text(json.dumps(data))
+            if os.name == "nt":                  # Windows runs .cmd files, not shebang scripts
+                (bin_dir / "gh.cmd").write_text(f'@echo off\r\ntype "{bin_dir / "pr.json"}"\r\n')
+            else:
+                (bin_dir / "gh").write_text(f"#!/bin/sh\ncat '{bin_dir / 'pr.json'}'\n")
+                (bin_dir / "gh").chmod(0o755)
+        env = {"PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}"}
         code = """
             import collab, json, governance
             governance.approve = lambda *a, **k: print('APPROVED', a[1])
