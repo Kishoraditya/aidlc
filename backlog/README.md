@@ -38,7 +38,7 @@ which one, and never edit approval, ledger or policy code to make a check pass.
 
 | Id | Task | Type | Size | Risk | You need |
 |---|---|---|---|---|---|
-| [BL-001](BL-001-windows-full-self-test-passes.md) | Windows: full self-test passes | test | M | S | Windows 10/11, Git for Windows, Python 3.9 and 3.13 |
+| [BL-001](BL-001-windows-full-self-test-passes.md) | Windows: full self-test passes (done) | test | M | S | Windows 10/11, Git for Windows, Python 3.9 and 3.13 |
 | [BL-002](BL-002-live-checks-of-three-model-providers.md) | Live checks of three model providers | test | S | S | an API key for one provider and a few cents, or Ollama locally |
 | [BL-003](BL-003-end-to-end-builds-through-four-agent-adapters.md) | End-to-end builds through four agent adapters | test | M | M | Claude Code, Codex CLI, Gemini CLI or mini-SWE-agent, with your own account |
 | [BL-004](BL-004-check-adapter-flags-for-aider-goose-cursor-agent.md) | Check adapter flags for Aider, Goose, Cursor agent and OpenHands | test | S | XS | one of those CLIs installed |

@@ -4,7 +4,7 @@ title: Windows: full self-test passes
 type: test
 size: M
 risk: S
-status: open
+status: done
 labels: [test-report, help wanted]
 needs: Windows 10/11, Git for Windows, Python 3.9 and 3.13
 ---
