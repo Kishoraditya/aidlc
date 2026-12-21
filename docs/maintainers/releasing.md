@@ -17,11 +17,11 @@ workflow runs the self-test, checks the tag matches `VERSION`, builds the zip, c
    ```
 4. Regenerate the root `FEATURES.md` summary: `python3 scripts/gen_features_summary.py` (it reads the tracker tables
    in `aidlc-kit/FEATURES.md`; edit the "What makes aidlc different" table in the script by hand).
-5. Run the `ci` workflow with the full matrix (Actions → ci → Run workflow) and the `agent-flags` workflow. All
-   workflows are manual for now ([CI](ci.md)).
+5. Check that the full `ci` matrix is green on `main` (it runs on every push to main), and run the `agent-flags`
+   workflow by hand if its weekly run is old ([CI](ci.md)).
 6. Update the README status box and "What is tested" table with what CI and test reports proved.
-7. `git tag vX.Y.Z && git push origin vX.Y.Z`, then run the `release` workflow by hand on that tag (or turn its tag
-   trigger back on, see [CI](ci.md)); check the draft release (zip, `SHA256SUMS`, file list), then publish.
+7. `git tag vX.Y.Z && git push origin vX.Y.Z`: the `release` workflow builds a draft release for the tag; check it
+   (zip, `SHA256SUMS`, file list), then publish.
 8. Optional, recommended: sign the manifest (`ssh-keygen -Y sign`, see process 35) and attach the signature.
 
 ## Versioning

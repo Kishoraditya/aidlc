@@ -55,7 +55,7 @@ which one, and never edit approval, ledger or policy code to make a check pass.
 | [BL-015](BL-015-read-word-excel-and-pdf-files-in-inception-resea.md) | Read Word, Excel and PDF files in inception research | feature | M | S | sample files |
 | [BL-016](BL-016-public-benchmark-plain-agent-spec-kit-and-aidlc.md) | Public benchmark: plain agent, Spec Kit and aidlc fast | test | L | S | a token budget and one agent CLI |
 | [BL-017](BL-017-openssf-baseline-level-1.md) | OpenSSF Baseline level 1 | chore | M | S | none |
-| [BL-018](BL-018-turn-automatic-ci-back-on.md) | Turn automatic CI back on | chore | S | S | maintainer access |
+| [BL-018](BL-018-turn-automatic-ci-back-on.md) | Turn automatic CI back on (done) | chore | S | S | maintainer access |
 
 ## Proposing a new task
 

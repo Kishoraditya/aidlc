@@ -1,0 +1,44 @@
+# Copies the docs into the GitHub wiki, so the wiki is an easy-to-browse mirror and never drifts from docs/.
+# The source of truth stays in the repository: scripts/build_wiki.py says which file becomes which page.
+# One-time setup: the wiki must exist. On GitHub, open the Wiki tab and save the first page (any text); this workflow
+# replaces it on its next run.
+name: wiki
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "*.md"
+      - "backlog/README.md"
+      - "scripts/build_wiki.py"
+      - ".github/workflows/wiki.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Clone the wiki
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          if ! git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" wiki; then
+            echo "::error::The wiki does not exist yet. Open the Wiki tab on GitHub, save the first page, then re-run this workflow."
+            exit 1
+          fi
+      - name: Build the pages
+        run: python3 scripts/build_wiki.py wiki
+      - name: Commit and push if anything changed
+        working-directory: wiki
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "wiki already up to date"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Sync from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+          git push

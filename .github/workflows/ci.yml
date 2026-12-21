@@ -1,14 +1,12 @@
 # CI for the aidlc repository itself (not the workflows the kit installs into your project: those live in
 # aidlc-kit/.github/). Linux runs on every pull request; the full Linux/macOS/Windows × Python 3.9/3.13 matrix runs on
-# demand and on pushes to main. While the repository is private, macOS minutes count 10× and Windows 2× against the
-# free Actions allowance, so the matrix is not run on every pull request.
+# demand and on pushes to main. Standard runners are free on this public repository; the matrix stays off pull requests
+# to keep them quick.
 name: ci
-# Paused on 20 Dec 2026: runs only when started by hand (Actions tab > Run workflow). To turn the automatic runs
-# back on, restore the commented lines below (see docs/maintainers/ci.md).
 on:
-  # pull_request:
-  # push:
-  #   branches: [main]
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       matrix:

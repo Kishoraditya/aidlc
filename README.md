@@ -140,10 +140,10 @@ in [FEATURES.md](FEATURES.md).
 | Agent adapter flags | checked against `--help` of Claude Code 2.1.353, Codex CLI 0.179.0, Gemini CLI 0.74.1, OpenCode 1.19.6, Amp and mini-SWE-agent 3.1.0 (no model call) |
 | Live builds through adapters | **not run**: needs your account and key |
 | Model providers | wire formats tested against a local mock only; **no live call** |
-| macOS, Python 3.9 | full self-test passed on GitHub's runners (macOS 3.9 and 3.13, Linux 3.9), 20 Dec 2026 |
-| Windows | `./aidlc try` passed on GitHub's runners (3.9 and 3.13); the full self-test has **not completed** there yet |
+| macOS, Python 3.9 | full self-test passed on GitHub's runners (macOS 3.9 and 3.13, Linux 3.9), 21 Dec 2026 |
+| Windows | full self-test passes (214 of 214) on GitHub's runners, Python 3.9 and 3.13, 21 Dec 2026 (with PR #5) |
 | `get.ps1` | written, **not run** |
-| Root workflows | `ci` ran on Linux, macOS and Windows; all three workflows now run only when started by hand ([CI](docs/maintainers/ci.md)) |
+| Root workflows | `ci` runs on every pull request (Linux) and every push to main (Linux, macOS, Windows); CodeQL on pull requests, main and weekly ([CI](docs/maintainers/ci.md)) |
 | Real projects | one pilot on an older version (3.4); v4 has not run on a real backlog yet |
 
 ## Documentation
@@ -162,7 +162,7 @@ in [FEATURES.md](FEATURES.md).
 
 Reference: [FEATURES.md](FEATURES.md) (439 features with status), [COMPARISON.md](COMPARISON.md) (109 approaches),
 [CHANGELOG](aidlc-kit/CHANGELOG.md), and the process documents in [`aidlc-kit/.aidlc/process/`](aidlc-kit/.aidlc/process/).
-All docs: [docs/README.md](docs/README.md).
+All docs: [docs/README.md](docs/README.md), also browsable in the [wiki](https://github.com/Kishoraditya/aidlc/wiki).
 
 ## Repository layout
 
