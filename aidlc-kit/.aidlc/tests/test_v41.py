@@ -191,9 +191,12 @@ class TestAdapterFlags(unittest.TestCase):
     def test_f6_flag_dropped_by_an_agent_cli_is_reported(self):
         d = make_repo()
         bindir = Path(tempfile.mkdtemp(prefix="aidlc-fakebin-"))
-        fake = bindir / "codex"
-        fake.write_text("#!/bin/sh\necho 'Usage: codex exec [OPTIONS] [PROMPT]'\necho '  -m, --model <MODEL>'\n")
-        fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+        if os.name == "nt":                      # Windows runs .cmd files, not shebang scripts
+            (bindir / "codex.cmd").write_text("@echo off\r\necho Usage: codex exec [OPTIONS] [PROMPT]\r\necho   -m, --model ^<MODEL^>\r\n")
+        else:
+            fake = bindir / "codex"
+            fake.write_text("#!/bin/sh\necho 'Usage: codex exec [OPTIONS] [PROMPT]'\necho '  -m, --model <MODEL>'\n")
+            fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
         env = {"PATH": f"{bindir}{os.pathsep}{os.environ.get('PATH', '')}"}
         r = sh("./aidlc harness flags --json", d, env=env, check=False)
         rows = json.loads(r.stdout[r.stdout.index("["):])
@@ -289,16 +292,16 @@ class TestOneLineInstaller(unittest.TestCase):
             self.skipTest("get.sh lives at the root of the aidlc repository, not in an installed kit")
         tmp = Path(tempfile.mkdtemp(prefix="aidlc-get-"))
         tar = tmp / "aidlc.tar.gz"
-        sh(f"tar -czf {tar} --exclude=.git --exclude=__pycache__ -C {KIT.parent} aidlc-kit", tmp)
+        sh(f"tar -czf aidlc.tar.gz --exclude=.git --exclude=__pycache__ -C {KIT.parent.as_posix()} aidlc-kit", tmp)
         repo = tmp / "repo"
         repo.mkdir()
         (repo / "README.md").write_text("# mine\n")
         sh("git init -q", repo)
-        r = sh(f"bash {get} --dir {repo}", tmp, env={"AIDLC_TARBALL": str(tar)})
+        r = sh(f"bash {get} --dir {repo}", tmp, env={"AIDLC_TARBALL": tar.as_posix()})
         self.assertIn("verified", r.stdout)
         self.assertTrue((repo / "aidlc").exists() and (repo / ".aidlc/VERSION").exists())
         self.assertTrue((repo / "README.md").read_text().startswith("# mine"), "an existing file is never replaced")
-        r = sh(f"bash {get} --dir {tmp / 'nope'}", tmp, env={"AIDLC_TARBALL": str(tar)}, check=False)
+        r = sh(f"bash {get} --dir {tmp / 'nope'}", tmp, env={"AIDLC_TARBALL": tar.as_posix()}, check=False)
         self.assertNotEqual(r.returncode, 0)
 
 

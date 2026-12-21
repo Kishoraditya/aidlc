@@ -196,14 +196,14 @@ def _required(rel: str, ptype: str) -> list[str]:
 
 def _check_sections(p: Path, rel: str, ptype: str) -> list[str]:
     if not p.exists():
-        return [f"{p.relative_to(ROOT)} is missing (run ./aidlc inception to create it from the template)"]
+        return [f"{p.relative_to(ROOT).as_posix()} is missing (run ./aidlc inception to create it from the template)"]
     secs = _sections(_read(p))
     out = []
     for h in _required(rel, ptype):
         if h.lower() not in secs:
-            out.append(f"{p.relative_to(ROOT)}: missing section '## {h}'")
+            out.append(f"{p.relative_to(ROOT).as_posix()}: missing section '## {h}'")
         elif not _filled(secs[h.lower()]):
-            out.append(f"{p.relative_to(ROOT)}: section '{h}' is not filled in")
+            out.append(f"{p.relative_to(ROOT).as_posix()}: section '{h}' is not filled in")
     return out
 
 

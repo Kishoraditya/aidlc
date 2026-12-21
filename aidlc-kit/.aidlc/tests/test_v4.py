@@ -210,8 +210,9 @@ class TestHarness(unittest.TestCase):
                 {"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "aidlc_read", "arguments": {"task": tid, "path": "secret_area/notes.txt"}}},
                 {"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "aidlc_read", "arguments": {"task": tid, "path": "src/calc/ops.py"}}},
                 {"jsonrpc": "2.0", "id": 7, "method": "tools/call", "params": {"name": "aidlc_check_write", "arguments": {"task": tid, "path": "src/calc/util.py"}}}]
-        p = subprocess.run(["./aidlc", "mcp", "serve"], cwd=d, input="\n".join(json.dumps(m) for m in msgs) + "\n",
-                           capture_output=True, text=True, timeout=120)
+        p = subprocess.run([sys.executable, ".aidlc/cli/aidlc.py", "mcp", "serve"], cwd=d,
+                           input="\n".join(json.dumps(m) for m in msgs) + "\n", capture_output=True, text=True,
+                           encoding="utf-8", timeout=120, env={**os.environ, "PYTHONUTF8": "1"})
         rep = {r["id"]: r for r in (json.loads(x) for x in p.stdout.splitlines() if x.strip())}
         self.assertEqual(set(rep), {1, 2, 3, 4, 5, 6, 7}, p.stdout + p.stderr)
         self.assertEqual(rep[1]["result"]["serverInfo"]["name"], "aidlc")

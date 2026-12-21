@@ -81,9 +81,19 @@ def has_placeholder(text) -> bool:
 SHELL = not WINDOWS        # posix: shell=True (/bin/sh). Windows: never cmd.exe; run through bash instead
 
 
+_DRIVE_PATH = re.compile(r"\b[A-Za-z]:\\[^\s'\"]*")
+
+
+def posix_paths(cmd: str) -> str:
+    """Windows: a command runs in Git Bash, where C:\\x\\y.py reads as C:xy.py (backslash escapes). Give Windows drive
+    paths forward slashes, which both bash and Windows programs accept. Found on Windows CI: an agent command with a
+    Windows path failed three times with no useful error. A no-op elsewhere."""
+    return _DRIVE_PATH.sub(lambda m: m.group(0).replace("\\", "/"), cmd) if WINDOWS else cmd
+
+
 def sh(cmd: str):
     """Argument for subprocess.run(sh(cmd), shell=SHELL, ...): the same command on every OS (bash on Windows)."""
-    return cmd if SHELL else [bash_exe(), "-c", cmd]
+    return cmd if SHELL else [bash_exe(), "-c", posix_paths(cmd)]
 
 
 def scaffold_task(title: str, type_: str = "feat", size: int | str = 1, risk: str = "S", root: Path | None = None) -> str:

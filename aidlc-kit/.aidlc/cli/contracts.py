@@ -311,7 +311,7 @@ def testgen() -> Path:
                    "    for f, elements in BASELINE.items():\n        have = set((cur.get(f) or {}).get('elements', {}))\n"
                    "        missing += [f'{f}: {e}' for e in elements if e not in have]\n"
                    "    assert not missing, 'contract elements removed: ' + '; '.join(missing[:20])\n")
-    say(f"✅ compatibility test → {out.relative_to(ROOT)} ({sum(len(v) for v in keep.values())} pinned elements)")
+    say(f"✅ compatibility test → {out.relative_to(ROOT).as_posix()} ({sum(len(v) for v in keep.values())} pinned elements)")
     return out
 
 
@@ -324,7 +324,7 @@ def cli(action: str, base: str | None) -> int:
         return 0
     if action == "baseline":
         write_json(BASELINE, {"ts": now(), "git_sha": git("rev-parse", "HEAD"), "contracts": scan()})
-        say(f"✅ contract baseline saved → {BASELINE.relative_to(ROOT)} (accept via PR/ADR)")
+        say(f"✅ contract baseline saved → {BASELINE.relative_to(ROOT).as_posix()} (accept via PR/ADR)")
         return 0
     if action == "diff":
         r = diff(base)

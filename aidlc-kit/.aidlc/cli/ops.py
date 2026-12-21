@@ -221,7 +221,7 @@ def postmortem(inc_id: str) -> Path:
 ## Lessons for the playbook
 - <one line each; add with `./aidlc learn add "..." --section pitfalls --source {inc_id}`>
 """)
-    say(f"✅ post-mortem draft → {p.relative_to(ROOT)}")
+    say(f"✅ post-mortem draft → {p.relative_to(ROOT).as_posix()}")
     return p
 
 

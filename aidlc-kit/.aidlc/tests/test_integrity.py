@@ -155,7 +155,7 @@ class TestIntegrity(unittest.TestCase):
         self.assertEqual(guard(d, "TASK-0001", "Edit", {"file_path": ".aidlc/agents/registry.yaml"}).returncode, 2)
         self.assertEqual(guard(d, "TASK-0001", "Bash", {"command": "echo x >> .aidlc/cli/core.py"}).returncode, 2)
         self.assertEqual(guard(d, "TASK-0001", "Bash", {"command": "cat .aidlc.local/identity.key"}).returncode, 2, "key unreadable to agents")
-        os.symlink("../../.aidlc/policy", d / "src/calc/innocent")
+        os.symlink(os.path.join("..", "..", ".aidlc", "policy"), d / "src/calc/innocent", target_is_directory=True)
         try:
             self.assertEqual(guard(d, "TASK-0001", "Write", {"file_path": "src/calc/innocent/guard-rules.json"}).returncode, 2, "symlink into protected dir")
         finally:

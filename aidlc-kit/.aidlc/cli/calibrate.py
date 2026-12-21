@@ -118,7 +118,7 @@ def cli(apply: bool, by: str) -> int:
     for r in prop["reasons"]:
         say(f"     because {r}")
     if not apply:
-        say(f"  Proposal saved to {CAL.relative_to(ROOT)}. Apply (human): ./aidlc calibrate --apply --by human:<you>")
+        say(f"  Proposal saved to {CAL.relative_to(ROOT).as_posix()}. Apply (human): ./aidlc calibrate --apply --by human:<you>")
         return 0
     if is_agent_session() or not by.startswith("human:"):
         raise SystemExit("❌ applying calibration is human-only (--by human:<name>)")

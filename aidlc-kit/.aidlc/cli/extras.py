@@ -270,7 +270,7 @@ def retro(days: int = 7) -> Path:
     out = STATE / "retros" / f"retro-{now()[:10]}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n")
-    say("\n".join(lines[:8]) + f"\n→ {out.relative_to(ROOT)}")
+    say("\n".join(lines[:8]) + f"\n→ {out.relative_to(ROOT).as_posix()}")
     return out
 
 

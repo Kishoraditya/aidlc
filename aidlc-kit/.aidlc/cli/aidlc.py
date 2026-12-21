@@ -204,7 +204,7 @@ def plan(a) -> None:
         f"Create tasks with `./aidlc task new \"<title>\" --epic {eid} --touches 'src/x/**' --size 1 --risk S [--blocked-by TASK-…]`,\n"
         "fill each contract + acceptance.json (EARS, runnable verify, ≥1 failure criterion), then `./aidlc plan --validate`.\n")
     event("plan", "ok", "", "plan", epic=eid)
-    say(f"✅ {eid} scaffolded → {brief.relative_to(ROOT)}")
+    say(f"✅ {eid} scaffolded → {brief.relative_to(ROOT).as_posix()}")
     cfg = load_config()
     planner = next((x for x, v in cfg["agents"].items() if "planner" in v.get("roles", [])), None)
     if a.run and planner:

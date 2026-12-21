@@ -125,7 +125,7 @@ def diagnose(write: bool = False, quiet: bool = False) -> dict:
         for w in warnings:
             say(f"  ⚠️  {w}")
         if write:
-            say(f"✅ lifecycle written to {ENV_CFG.relative_to(ROOT)} (review it: it is now the team's source of truth)")
+            say(f"✅ lifecycle written to {ENV_CFG.relative_to(ROOT).as_posix()} (review it: it is now the team's source of truth)")
     return report
 
 

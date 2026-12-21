@@ -100,9 +100,9 @@ def _check_feedback_section(path: Path) -> list[str]:
     fb = {f["id"] for f in load_feedback()}
     refs = _fb_refs(_section(_read(path), "feedback"))
     bad = sorted(refs - fb)
-    out = [f"{path.relative_to(ROOT)}: unknown feedback ids {', '.join(bad)}"] if bad else []
+    out = [f"{path.relative_to(ROOT).as_posix()}: unknown feedback ids {', '.join(bad)}"] if bad else []
     if fb and not refs & fb:
-        out.append(f"{path.relative_to(ROOT)}: the Feedback section must reference the clickdummy feedback (FB-…) it acted on")
+        out.append(f"{path.relative_to(ROOT).as_posix()}: the Feedback section must reference the clickdummy feedback (FB-…) it acted on")
     return out
 
 
