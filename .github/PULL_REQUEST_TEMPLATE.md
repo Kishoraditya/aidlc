@@ -17,3 +17,12 @@
 - [ ] Human-only actions stay human-only
 - [ ] FEATURES.md and the CHANGELOG `[Unreleased]` section updated
 - [ ] Docs updated
+
+## AI assistance
+<!-- See AI_USAGE.md. Leave unticked if no AI tool wrote any of this change. -->
+- [ ] An AI agent wrote part or all of this change. Agent and model family: <!-- e.g. Claude Code, Codex CLI -->
+- [ ] I (a human) have read the whole change and will answer review questions.
+- [ ] Commits carry an `Assisted-by:` trailer.
+
+## Backlog task
+<!-- e.g. Closes BL-004. Tick the task's acceptance criteria this change meets. -->

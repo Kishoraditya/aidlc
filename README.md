@@ -80,6 +80,57 @@ Full guide: [docs/getting-started.md](docs/getting-started.md).
 With MCP, your agent does the middle steps itself: `./aidlc mcp config claude` prints the snippet.
 For a backlog of small tasks: `./aidlc fast on --by human:you`, then `./aidlc fast plan "…"` and `./aidlc fast go`.
 
+## Use aidlc as an MCP server
+
+aidlc ships a stdlib-only MCP server (stdio). Any MCP client can then claim tasks, read inside the task boundary,
+verify, evaluate and submit. There is **no approve tool**: approvals stay with humans on the command line.
+
+1. Install the kit into your repository (above), then print the config for your client:
+
+   ```bash
+   ./aidlc mcp config claude     # Claude Code: .mcp.json, or the `claude mcp add` line it prints
+   ./aidlc mcp config cursor     # Cursor: .cursor/mcp.json
+   ./aidlc mcp config gemini     # Gemini CLI: .gemini/settings.json
+   ./aidlc mcp config vscode     # VS Code: .vscode/mcp.json
+   ./aidlc mcp config            # any other client: the standard mcpServers block
+   ```
+
+2. Paste the snippet into that file and set `AIDLC_AGENT` in it to the agent's name (for example
+   `claude-code-1`), so the ledger records who did what. For Claude Code the one-liner is
+   `claude mcp add aidlc -- python3 .aidlc/cli/aidlc.py mcp serve`.
+3. Restart the client and ask the agent to call `aidlc_status`. `./aidlc mcp tools` lists every tool:
+
+| Tool | What the agent can do |
+|---|---|
+| `aidlc_status`, `aidlc_waves` | see project state and the plan as waves |
+| `aidlc_next`, `aidlc_task_card`, `aidlc_context` | claim the next ready task; read its card and context package |
+| `aidlc_search`, `aidlc_read`, `aidlc_check_write`, `aidlc_expand` | search and read inside the boundary; check a write; ask to read more, with a reason |
+| `aidlc_log`, `aidlc_question` | write progress notes; ask a human a question |
+| `aidlc_verify`, `aidlc_evaluate`, `aidlc_submit` | verify, evaluate and hand back for human review |
+| `aidlc_plan_lint`, `aidlc_fast`, `aidlc_handoff` | check plan depth; run the fast lane; hand off to another agent |
+
+A typical session: you run `./aidlc plan …` and approve the plan; the agent calls `aidlc_next`, builds, calls
+`aidlc_verify` and `aidlc_submit`; you run `./aidlc approve TASK-0001 --by human:you`. More in
+[agents, MCP and model providers](docs/guides/agents-mcp-providers.md).
+
+## Features at a glance
+
+439 features in 53 areas; 391 are covered by a passing test. The full list, with what is tested and what is not, is
+in [FEATURES.md](FEATURES.md).
+
+| Area | What you get |
+|---|---|
+| Planning | request → task contracts, Gate 1 plan lint that refuses templates, risk classes XS to R, imports from Spec Kit, Kiro, OpenSpec, BMAD, Taskmaster and GSD, an inception flow from idea to approved plan |
+| Building | 10 agent adapters plus MCP, per-task read and write boundaries, context packages with token budgets, hybrid retrieval, parallel waves, hand-offs between agents |
+| Checking | fresh verification of every criterion, an evaluator with rule checks and optional reviewer models, hold-out tests, test-integrity and reward-hacking checks |
+| Approving | human-only approvals bound to the diff, criteria, verification and policy; a hash-chained ledger; `aidlc audit` and `aidlc explain` |
+| Going faster | the fast lane: risk-scaled batches with one review per wave, batch bisection, autonomy levels L0 to L4 |
+| Security | secret and PII scans, redaction on every write, a sandbox with adversarial tests, capability-based tool access, supply-chain checks on the kit itself |
+| Models | pluggable providers (Anthropic, OpenAI, Gemini, Bedrock, OpenRouter, DeepSeek, Ollama and more), roles for planner, reviewer, triage and embeddings, cost per call |
+| Measuring | `aidlc outcomes` for lead time, review wait, fix rounds and cost; drift reports; dashboards |
+| Team and enterprise | brownfield analysis, architecture records and drift, compliance crosswalks, environment lifecycle, CI as a harness interface |
+| First run | `aidlc try` on a bundled sample repository, `aidlc init` with stack detection, `feedback` and `issue-report` bundles |
+
 ## What is tested and what is not
 
 | | State on 19 Dec 2026 |
@@ -99,13 +150,15 @@ For a backlog of small tasks: `./aidlc fast on --by human:you`, then `./aidlc fa
 
 | Start here | Go deeper | Take part |
 |---|---|---|
-| [Getting started](docs/getting-started.md) | [Architecture](docs/architecture.md) | [Contributing](CONTRIBUTING.md) |
+| [Philosophy](docs/philosophy.md) | [Architecture](docs/architecture.md) | [Contributing](CONTRIBUTING.md) |
+| [Getting started](docs/getting-started.md) | [Agents, MCP and model providers](docs/guides/agents-mcp-providers.md) | [Backlog: tasks to pick up](backlog/README.md) |
 | [Your first governed change](docs/tutorials/first-governed-change.md) | [The context layer](docs/context-layer.md) | [Good first contributions](docs/contributing/good-first-contributions.md) |
 | [Concepts](docs/concepts.md) | [Fast lane and batches](docs/guides/fast-lane.md) | [Testing task list](docs/contributing/testing-tasks.md) |
-| [Use cases](docs/use-cases.md) | [Agents, MCP and model providers](docs/guides/agents-mcp-providers.md) | [Feedback](docs/feedback.md) |
+| [Use cases](docs/use-cases.md) | [Governance](GOVERNANCE.md) | [Feedback](docs/feedback.md) |
 | [Examples](docs/examples.md) | [Evaluation and hold-out tests](docs/guides/evaluation-and-holdout.md) | [Roadmap](ROADMAP.md) |
 | [Troubleshooting](docs/troubleshooting.md) | [Best practices](docs/best-practices.md) | [Security](SECURITY.md) |
 | [FAQ](docs/faq.md) | [Design decisions](docs/design/DECISIONS.md) | [Code of conduct](CODE_OF_CONDUCT.md) |
+| [Support](SUPPORT.md) | [AI usage policy](AI_USAGE.md) | [AGENTS.md: rules for AI contributors](AGENTS.md) |
 
 Reference: [FEATURES.md](FEATURES.md) (439 features with status), [COMPARISON.md](COMPARISON.md) (109 approaches),
 [CHANGELOG](aidlc-kit/CHANGELOG.md), and the process documents in [`aidlc-kit/.aidlc/process/`](aidlc-kit/.aidlc/process/).
@@ -117,6 +170,7 @@ All docs: [docs/README.md](docs/README.md).
 |---|---|
 | [`aidlc-kit/`](aidlc-kit/) | the kit: this is what gets copied into your repository (verified by `KIT_MANIFEST.json`) |
 | [`docs/`](docs/) | developer documentation |
+| [`backlog/`](backlog/) | open tasks for contributors and AI agents, one file each |
 | [`get.sh`](get.sh), [`get.ps1`](get.ps1) | one-line installers |
 | [`releases/`](releases/) | zips of earlier releases (v2 to v3.5) |
 | [`scripts/`](scripts/) | maintainer scripts (regenerate the FEATURES.md summary) |

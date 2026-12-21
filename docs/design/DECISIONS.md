@@ -1,7 +1,7 @@
 # v4 decisions (ADR summaries)
 
-Each entry: the question, what we chose, why, and what would change our mind. The user's questions from the v4
-request are answered here; details live in `aidlc-kit/.aidlc/process/42-harness-v4.md`.
+Each entry: the question, what we chose, why, and what would change our mind. The questions raised for v4 are answered
+here; details live in `aidlc-kit/.aidlc/process/42-harness-v4.md`.
 
 ## D1. Build on an open-source harness, or our own?
 

@@ -8,6 +8,7 @@ Pick the page for what you want to do. Every page opens with the point, then the
 |---|---|
 | [Getting started](getting-started.md) | install, first run, the five commands, then your first real task |
 | [Tutorial: your first governed change](tutorials/first-governed-change.md) | a full walk-through in your own repository, with expected output |
+| [Philosophy](philosophy.md) | why aidlc exists, what it believes, what it is not, the trade-offs it chose |
 | [Concepts](concepts.md) | gates, risk classes, contracts, EARS criteria, autonomy, evidence, the ledger |
 | [Use cases](use-cases.md) | which setup fits a solo developer, a team lead, a consultancy, a regulated team, a monorepo |
 | [Examples](examples.md) | copy-paste recipes: fast lane, hold-out tests, bisect, spec import, MCP, providers |
@@ -37,6 +38,9 @@ Pick the page for what you want to do. Every page opens with the point, then the
 | Page | For |
 |---|---|
 | [Contributing](../CONTRIBUTING.md) | how to work on aidlc itself |
+| [Backlog](../backlog/README.md) | 18 ready-to-pick tasks for people and AI agents, each with scope and acceptance criteria |
+| [AGENTS.md](../AGENTS.md) and [AI usage policy](../AI_USAGE.md) | rules for AI agents that contribute, and how to disclose AI help |
+| [Governance](../GOVERNANCE.md) and [support](../SUPPORT.md) | who decides what, and where to get help |
 | [Good first contributions](contributing/good-first-contributions.md) | small, well-defined tasks for newcomers, most of them reading and testing |
 | [Testing task list](contributing/testing-tasks.md) | scenarios S1 to S10 with pass conditions and a report template |
 | [Feedback](feedback.md) | where to say what worked and what did not |

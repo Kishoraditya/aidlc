@@ -15,7 +15,11 @@ tasks, most of them reading, running and reporting.
 3. **Comparison corrections**: a row in [COMPARISON.md](COMPARISON.md) that misdescribes a tool, with a source.
 4. **Adapters**: an agent CLI whose flags changed or that aidlc does not drive yet (`harness.py`).
 5. **Bug fixes** with a failing test first.
-6. **Features** from the [roadmap](ROADMAP.md); please open an issue before a large change.
+6. **Features** from the [backlog](backlog/README.md) (each task has scope and acceptance criteria) or the
+   [roadmap](ROADMAP.md); please open an issue before a large change.
+
+Using an AI agent? Welcome. Read [AGENTS.md](AGENTS.md) and [AI_USAGE.md](AI_USAGE.md), and disclose it in the pull
+request.
 
 ## Set up
 
