@@ -1,0 +1,17 @@
+# Dependabot version updates. The kit itself is stdlib-only Python with no dependency manifest, so the only
+# dependencies to keep current are the GitHub Actions used by .github/workflows/ (pinned to commit SHAs).
+# Security alerts and security updates are separate repository settings (Settings → Advanced Security).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns: ["*"]
+    labels: [dependencies]
+    commit-message:
+      prefix: "ci"

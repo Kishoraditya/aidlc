@@ -162,7 +162,7 @@ in [FEATURES.md](FEATURES.md).
 
 Reference: [FEATURES.md](FEATURES.md) (439 features with status), [COMPARISON.md](COMPARISON.md) (109 approaches),
 [CHANGELOG](aidlc-kit/CHANGELOG.md), and the process documents in [`aidlc-kit/.aidlc/process/`](aidlc-kit/.aidlc/process/).
-All docs: [docs/README.md](docs/README.md).
+All docs: [docs/README.md](docs/README.md), also browsable in the [wiki](https://github.com/Kishoraditya/aidlc/wiki).
 
 ## Repository layout
 

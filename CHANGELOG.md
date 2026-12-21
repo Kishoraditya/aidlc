@@ -7,6 +7,8 @@ Repository-level changes (docs, community files, workflows) are listed here.
 ## [Unreleased]
 
 ### Changed
+- The wiki mirrors the docs, rebuilt by the `wiki` workflow on every docs change (edit `docs/`, not the wiki).
+- Dependabot keeps the pinned GitHub Actions current; code-of-conduct reports have an email contact.
 - CI, CodeQL, the weekly agent-flag check and tag releases run automatically again (21 Dec 2026); standard runners are
   free on the public repository.
 
