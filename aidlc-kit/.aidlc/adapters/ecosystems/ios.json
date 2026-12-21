@@ -1,0 +1,61 @@
+{
+  "name": "ios",
+  "_doc": "Ecosystem adapter (declarative, v3.3). UNTESTED against a real project of this type in the kit's self-tests: detection is tested, commands are templates.",
+  "detect": [
+    "**/*.xcodeproj/project.pbxproj",
+    "**/*.xcworkspace/contents.xcworkspacedata",
+    "Package.swift",
+    "Podfile"
+  ],
+  "runtime": {
+    "bin": "xcodebuild",
+    "version_cmd": "xcodebuild -version"
+  },
+  "install": [
+    {
+      "when": "Podfile",
+      "cmd": "pod install",
+      "bin": "pod"
+    },
+    {
+      "when": "Package.swift",
+      "cmd": "swift package resolve",
+      "bin": "swift"
+    }
+  ],
+  "build": [
+    {
+      "when": "Package.swift",
+      "cmd": "swift build"
+    },
+    {
+      "cmd": "xcodebuild -scheme \"$AIDLC_XCODE_SCHEME\" -destination 'generic/platform=iOS Simulator' build"
+    }
+  ],
+  "test": [
+    {
+      "when": "Package.swift",
+      "cmd": "swift test"
+    },
+    {
+      "cmd": "xcodebuild test -scheme \"$AIDLC_XCODE_SCHEME\" -destination 'platform=iOS Simulator,name=iPhone 15'"
+    }
+  ],
+  "lint": [
+    {
+      "cmd": "swiftlint",
+      "bin": "swiftlint"
+    }
+  ],
+  "typecheck": [],
+  "audit": null,
+  "source_globs": [
+    "**/*.swift",
+    "**/*.m"
+  ],
+  "test_globs": [
+    "**/*Tests/**"
+  ],
+  "image": null,
+  "notes": "macOS-only toolchain: headless agents need a macOS runner; the Linux sandbox backends cannot build iOS."
+}

@@ -1,0 +1,43 @@
+# aidlc documentation
+
+Pick the page for what you want to do. Every page opens with the point, then the steps.
+
+## Learn
+
+| Page | For |
+|---|---|
+| [Getting started](getting-started.md) | install, first run, the five commands, then your first real task |
+| [Tutorial: your first governed change](tutorials/first-governed-change.md) | a full walk-through in your own repository, with expected output |
+| [Concepts](concepts.md) | gates, risk classes, contracts, EARS criteria, autonomy, evidence, the ledger |
+| [Use cases](use-cases.md) | which setup fits a solo developer, a team lead, a consultancy, a regulated team, a monorepo |
+| [Examples](examples.md) | copy-paste recipes: fast lane, hold-out tests, bisect, spec import, MCP, providers |
+| [FAQ](faq.md) | short answers to the questions testers ask first |
+
+## Use
+
+| Page | For |
+|---|---|
+| [Fast lane and batches](guides/fast-lane.md) | fewer reviews for small work, batch bisection |
+| [Agents, MCP and model providers](guides/agents-mcp-providers.md) | driving Claude Code, Codex, Gemini CLI and others; MCP; provider roles |
+| [Evaluation and hold-out tests](guides/evaluation-and-holdout.md) | what the evaluator checks, reviewer models, hidden tests |
+| [Best practices](best-practices.md) | how to get the most from it in the first two weeks |
+| [Troubleshooting](troubleshooting.md) | real errors we hit, what they mean, how to fix them |
+
+## Understand
+
+| Page | For |
+|---|---|
+| [Architecture](architecture.md) | the layers, the modules, the state model and the trust model, with diagrams |
+| [The context layer](context-layer.md) | retrieval, task boundaries, the task card, expansions, shell reads |
+| [Design decisions](design/DECISIONS.md) and [adoption notes](design/ADOPTION.md) | why it is built this way, and what it took from 60 other approaches |
+| [Process documents](../aidlc-kit/.aidlc/process/) | the 43 reference documents the kit installs (`00-start-here.md` first) |
+
+## Take part
+
+| Page | For |
+|---|---|
+| [Contributing](../CONTRIBUTING.md) | how to work on aidlc itself |
+| [Good first contributions](contributing/good-first-contributions.md) | small, well-defined tasks for newcomers, most of them reading and testing |
+| [Testing task list](contributing/testing-tasks.md) | scenarios S1 to S10 with pass conditions and a report template |
+| [Feedback](feedback.md) | where to say what worked and what did not |
+| [Maintainers: releasing](maintainers/releasing.md), [publishing](maintainers/publishing.md), [CI](maintainers/ci.md) | release steps, repository settings, running and re-enabling CI |

@@ -1,0 +1,20 @@
+name: Feature / query
+description: A new capability. An agent will run AI-DLC Inception on it.
+labels: ["type:feature", "aidlc:inception"]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: Problem / user need, description: "Who is affected, what hurts, and the evidence" }
+    validations: { required: true }
+  - type: textarea
+    id: outcome
+    attributes: { label: Desired outcome and success metric }
+    validations: { required: true }
+  - type: textarea
+    id: constraints
+    attributes: { label: Constraints / non-goals }
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Suspected risk class
+      options: ["XS trivial", "S small", "M medium", "L large", "R risky (auth/payments/PII/infra/migrations)"]

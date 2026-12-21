@@ -1,0 +1,79 @@
+# Agent registry: WHO can work in this repo (capabilities).
+# WHAT each role is allowed to do lives in .aidlc/policy/permissions.yaml (authority).
+# Fields are A2A agent-card compatible (name, description, url, skills) so remote agents can be published as A2A cards.
+# Changes need CODEOWNERS approval (an agent must not register itself).
+
+agents:
+  - id: claude-code
+    aliases: [claude, claude-code-web]                       # AIDLC_AGENT values that resolve to this entry
+    name: Claude Code
+    vendor: Anthropic
+    models: [claude-opus-5-5, claude-sonnet-5-5]      # update to what you actually use
+    interface: cli                                      # cli | ide | cloud | a2a
+    url: null                                           # A2A endpoint for remote agents
+    instruction_file: CLAUDE.md                         # → AGENTS.md
+    supports: {hooks: true, sandbox: true, worktrees: true, subagents: true, skills: true, mcp: true}
+    roles: [planner, architect, builder, tester, reviewer, security, doc-keeper, orchestrator]
+    max_autonomy: L3
+    identity: bot-claude                                # git author / GitHub App per agent
+    notes: "Strong long-horizon planning. Use a different family as reviewer of its own builds."
+
+  - id: codex-cli
+    aliases: [codex]                       # AIDLC_AGENT values that resolve to this entry
+    name: OpenAI Codex CLI
+    vendor: OpenAI
+    models: [<set>]
+    interface: cli
+    instruction_file: AGENTS.md
+    supports: {hooks: <check>, sandbox: true, worktrees: true, subagents: <check>, skills: true, mcp: true}
+    roles: [builder, tester, reviewer]
+    max_autonomy: L2
+    identity: bot-codex
+
+  - id: gemini-cli
+    aliases: [gemini]                       # AIDLC_AGENT values that resolve to this entry
+    name: Gemini CLI
+    vendor: Google
+    models: [<set>]
+    interface: cli
+    instruction_file: GEMINI.md
+    supports: {hooks: <check>, sandbox: <check>, worktrees: true, skills: true, mcp: true}
+    roles: [planner, reviewer, builder]
+    max_autonomy: L2
+    identity: bot-gemini
+
+  - id: kiro
+    aliases: [kiro-cli]                       # AIDLC_AGENT values that resolve to this entry
+    name: Kiro
+    vendor: AWS
+    interface: ide
+    instruction_file: .kiro/steering/aidlc.md
+    roles: [planner, builder]
+    max_autonomy: L2
+    identity: bot-kiro
+
+  - id: copilot
+    aliases: [copilot-agent, github-copilot]                       # AIDLC_AGENT values that resolve to this entry
+    name: GitHub Copilot (agent mode / coding agent)
+    vendor: GitHub
+    interface: cloud
+    instruction_file: .github/copilot-instructions.md
+    roles: [builder, reviewer]
+    max_autonomy: L2
+    identity: copilot
+
+humans:
+  - id: aidlc-pipeline
+    aliases: [orchestrator]
+    name: AI-DLC pipeline (the harness itself)
+    interface: cli
+    roles: [orchestrator]
+    max_autonomy: L3
+    notes: "Used by `aidlc build-and-test --run` when it drives a headless agent. Not a model."
+
+  - id: human:lead
+    name: <Lead name>
+    approves: [gate1, gate2, gate3, adr]
+  - id: human:reviewer
+    name: <Reviewer name>
+    approves: [gate2]

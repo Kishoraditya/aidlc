@@ -1,0 +1,40 @@
+name: Test report
+description: Results from a scenario in docs/contributing/testing-tasks.md (pass or fail, both help)
+labels: [test-report]
+body:
+  - type: dropdown
+    id: scenario
+    attributes:
+      label: Scenario
+      options: [S1 Install and first run, S2 One governed change, S3 Platform check, S4 Agent adapter, S5 Model provider, S6 Fast lane on a backlog, S7 MCP, S8 Guided demo, S9 Hold-out tests, S10 Batch bisect]
+    validations: { required: true }
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options: [pass, fail, partly]
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS + version · Python · git · aidlc commit · agent + version (S4) · provider + model (S5)
+    validations: { required: true }
+  - type: textarea
+    id: did
+    attributes:
+      label: What I did
+      render: shell
+  - type: textarea
+    id: saw
+    attributes:
+      label: What I saw
+      description: Paste output (trim long logs). For failures, attach `./aidlc issue-report` output.
+  - type: input
+    id: time
+    attributes:
+      label: Time taken
+  - type: textarea
+    id: docs
+    attributes:
+      label: Anything unclear in the docs

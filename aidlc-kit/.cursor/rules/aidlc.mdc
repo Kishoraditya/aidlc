@@ -1,0 +1,7 @@
+---
+description: AI-DLC / AI-first SDLC process for this repository
+alwaysApply: true
+---
+
+Follow `AGENTS.md` at the repository root. It is the single source of truth for process, commands and rules.
+Start with its boot sequence (§0), then `.aidlc/00-start-here.md`.

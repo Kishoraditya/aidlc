@@ -1,0 +1,15 @@
+# AI-DLC: append-only logs merge without conflicts across parallel branches
+# Line endings: LF in the repository on every OS (Windows checkouts too), so hashes, locks and diffs agree (KC-3/4/5/10).
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.zip binary
+.aidlc/state/**/*.jsonl merge=union
+.aidlc/state/**/log.md merge=union
+# The ledger is hash-chained: never union-merge it (that forks the chain, KC-9). `aidlc init` registers this driver;
+# without it git falls back to a normal text merge, then run ./aidlc ledger rebase.
+.aidlc/state/ledger.jsonl merge=aidlc-ledger

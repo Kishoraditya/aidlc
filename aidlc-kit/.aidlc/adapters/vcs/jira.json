@@ -1,0 +1,12 @@
+{
+  "name": "jira",
+  "_doc": "Work-tracking / code-hosting adapter used by `aidlc intake`, `aidlc pr` and `aidlc issue sync`.",
+  "api": "rest",
+  "env": [
+    "JIRA_URL",
+    "JIRA_EMAIL",
+    "JIRA_API_TOKEN"
+  ],
+  "issue_view": "GET {JIRA_URL}/rest/api/3/issue/{id}",
+  "issue_comment": "POST {JIRA_URL}/rest/api/3/issue/{id}/comment"
+}

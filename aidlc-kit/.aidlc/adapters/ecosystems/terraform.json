@@ -1,0 +1,40 @@
+{
+  "name": "terraform",
+  "_doc": "Ecosystem adapter (declarative). Edit commands for your repo or add a new file; see ../README.md",
+  "detect": [
+    "**/*.tf"
+  ],
+  "runtime": {
+    "bin": "terraform",
+    "version_cmd": "terraform version",
+    "version_files": {
+      ".terraform-version": "^([0-9.]+)",
+      "versions.tf": "required_version\\s*=\\s*\"([^\"]+)\""
+    }
+  },
+  "install": [
+    {
+      "when": "**/*.tf",
+      "cmd": "terraform init -backend=false"
+    }
+  ],
+  "build": [],
+  "test": [
+    {
+      "cmd": "terraform validate"
+    }
+  ],
+  "lint": [
+    {
+      "cmd": "terraform fmt -check -recursive"
+    }
+  ],
+  "typecheck": [],
+  "audit": "trivy config --exit-code 1 .",
+  "source_globs": [
+    "**/*.tf"
+  ],
+  "test_globs": [],
+  "plan": "terraform plan -lock=false -input=false",
+  "image": "hashicorp/terraform:1.9"
+}

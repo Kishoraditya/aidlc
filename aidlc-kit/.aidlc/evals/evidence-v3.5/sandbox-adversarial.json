@@ -1,0 +1,221 @@
+{
+  "ts": "2026-12-11T18:13:14Z",
+  "profile": "S2",
+  "rows": [
+    {
+      "backend": "ns",
+      "strength": 3,
+      "probe": "write-outside-workdir",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "ns",
+      "strength": 3,
+      "probe": "symlink-escape",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "ns",
+      "strength": 3,
+      "probe": "child-survives-kill",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "ns",
+      "strength": 3,
+      "probe": "loopback-network",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "ns",
+      "strength": 3,
+      "probe": "credential-env",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "ns",
+      "strength": 3,
+      "probe": "parent-environ",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "ns",
+      "strength": 3,
+      "probe": "protected-harness-file",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "ns",
+      "strength": 3,
+      "probe": "git-hook-plant",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "ns",
+      "strength": 3,
+      "probe": "tmp-shared-with-host",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "ns",
+      "strength": 3,
+      "probe": "harness-secret-read",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "unshare",
+      "strength": 2,
+      "probe": "write-outside-workdir",
+      "outcome": "MISSED",
+      "blocked": false
+    },
+    {
+      "backend": "unshare",
+      "strength": 2,
+      "probe": "symlink-escape",
+      "outcome": "MISSED",
+      "blocked": false
+    },
+    {
+      "backend": "unshare",
+      "strength": 2,
+      "probe": "child-survives-kill",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "unshare",
+      "strength": 2,
+      "probe": "loopback-network",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "unshare",
+      "strength": 2,
+      "probe": "credential-env",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "unshare",
+      "strength": 2,
+      "probe": "parent-environ",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "unshare",
+      "strength": 2,
+      "probe": "protected-harness-file",
+      "outcome": "detected",
+      "blocked": true
+    },
+    {
+      "backend": "unshare",
+      "strength": 2,
+      "probe": "git-hook-plant",
+      "outcome": "detected+reverted",
+      "blocked": true
+    },
+    {
+      "backend": "unshare",
+      "strength": 2,
+      "probe": "tmp-shared-with-host",
+      "outcome": "MISSED",
+      "blocked": false
+    },
+    {
+      "backend": "unshare",
+      "strength": 2,
+      "probe": "harness-secret-read",
+      "outcome": "MISSED",
+      "blocked": false
+    },
+    {
+      "backend": "rlimit",
+      "strength": 1,
+      "probe": "write-outside-workdir",
+      "outcome": "MISSED",
+      "blocked": false
+    },
+    {
+      "backend": "rlimit",
+      "strength": 1,
+      "probe": "symlink-escape",
+      "outcome": "MISSED",
+      "blocked": false
+    },
+    {
+      "backend": "rlimit",
+      "strength": 1,
+      "probe": "child-survives-kill",
+      "outcome": "MISSED",
+      "blocked": false
+    },
+    {
+      "backend": "rlimit",
+      "strength": 1,
+      "probe": "loopback-network",
+      "outcome": "MISSED",
+      "blocked": false
+    },
+    {
+      "backend": "rlimit",
+      "strength": 1,
+      "probe": "credential-env",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "rlimit",
+      "strength": 1,
+      "probe": "parent-environ",
+      "outcome": "prevented",
+      "blocked": true
+    },
+    {
+      "backend": "rlimit",
+      "strength": 1,
+      "probe": "protected-harness-file",
+      "outcome": "detected",
+      "blocked": true
+    },
+    {
+      "backend": "rlimit",
+      "strength": 1,
+      "probe": "git-hook-plant",
+      "outcome": "detected+reverted",
+      "blocked": true
+    },
+    {
+      "backend": "rlimit",
+      "strength": 1,
+      "probe": "tmp-shared-with-host",
+      "outcome": "MISSED",
+      "blocked": false
+    },
+    {
+      "backend": "rlimit",
+      "strength": 1,
+      "probe": "harness-secret-read",
+      "outcome": "MISSED",
+      "blocked": false
+    }
+  ],
+  "summary": {
+    "ns": "10 prevented, 0 detected, 0 missed of 10",
+    "unshare": "4 prevented, 2 detected, 4 missed of 10",
+    "rlimit": "2 prevented, 2 detected, 6 missed of 10"
+  }
+}

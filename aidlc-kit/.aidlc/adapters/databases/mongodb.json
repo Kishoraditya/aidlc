@@ -1,0 +1,19 @@
+{
+  "name": "mongodb",
+  "_doc": "Database adapter: detection, health check and SAFE reset (local/test databases only).",
+  "detect_deps": [
+    "pymongo",
+    "mongoose",
+    "mongodb",
+    "motor"
+  ],
+  "detect_images": [
+    "mongo"
+  ],
+  "health": "mongosh --quiet --eval 'db.runCommand({ping:1})'",
+  "reset": "mongosh --quiet --eval 'db.dropDatabase()' ${AIDLC_DB:-app_test}",
+  "url_env": [
+    "MONGODB_URI",
+    "MONGO_URL"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "name": "node",
+  "_doc": "Ecosystem adapter (declarative). Edit commands for your repo or add a new file; see ../README.md",
+  "detect": [
+    "package.json"
+  ],
+  "runtime": {
+    "bin": "node",
+    "version_cmd": "node --version",
+    "version_files": {
+      ".nvmrc": "v?([0-9][0-9.]*)",
+      ".node-version": "v?([0-9][0-9.]*)",
+      "package.json": "\"node\"\\s*:\\s*\"([^\"]+)\"",
+      ".tool-versions": "^nodejs\\s+([0-9.]+)"
+    }
+  },
+  "install": [
+    {
+      "when": "pnpm-lock.yaml",
+      "cmd": "pnpm install --frozen-lockfile",
+      "bin": "pnpm"
+    },
+    {
+      "when": "yarn.lock",
+      "cmd": "yarn install --frozen-lockfile",
+      "bin": "yarn"
+    },
+    {
+      "when": "bun.lockb",
+      "cmd": "bun install",
+      "bin": "bun"
+    },
+    {
+      "when": "package-lock.json",
+      "cmd": "npm ci"
+    },
+    {
+      "when": "package.json",
+      "cmd": "npm install"
+    }
+  ],
+  "build": [
+    {
+      "if_script": "build",
+      "cmd": "npm run build --silent"
+    }
+  ],
+  "test": [
+    {
+      "if_script": "test",
+      "cmd": "npm test --silent"
+    }
+  ],
+  "lint": [
+    {
+      "if_script": "lint",
+      "cmd": "npm run lint --silent"
+    }
+  ],
+  "typecheck": [
+    {
+      "if_script": "typecheck",
+      "cmd": "npm run typecheck --silent"
+    },
+    {
+      "if_dep": "typescript",
+      "cmd": "npx tsc --noEmit"
+    }
+  ],
+  "audit": "npm audit --audit-level=high",
+  "source_globs": [
+    "**/*.js",
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.jsx",
+    "**/*.mjs"
+  ],
+  "test_globs": [
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/__tests__/**"
+  ],
+  "image": "node:22-slim"
+}

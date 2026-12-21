@@ -1,0 +1,11 @@
+flowchart TB
+  subgraph prod["prod (cloud/region)"]
+    lb[Load balancer] --> svc1[api x3]
+    svc1 --> db[(Managed Postgres, PITR)]
+    svc1 --> cache[(Redis)]
+  end
+  subgraph staging["staging"]
+    lb2[LB] --> svc2[api x1] --> db2[(Postgres)]
+  end
+  ci[CI/CD] -- "deploy on tag (Gate 3)" --> prod
+  ci -- "deploy on main" --> staging

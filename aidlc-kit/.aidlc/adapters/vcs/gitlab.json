@@ -1,0 +1,13 @@
+{
+  "name": "gitlab",
+  "_doc": "Work-tracking / code-hosting adapter used by `aidlc intake`, `aidlc pr` and `aidlc issue sync`.",
+  "cli": "glab",
+  "detect_remote": "gitlab",
+  "issue_view": "glab issue view {id} --output json",
+  "issue_comment": "glab issue note {id} --message {body}",
+  "pr_create": "glab mr create --source-branch {branch} --target-branch {base} --title {title} --description {body} --yes",
+  "pr_edit": "glab mr update {pr} --description {body}",
+  "pr_view": "glab mr view {pr} --output json",
+  "pr_for_branch": "glab mr list --source-branch {branch} --output json",
+  "checks": "glab ci status --branch {branch}"
+}

@@ -1,0 +1,29 @@
+# Role → permissions (authority). Enforced by .aidlc/policy/guard.py where the harness supports hooks,
+# and by CI / branch protection everywhere. Least agency: grant the minimum per role.
+# Rule-of-Two profile: A = untrusted input, B = sensitive data/secrets, C = external action/state change.
+
+# Machine-enforced defaults (deny paths, protected branches, network allowlist, blocked commands)
+# live in guard-rules.json and are enforced by guard.py. This file defines per-role authority.
+defaults: {enforced_by: ".aidlc/policy/guard.py", rules: ".aidlc/policy/guard-rules.json"}
+
+roles:
+  orchestrator: {write: [".aidlc/state/backlog.md", ".aidlc/state/mailbox/**", ".aidlc/state/LOCK"], code: false, push: true, rule_of_two: "A+C"}
+  planner:      {write: [".aidlc/state/tasks/**", ".aidlc/state/backlog.md"], code: false, push: true, rule_of_two: "A+C"}
+  architect:    {write: [".aidlc/state/decisions/**", ".aidlc/state/architecture.md", ".aidlc/state/tasks/**"], code: false, push: true, rule_of_two: "A+C"}
+  builder:      {write: ["<task touches>", "tests/**", ".aidlc/state/tasks/<task>/**"], code: true, push: true, rule_of_two: "A+C", secrets: false}
+  tester:       {write: ["tests/**", ".aidlc/state/tasks/<task>/**"], code: false, push: true, rule_of_two: "A+C"}
+  reviewer:     {write: [".aidlc/state/tasks/<task>/review.md"], code: false, push: false, comment: true, rule_of_two: "A"}
+  security:     {write: [".aidlc/state/tasks/<task>/**"], code: false, push: false, comment: true, rule_of_two: "A+B", secrets: "read-scan-only"}
+  doc-keeper:   {write: ["CHANGELOG.md", "README.md", "docs/**", ".aidlc/state/learning-log.md"], code: false, push: true, rule_of_two: "C"}
+  release:      {write: ["CHANGELOG.md"], code: false, push: true, tag: true, rule_of_two: "B+C", untrusted_input: false}
+
+never_without_human:
+  - merge to protected branch
+  - approve a PR
+  - accept an ADR
+  - production deploy / infra apply
+  - delete data, branches, buckets, or tests
+  - rotate or read production secrets
+  - change .aidlc/policy/**, .aidlc/CONSTITUTION.md, AGENTS.md, CODEOWNERS, .github/workflows/**
+  - aidlc approve | unpause | gate-override | lock | restore | task reject/unblock (enforced by core + guard)
+  - raise budgets or autonomy levels

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-DLC Control Centre</title>
+<style>
+:root{--bg:#f7f8fa;--panel:#fff;--ink:#1d2330;--muted:#667085;--line:#e4e7ec;--accent:#3b6fe0;--ok:#1e8e3e;--warn:#e8710a;--bad:#d93025}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--panel:#171b23;--ink:#e6e9ef;--muted:#98a2b3;--line:#2a303b;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;font-weight:650}header .meta{color:var(--muted);font-size:12px}
+nav{display:flex;gap:4px;padding:8px 22px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{border:0;background:none;color:var(--muted);padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit;white-space:nowrap}
+nav button.on{background:var(--bg);color:var(--ink);font-weight:600}
+main{padding:20px 22px;max-width:1400px;margin:0 auto}section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em}.kpi .l{color:var(--muted);font-size:12px;margin-top:2px}
+h2{font-size:15px;margin:22px 0 10px}table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}th{color:var(--muted);font-weight:600;font-size:12px;background:var(--bg)}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;color:#fff;font-size:11.5px;font-weight:600}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent)}
+.row{display:flex;gap:10px;align-items:center;margin:4px 0}.row .k{width:170px;color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .bar{flex:1}
+.svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:auto;padding:8px}
+svg text{font:12px system-ui;fill:var(--ink)}svg .sub{fill:var(--muted);font-size:10.5px}
+.edge{fill:none;stroke:var(--muted);stroke-width:1.4;opacity:.55}.edge.flow{stroke:var(--warn);opacity:.95;stroke-dasharray:6 6;animation:dash 0.9s linear infinite}
+.edge.bad{stroke:var(--bad);opacity:1;stroke-width:2.6}@keyframes dash{to{stroke-dashoffset:-12}}
+.node rect{rx:9;stroke:rgba(0,0,0,.15)}.node text{fill:#fff}.node .sub{fill:rgba(255,255,255,.85)}
+.mnode rect{rx:8;fill:var(--bg);stroke:var(--line)}
+.controls{display:flex;gap:10px;align-items:center;margin:10px 0}.controls input[type=range]{flex:1}
+button.b{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+input.f{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);width:320px}
+.muted{color:var(--muted)}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}code{font-size:12px}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}.tl div{margin:6px 0}.tl .t{color:var(--muted);font-size:11.5px;margin-right:8px}
+.legend span{display:inline-flex;align-items:center;gap:5px;margin-right:12px;font-size:12px;color:var(--muted)}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+<header><h1>AI-DLC Control Centre</h1><div class="meta" id="meta"></div><div class="meta"><a href="status.html">Status (MVP, plan, blockers)</a> · <a href="board.html">Kanban board</a> · <a href="health.html">Project health</a></div></header>
+<nav id="nav"></nav>
+<main>
+<section id="overview"></section><section id="tasks"></section><section id="agents"></section><section id="approvals"></section>
+<section id="trace"></section><section id="obs"></section><section id="arch"></section><section id="sec"></section><section id="decisions"></section>
+</main>
+<script>
+const D = /*__DATA__*/null;
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pill = s => `<span class="pill" style="background:${D.colors[s]||'#888'}">${esc(s)}</span>`;
+const TABS = [["overview","Overview"],["tasks","Task graph"],["agents","Agent operations"],["approvals","Approvals"],
+  ["trace","Traceability"],["obs","Observability"],["arch","Architecture"],["sec","Security & compliance"],["decisions","Decision timeline"]];
+$("#meta").textContent = `${D.repo} · generated ${D.generated} · framework ${D.framework} · policy ${D.policy}`;
+$("#nav").innerHTML = TABS.map(([id,l],i)=>`<button data-t="${id}" class="${i?'':'on'}">${l}</button>`).join("");
+$("#nav").onclick = e => { const t=e.target.dataset.t; if(!t) return; document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t)); };
+$("#overview").classList.add("on");
+const bars = (obj, fmt=v=>v) => { const e=Object.entries(obj).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]); const m=Math.max(1,...e.map(x=>x[1]));
+  return e.length? e.map(([k,v])=>`<div class="row"><div class="k" title="${esc(k)}">${esc(k)}</div><div class="bar"><i style="width:${100*v/m}%"></i></div><div style="width:80px;text-align:right">${fmt(v)}</div></div>`).join("") : '<div class="muted">no data yet</div>'; };
+
+/* ---------- DAG layout + SVG renderer (cycle-safe longest-path layering) ---------- */
+function layout(nodes, edges){
+  const L = Object.fromEntries(nodes.map(n=>[n,0]));
+  for(let k=0;k<nodes.length;k++){ let ch=false; for(const [a,b] of edges){ if(L[a]!==undefined && L[b]!==undefined && L[b]<L[a]+1 && L[a]+1<nodes.length){L[b]=L[a]+1;ch=true;} } if(!ch)break; }
+  const layers=[]; nodes.forEach(n=>{(layers[L[n]] ||= []).push(n);});
+  const pos={}; layers.forEach((ns,i)=>{ ns.sort((x,y)=>{ const bx=edges.filter(e=>e[1]===x).map(e=>pos[e[0]]?.y??0), by=edges.filter(e=>e[1]===y).map(e=>pos[e[0]]?.y??0);
+      const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0; return avg(bx)-avg(by); });
+    ns.forEach((n,j)=>pos[n]={x:20+i*230,y:20+j*70}); });
+  return {pos, w:Math.max(400,layers.length*230+40), h:Math.max(160,Math.max(...layers.map(l=>l.length),1)*70+30)};
+}
+function curve(p,q,w=180,h=48){ const x1=p.x+w,y1=p.y+h/2,x2=q.x,y2=q.y+h/2,dx=Math.max(40,(x2-x1)/2); return `M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`; }
+
+/* ---------- Overview ---------- */
+(function(){
+  const T=D.tasks, n=T.length, c=s=>T.filter(t=>s.includes(t.status)).length;
+  const verified=c(["verified","awaiting_approval","approved","integrated","done"]), cost=T.reduce((s,t)=>s+t.cost,0), tok=T.reduce((s,t)=>s+t.tokens,0);
+  const aud=D.audit.total?`${D.audit.passed}/${D.audit.total}`:"not run";
+  const ent=D.enterprise.total?Math.round(100*D.enterprise.filled/D.enterprise.total)+"%":"0%";
+  const k=(v,l,cls="")=>`<div class="card kpi"><div class="v ${cls}">${v}</div><div class="l">${l}</div></div>`;
+  const dist={}; T.forEach(t=>dist[t.status]=(dist[t.status]||0)+1);
+  $("#overview").innerHTML = `<div class="grid">${k(D.readiness+"/100","Release readiness score",D.readiness>=80?"ok":D.readiness>=50?"warn":"bad")}
+   ${k(`${verified}/${n}`,"Tasks verified (not just implemented)")}${k(D.approvals_pending.length,"Awaiting human approval","warn")}
+   ${k(c(["blocked","failed"]),"Blocked / failed",c(["blocked","failed"])?"bad":"")}${k("$"+cost.toFixed(2),"Agent cost (recorded)")}
+   ${k(tok.toLocaleString(),"Tokens (recorded)")}${k(aud,"Audit checks passed")}${k(ent,"Enterprise context answered")}</div>
+   <div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><h2 style="margin-top:0">Status distribution</h2>${bars(dist)}</div>
+   <div class="card"><h2 style="margin-top:0">Quality gates</h2>${D.gates.map(g=>`<div>${g.required?"🔒":"◌"} <b>${esc(g.name)}</b> <code class="muted">${esc(g.cmd)}</code></div>`).join("")||'<span class="muted">none: run aidlc init</span>'}</div></div>
+   <div class="card"><h2 style="margin-top:0">Repository</h2><div class="muted">${esc(JSON.stringify(D.analysis.languages||{}))} · ${D.analysis.dependencies??0} dependencies (${D.analysis.unpinned_dependencies??0} unpinned) · ${D.analysis.env_vars??0} env vars · ${D.analysis.modules??0} modules · tech-debt items: ${D.debt.length} · flaky tests: ${Object.keys(D.flaky).length}</div></div>`;
+})();
+
+/* ---------- Task graph + replay simulation ---------- */
+(function(){
+  const T=D.tasks, ids=T.map(t=>t.id), edges=T.flatMap(t=>t.deps.filter(d=>ids.includes(d)).map(d=>[d,t.id]));
+  const {pos,w,h}=layout(ids,edges); const by=Object.fromEntries(T.map(t=>[t.id,t]));
+  const active=new Set(["claimed","context_ready","executing","implemented","verifying"]);
+  const legend=Object.entries(D.colors).map(([k,v])=>`<span><i style="background:${v}"></i>${k}</span>`).join("");
+  const steps=T.flatMap(t=>t.history.map(hh=>({ts:hh.ts,id:t.id,to:hh.to}))).sort((a,b)=>a.ts.localeCompare(b.ts));
+  $("#tasks").innerHTML=`<div class="legend">${legend}</div><div class="controls"><button class="b" id="play">▶ Replay history</button>
+    <input type="range" id="tl" min="0" max="${steps.length}" value="${steps.length}"><span id="tlab" class="muted" style="width:220px">now</span></div>
+    <div class="svgwrap"><svg id="tg" width="${w}" height="${h}"></svg></div><h2>Tasks</h2><table><tr><th>Task</th><th>Title</th><th>Status</th><th>Risk/size</th><th>Owner</th>
+    <th>Acceptance</th><th>Verified</th><th>Context tokens</th><th>Cost</th></tr>${T.map(t=>`<tr><td><b>${t.id}</b></td><td>${esc(t.title)}</td><td>${pill(t.status)}</td>
+    <td>${esc(t.risk)}/${esc(t.size)}m</td><td>${esc(t.owner)}</td><td>${t.acc_pass}/${t.acc_total}</td>
+    <td>${t.verified?(t.fresh?'<span class="ok">✔ fresh</span>':'<span class="warn">stale: retest</span>'):'<span class="muted">—</span>'}</td>
+    <td>${t.context_tokens||"—"}</td><td>$${t.cost.toFixed(2)}</td></tr>`).join("")}</table>`;
+  function draw(state){
+    const svg=$("#tg"); let s="";
+    for(const [a,b] of edges){ const live=active.has(state[b]); s+=`<path class="edge ${live?"flow":""}" d="${curve(pos[a],pos[b])}"/>`; }
+    for(const id of ids){ const p=pos[id], st=state[id], t=by[id];
+      s+=`<g class="node" transform="translate(${p.x},${p.y})"><title>${esc(t.title)} · ${st}</title><rect width="180" height="48" fill="${D.colors[st]||'#888'}"/>
+      <text x="10" y="19">${id} ${t.risk?"· "+esc(t.risk):""}</text><text class="sub" x="10" y="36">${esc(String(t.title||"").slice(0,24))} · ${st}</text></g>`; }
+    svg.innerHTML=s;
+  }
+  const stateAt=i=>{ const st=Object.fromEntries(T.map(t=>[t.id,t.history.length?"draft":t.status])); steps.slice(0,i).forEach(x=>st[x.id]=x.to); if(i>=steps.length) T.forEach(t=>st[t.id]=t.status); return st; };
+  draw(stateAt(steps.length));
+  const tl=$("#tl"); tl.oninput=()=>{ const i=+tl.value; draw(stateAt(i)); $("#tlab").textContent=i>=steps.length?"now":`${steps[i-1]?.ts||"start"} · ${steps[i-1]?.id||""}→${steps[i-1]?.to||""}`; };
+  let timer=null; $("#play").onclick=()=>{ if(timer){clearInterval(timer);timer=null;$("#play").textContent="▶ Replay history";return;}
+    tl.value=0; $("#play").textContent="⏸ Pause"; timer=setInterval(()=>{ if(+tl.value>=steps.length){clearInterval(timer);timer=null;$("#play").textContent="▶ Replay history";return;} tl.value=+tl.value+1; tl.oninput(); },450); };
+})();
+
+/* ---------- Agents ---------- */
+(function(){
+  const act=D.tasks.filter(t=>["claimed","context_ready","executing","implemented","verifying"].includes(t.status));
+  $("#agents").innerHTML=`<h2 style="margin-top:0">Active assignments (parallel work)</h2><table><tr><th>Task</th><th>Owner</th><th>Status</th><th>Branch</th><th>Touches</th></tr>
+   ${act.map(t=>`<tr><td>${t.id}</td><td>${esc(t.owner)}</td><td>${pill(t.status)}</td><td><code>${esc(t.branch)}</code></td><td><code>${esc(t.touches.join(", "))}</code></td></tr>`).join("")||'<tr><td colspan=5 class="muted">no tasks in flight</td></tr>'}</table>
+   <h2>Agents (from events)</h2><table><tr><th>Agent</th><th>Roles</th><th>Events</th><th>Failures</th><th>Last task</th><th>Last seen</th><th>Tokens</th><th>Cost</th></tr>
+   ${D.agents.map(a=>`<tr><td><b>${esc(a.id)}</b></td><td>${esc(a.roles.join(", "))}</td><td>${a.events}</td><td class="${a.fails?"bad":""}">${a.fails}</td><td>${esc(a.last_task)}</td><td>${esc(a.last_ts)}</td><td>${a.tokens.toLocaleString()}</td><td>$${a.cost.toFixed(2)}</td></tr>`).join("")}</table>`;
+})();
+
+/* ---------- Approvals ---------- */
+$("#approvals").innerHTML=`<h2 style="margin-top:0">Human approval queue</h2><table><tr><th>Target</th><th>Action for a human</th></tr>
+ ${D.approvals_pending.map(t=>`<tr><td><b>${esc(t)}</b></td><td>Review the PR + <code>review.md</code>, then <code>./aidlc approve ${esc(t)} --by human:&lt;you&gt;</code> or <code>--reject --reason "…"</code></td></tr>`).join("")||'<tr><td colspan=2 class="muted">queue empty</td></tr>'}</table>
+ <h2>Approval history</h2><table><tr><th>When</th><th>Kind</th><th>Target</th><th>Status</th><th>By</th><th>Reason</th></tr>
+ ${D.approvals.slice().reverse().map(a=>`<tr><td>${esc(a.ts)}</td><td>${esc(a.kind)}</td><td>${esc(a.target)}</td><td class="${a.status==="approved"?"ok":a.status==="rejected"?"bad":"warn"}">${esc(a.status)}</td><td>${esc(a.by||a.requested_by)}</td><td>${esc(a.reason)}</td></tr>`).join("")}</table>`;
+
+/* ---------- Traceability ---------- */
+(function(){ const r=D.trace, pass=r.filter(x=>x.result==="pass").length;
+ $("#trace").innerHTML=`<div class="grid"><div class="card kpi"><div class="v">${r.length?Math.round(100*pass/r.length):0}%</div><div class="l">Requirements (acceptance criteria) proven by passing verification</div></div>
+ <div class="card kpi"><div class="v">${r.filter(x=>x.result==="not run").length}</div><div class="l">Criteria never executed</div></div></div>
+ <table><tr><th>Task</th><th>AC</th><th>Kind</th><th>Requirement (EARS)</th><th>Verification</th><th>Result</th><th>Implemented in</th></tr>
+ ${r.map(x=>`<tr><td>${x.task}</td><td>${x.ac}</td><td>${esc(x.kind)}</td><td>${esc(x.ears)}</td><td><code>${esc(x.verify)}</code></td>
+ <td class="${x.result==="pass"?"ok":x.result==="not run"?"muted":"bad"}">${esc(x.result)}</td><td><code>${esc(x.files.join(", "))}</code></td></tr>`).join("")}</table>`; })();
+
+/* ---------- Observability ---------- */
+(function(){
+  const ctx=Object.fromEntries(D.tasks.map(t=>[t.id,t.context_tokens])), cost=Object.fromEntries(D.tasks.map(t=>[t.id,t.cost]));
+  const ev=D.events.slice().reverse();
+  $("#obs").innerHTML=`<div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><h2 style="margin-top:0">Context tokens per task (package size)</h2>${bars(ctx)}</div>
+   <div class="card"><h2 style="margin-top:0">Cost per task</h2>${bars(cost,v=>"$"+v.toFixed(2))}</div>
+   <div class="card"><h2 style="margin-top:0">Cost by role</h2>${bars(D.cost_by_role,v=>"$"+v.toFixed(2))}</div>
+   <div class="card"><h2 style="margin-top:0">Cost by model</h2>${bars(D.cost_by_model,v=>"$"+v.toFixed(2))}</div></div>
+   <h2>Events / traces <input class="f" id="ef" placeholder="filter: agent, task, event, status…"></h2><table id="et"></table>
+   <h2>Flaky tests</h2><table><tr><th>Gate</th><th>Occurrences</th></tr>${Object.entries(D.flaky).map(([k,v])=>`<tr><td><code>${esc(k)}</code></td><td>${v.length}</td></tr>`).join("")||'<tr><td colspan=2 class="muted">none detected</td></tr>'}</table>`;
+  const render=q=>{ $("#et").innerHTML=`<tr><th>Time</th><th>Trace</th><th>Agent</th><th>Role</th><th>Task</th><th>Event</th><th>Name</th><th>Status</th><th>Attrs</th></tr>`+
+    ev.filter(e=>!q||JSON.stringify(e).toLowerCase().includes(q)).slice(0,300).map(e=>`<tr><td>${esc(e.ts)}</td><td><code>${esc(e.trace_id)}</code></td><td>${esc(e.agent)}</td><td>${esc(e.role)}</td><td>${esc(e.task)}</td><td>${esc(e.event)}</td><td>${esc(e.name)}</td>
+    <td class="${e.status==="ok"?"ok":["fail","blocked"].includes(e.status)?"bad":""}">${esc(e.status)}</td><td><code>${esc(JSON.stringify(e.attrs||{})).slice(0,160)}</code></td></tr>`).join(""); };
+  render(""); $("#ef").oninput=e=>render(e.target.value.toLowerCase());
+})();
+
+/* ---------- Architecture explorer (data-flow animation) ---------- */
+(function(){
+  const M=D.modules, {pos,w,h}=layout(M.nodes,M.edges), bad=new Set(M.violations.map(v=>v.join("|")));
+  let s=""; M.edges.forEach(([a,b],i)=>{ const d=curve(pos[a],pos[b],160,40); const isBad=[...bad].some(x=>x.startsWith(a)&&x.endsWith(b));
+    s+=`<path id="me${i}" class="edge ${isBad?"bad":""}" d="${d}"/><circle r="3" fill="${isBad?"var(--bad)":"var(--accent)"}"><animateMotion dur="${2+(i%5)*0.4}s" repeatCount="indefinite" path="${d}"/></circle>`; });
+  M.nodes.forEach(n=>{ const p=pos[n]; s+=`<g class="mnode" transform="translate(${p.x},${p.y})"><title>${esc(n)}</title><rect width="160" height="40"/><text x="10" y="24">${esc(n.slice(-22))}</text></g>`; });
+  const dr=D.drift||{};
+  $("#arch").innerHTML=`<p class="muted">Internal dependency graph (directories). Moving dots show the direction of dependency/data flow. Red = fitness-function violation.
+   Regenerate with <code>./aidlc analyze</code>; impact of a change: <code>./aidlc arch impact &lt;path&gt;</code>.</p>
+   <div class="svgwrap"><svg width="${w}" height="${h}">${s||'<text x="20" y="30">no module graph yet: run ./aidlc analyze</text>'}</svg></div>
+   <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:14px"><div class="card"><h2 style="margin-top:0">Fitness functions</h2>${(D.fitness.violations||[]).map(v=>`<div class="bad">✖ ${esc(JSON.stringify(v))}</div>`).join("")||'<span class="ok">✔ all passing</span>'}</div>
+   <div class="card"><h2 style="margin-top:0">Architectural drift vs baseline</h2>${dr.baseline?`<div>since ${esc(dr.since)}</div>${(dr.added||[]).map(x=>`<div class="warn">+ ${esc(x)}</div>`).join("")}${(dr.removed||[]).map(x=>`<div class="muted">− ${esc(x)}</div>`).join("")||""}${!(dr.added||[]).length&&!(dr.removed||[]).length?'<span class="ok">no drift</span>':""}`:'<span class="muted">no baseline: <code>./aidlc arch baseline</code></span>'}</div></div>
+   <h2>Architecture decisions (ADRs)</h2><table><tr><th>ADR</th><th>Title</th><th>Status</th><th>Date</th></tr>${D.adrs.map(a=>`<tr><td>${esc(a.id)}</td><td>${esc(a.title)}</td><td>${esc(a.status)}</td><td>${esc(a.date)}</td></tr>`).join("")}</table>`;
+})();
+
+/* ---------- Security & compliance ---------- */
+$("#sec").innerHTML = D.audit.checks ? `<div class="grid"><div class="card kpi"><div class="v">${D.audit.passed}/${D.audit.total}</div><div class="l">Audit checks passed (${esc(D.audit.ts)})</div></div></div>
+ <table><tr><th>Check</th><th>Severity</th><th>Result</th><th>Detail</th></tr>${D.audit.checks.map(c=>`<tr><td>${esc(c.check)}</td><td>${esc(c.severity)}</td><td class="${c.ok?"ok":"bad"}">${c.ok?"pass":"FAIL"}</td><td>${esc(c.detail)}</td></tr>`).join("")}</table>`
+ : `<div class="card muted">No audit yet: run <code>./aidlc audit</code>.</div>`;
+
+/* ---------- Decision timeline ---------- */
+(function(){ const kinds=["all","decision","adr","approval","transition"];
+ $("#decisions").innerHTML=`<div class="controls">${kinds.map(k=>`<button class="b" data-k="${k}">${k}</button>`).join("")}</div><div class="tl" id="tlx"></div>`;
+ const r=k=>$("#tlx").innerHTML=D.timeline.filter(x=>k==="all"||x.kind===k).slice().reverse().map(x=>`<div><span class="t">${esc(x.ts)}</span><b>${esc(x.kind)}</b> ${esc(x.text)}</div>`).join("")||'<span class="muted">nothing yet</span>';
+ r("all"); $("#decisions .controls").onclick=e=>e.target.dataset.k&&r(e.target.dataset.k); })();
+</script>
+</body>
+</html>

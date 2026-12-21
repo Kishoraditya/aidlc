@@ -1,0 +1,39 @@
+{
+  "name": "kubernetes",
+  "_doc": "Ecosystem adapter (declarative). Edit commands for your repo or add a new file; see ../README.md",
+  "detect": [
+    "**/k8s/**/*.y*ml",
+    "**/kustomization.y*ml",
+    "**/Chart.yaml"
+  ],
+  "runtime": {
+    "bin": "kubectl",
+    "version_cmd": "kubectl version --client",
+    "version_files": {}
+  },
+  "install": [],
+  "build": [],
+  "test": [
+    {
+      "if_bin": "kubeconform",
+      "cmd": "kubeconform -summary -ignore-missing-schemas ."
+    },
+    {
+      "if_bin": "kubectl",
+      "cmd": "kubectl apply --dry-run=client -R -f k8s/"
+    }
+  ],
+  "lint": [
+    {
+      "if_bin": "helm",
+      "cmd": "helm lint ."
+    }
+  ],
+  "typecheck": [],
+  "audit": "trivy config --exit-code 1 .",
+  "source_globs": [
+    "**/*.yaml",
+    "**/*.yml"
+  ],
+  "test_globs": []
+}

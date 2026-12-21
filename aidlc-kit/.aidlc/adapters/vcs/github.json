@@ -1,0 +1,13 @@
+{
+  "name": "github",
+  "_doc": "Work-tracking / code-hosting adapter used by `aidlc intake`, `aidlc pr` and `aidlc issue sync`.",
+  "cli": "gh",
+  "detect_remote": "github.com",
+  "issue_view": "gh issue view {id} --json number,title,body,labels,url,state",
+  "issue_comment": "gh issue comment {id} --body-file {file}",
+  "pr_create": "gh pr create --base {base} --head {branch} --title {title} --body-file {file}",
+  "pr_edit": "gh pr edit {pr} --body-file {file}",
+  "pr_view": "gh pr view {pr} --json number,url,state,reviewDecision,reviews,comments,statusCheckRollup",
+  "pr_for_branch": "gh pr list --head {branch} --json number,url,state",
+  "checks": "gh pr checks {pr}"
+}

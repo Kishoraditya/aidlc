@@ -1,0 +1,40 @@
+{
+  "name": "unity",
+  "_doc": "Ecosystem adapter (declarative, v3.3). UNTESTED against a real project of this type in the kit's self-tests: detection is tested, commands are templates.",
+  "detect": [
+    "ProjectSettings/ProjectVersion.txt",
+    "Assets/**/*.cs",
+    "Packages/manifest.json"
+  ],
+  "runtime": {
+    "bin": "unity-editor",
+    "version_cmd": "cat ProjectSettings/ProjectVersion.txt",
+    "version_files": {
+      "ProjectSettings/ProjectVersion.txt": "m_EditorVersion:\\s*(\\S+)"
+    }
+  },
+  "install": [],
+  "build": [
+    {
+      "cmd": "unity-editor -batchmode -quit -projectPath . -executeMethod Build.CI -logFile -",
+      "bin": "unity-editor"
+    }
+  ],
+  "test": [
+    {
+      "cmd": "unity-editor -batchmode -projectPath . -runTests -testPlatform EditMode -testResults results.xml -logFile -",
+      "bin": "unity-editor"
+    }
+  ],
+  "lint": [],
+  "typecheck": [],
+  "audit": null,
+  "source_globs": [
+    "Assets/**/*.cs"
+  ],
+  "test_globs": [
+    "Assets/**/Tests/**"
+  ],
+  "image": "unityci/editor",
+  "notes": "Needs a Unity licence (game-ci). Binary assets (.unity, .prefab) are LFS: agents must not hand-edit them."
+}

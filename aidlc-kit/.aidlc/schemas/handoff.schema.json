@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aidlc/handoff.schema.json",
+  "title": "AI-DLC handoff capsule (agent/LLM switch)",
+  "type": "object",
+  "required": ["task", "from", "ts", "git_sha", "state_summary", "next_steps"],
+  "properties": {
+    "task": {"type": "string", "pattern": "^TASK-\\d{4}$"},
+    "from": {"type": "string"},
+    "to": {"type": "string"},
+    "ts": {"type": "string"},
+    "branch": {"type": "string"},
+    "git_sha": {"type": "string"},
+    "state_summary": {"type": "string", "maxLength": 500},
+    "acceptance": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "done": {"type": "array", "items": {"type": "string"}},
+    "next_steps": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "open_questions": {"type": "array", "items": {"type": "string"}},
+    "decisions": {"type": "array", "items": {"type": "string"}},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "gotchas": {"type": "array", "items": {"type": "string"}},
+    "context_delta": {"type": "array", "items": {"type": "string"}},
+    "tests": {"type": "object"},
+    "read_back": {"type": ["object", "null"], "description": "filled by the receiving agent: {by, ts, summary, sha_match}"}
+  }
+}

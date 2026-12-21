@@ -1,0 +1,13 @@
+{
+  "name": "gitlab-ci",
+  "_doc": "CI adapter: where pipelines live and the CLI commands to read status/logs and trigger runs.",
+  "files": [
+    ".gitlab-ci.yml"
+  ],
+  "cli": "glab",
+  "status": "glab ci list --ref {branch} --output json",
+  "failed_logs": "glab ci trace {job_id}",
+  "trigger": "glab ci run --branch {branch}",
+  "in_progress": "glab ci list --ref {branch} --status running --output json",
+  "queued": "glab ci list --ref {branch} --status pending --output json"
+}

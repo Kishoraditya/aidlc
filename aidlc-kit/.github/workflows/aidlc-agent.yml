@@ -1,0 +1,60 @@
+# Headless agent runs on ephemeral GitHub-hosted runners (one task per run, throwaway VM).
+# Trigger: label an issue/PR `aidlc:agent`, or run manually with a task id. The agent opens a PR; humans approve
+# (CODEOWNERS review → `./aidlc approve --from-pr`). The runner VM is discarded after the run.
+name: aidlc-agent
+on:
+  workflow_dispatch:
+    inputs:
+      task: { description: "TASK id (empty = next ready task)", required: false }
+  issues:
+    types: [labeled]
+permissions:
+  contents: write          # push the task branch
+  pull-requests: write     # open the PR
+  issues: read
+concurrency:
+  group: aidlc-agent-${{ github.event.inputs.task || github.event.issue.number || github.run_id }}
+  cancel-in-progress: false
+jobs:
+  run:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'aidlc:agent'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: aidlc-agents     # put ANTHROPIC_API_KEY (or your provider's key) here, with required reviewers if you like
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: "3.12" }
+      - name: Sandbox tooling
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends bubblewrap util-linux
+      - name: Intake issue
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: ./aidlc intake "github#${ISSUE_NUMBER}"
+      - name: Run one task headless
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AIDLC_RUNTIME: github-runner
+          INPUT_TASK: ${{ github.event.inputs.task }}
+        run: |
+          git config user.name "aidlc-agent[bot]"; git config user.email "aidlc-agent@users.noreply.github.com"
+          # headless agent for this runner only (local layer, never committed). Swap for codex/gemini/etc.
+          mkdir -p .aidlc.local
+          echo '{"agents": {"claude": {"command": "npx -y @anthropic-ai/claude-code -p --permission-mode acceptEdits", "roles": ["builder","tester"], "family": "anthropic", "timeout_s": 2400}}, "default_agent": "claude"}' > .aidlc.local/config.json
+          if [ -n "$INPUT_TASK" ]; then ./aidlc build-and-test next --run --task "$INPUT_TASK"; else ./aidlc build-and-test next --run; fi
+          TASK=$(find .aidlc/state/tasks -mindepth 1 -maxdepth 1 -type d -printf '%T@ %f\n' | sort -nr | head -1 | cut -d' ' -f2)
+          ./aidlc pr open "$TASK" || true
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: aidlc-evidence-${{ github.run_id }}
+          path: |
+            .aidlc/state/tasks/*/verification.json
+            .aidlc/state/tasks/*/evidence-bundle.json
+            .aidlc/state/sandbox-adversarial.json
+          if-no-files-found: ignore

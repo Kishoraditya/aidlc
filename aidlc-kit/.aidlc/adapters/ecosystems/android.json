@@ -1,0 +1,47 @@
+{
+  "name": "android",
+  "_doc": "Ecosystem adapter (declarative, v3.3). UNTESTED against a real project of this type in the kit's self-tests: detection is tested, commands are templates.",
+  "detect": [
+    "**/AndroidManifest.xml",
+    "**/build.gradle.kts",
+    "gradlew"
+  ],
+  "runtime": {
+    "bin": "java",
+    "version_cmd": "java -version"
+  },
+  "install": [
+    {
+      "cmd": "./gradlew --no-daemon dependencies",
+      "bin": "./gradlew"
+    }
+  ],
+  "build": [
+    {
+      "cmd": "./gradlew --no-daemon assembleDebug"
+    }
+  ],
+  "test": [
+    {
+      "cmd": "./gradlew --no-daemon testDebugUnitTest"
+    }
+  ],
+  "lint": [
+    {
+      "cmd": "./gradlew --no-daemon lintDebug"
+    }
+  ],
+  "typecheck": [],
+  "audit": "./gradlew dependencyCheckAnalyze",
+  "source_globs": [
+    "**/*.kt",
+    "**/*.java",
+    "**/res/**"
+  ],
+  "test_globs": [
+    "**/src/test/**",
+    "**/src/androidTest/**"
+  ],
+  "image": "ghcr.io/cirruslabs/android-sdk:34",
+  "notes": "Instrumented tests (connectedAndroidTest) need an emulator: run them in CI, not in the agent sandbox."
+}

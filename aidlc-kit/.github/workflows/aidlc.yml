@@ -1,0 +1,153 @@
+# AI-DLC quality gates. Adjust the "quality" job's commands to your stack (see AGENTS.md §2).
+name: aidlc
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+  workflow_dispatch:          # heavy checks (kit self-test, bench, sandbox probes) run only on demand
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: aidlc-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  traceability:
+    name: Traceability (task, test report, PR body)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { fetch-depth: 0 }
+      - name: Changed files
+        id: diff
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          {
+            echo 'files<<EOF'
+            git diff --name-only "origin/${BASE_REF}...HEAD"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+      - name: Check AI-DLC chain
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+          CHANGED_FILES: ${{ steps.diff.outputs.files }}
+          AIDLC_REQUIRE_TRAILERS: "0"   # set "1" once all agents add Task:/Agent: trailers
+        run: python3 .aidlc/scripts/check-aidlc.py
+      - name: Guardrail self-test
+        run: |
+          if python3 .aidlc/policy/guard.py cmd "git push --force origin main"; then exit 1; fi
+          if python3 .aidlc/policy/guard.py path ".env"; then exit 1; fi
+          python3 .aidlc/policy/guard.py cmd "pytest -q"
+
+  governance:
+    name: AI-DLC governance (self-test, audit, architecture, secrets)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: "3.12" }
+      - name: Framework self-test (principle 14; on demand, it is slow)
+        if: github.event_name == 'workflow_dispatch'
+        run: pip install pytest -q && ./aidlc self-test
+      - name: Architecture fitness functions
+        run: ./aidlc analyze >/dev/null && ./aidlc arch check
+      - name: Secrets in changed files
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: git fetch -q origin "$BASE_REF" && git branch -f "$BASE_REF" "origin/$BASE_REF" && ./aidlc scan secrets --changed
+      - name: Compliance & evidence audit
+        run: ./aidlc audit
+      - name: Agent-readiness ratchet (block merges that lower readiness)
+        run: ./aidlc readiness --ratchet
+      - name: Instruction precedence & conflicts
+        run: ./aidlc instructions --check
+      - name: Interface contracts (breaking changes need a migration plan)
+        run: ./aidlc contracts check
+      - name: Repository intelligence is current
+        run: ./aidlc intel check || (./aidlc intel build && git diff --stat -- .aidlc/intelligence && echo "::warning::repository intelligence was stale; commit ./aidlc intel build")
+      - name: Test data is registered and safe
+        run: ./aidlc data verify
+      - name: Harness bench (adversarial scenarios; on demand)
+        if: github.event_name == 'workflow_dispatch'
+        run: ./aidlc bench
+      - name: Test integrity (no weakened, skipped or tautological tests)
+        run: ./aidlc quality tests
+      - name: New dependencies exist, are not brand new, are not typosquats
+        run: ./aidlc deps check --changed
+      - name: Repository conventions
+        run: ./aidlc lint
+      - name: Decision ledger, extensions and kit integrity
+        run: ./aidlc ledger verify && ./aidlc extensions verify && ./aidlc kit verify
+      - name: Approvals still bind to what is being merged
+        run: ./aidlc approval check || echo "::warning::an approval no longer matches its diff/evidence/policy"
+      - name: Policy tests (adversarial corpus, conflicts, decision regressions)
+        run: ./aidlc policy test
+      - name: Sandbox escape probes on this runner (evidence, non-blocking; on demand)
+        if: github.event_name == 'workflow_dispatch'
+        run: ./aidlc sandbox adversarial || true
+      - name: OpenTelemetry export (if configured)
+        if: env.OTEL_EXPORTER_OTLP_ENDPOINT != ''
+        run: ./aidlc otel export
+      - name: Drift + entropy report (non-blocking)
+        run: ./aidlc drift scan || true
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  quality:
+    name: Lint, types, tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      # ---- Python example (delete if not Python) ----
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        if: hashFiles('pyproject.toml') != ''
+        with: { python-version: "3.12" }
+      - name: Python gates
+        if: hashFiles('pyproject.toml') != ''
+        run: |
+          pip install -e ".[dev]" || pip install -r requirements-dev.txt
+          ruff check .
+          mypy . || true   # tighten to fail once typed
+          pytest --cov --cov-report=term-missing
+          pip install pip-audit && pip-audit
+      # ---- Node example (delete if not Node) ----
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        if: hashFiles('package.json') != ''
+        with: { node-version: "22" }
+      - name: Node gates
+        if: hashFiles('package.json') != ''
+        run: |
+          npm ci
+          npm run lint --if-present
+          npm run typecheck --if-present
+          npm test --if-present
+          npm audit --audit-level=high
+
+  dependency-review:
+    name: Dependency + licence review
+    # needs GitHub Advanced Security on private repos; `./aidlc deps check --changed` covers private repos
+    if: github.event_name == 'pull_request' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4.9.0
+        with:
+          fail-on-severity: high
+          deny-licenses: GPL-2.0, GPL-3.0, AGPL-3.0

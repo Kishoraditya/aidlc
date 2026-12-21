@@ -1,0 +1,22 @@
+{
+  // AI-DLC devcontainer: the same environment for humans, Codespaces, and cloud agents (Claude Code web, Copilot coding
+  // agent, Cursor background agents). Edit the image/features for your stack; keep postCreate + the env block.
+  "name": "aidlc",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "remoteEnv": {
+    "AIDLC_RUNTIME": "devcontainer",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  // bubblewrap gives the strongest local sandbox backend; util-linux provides unshare for the `ns` backend
+  "onCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends bubblewrap util-linux git-lfs || true",
+  "postCreateCommand": "./aidlc doctor && ./aidlc env bootstrap && ./aidlc env health || ./aidlc env diagnose",
+  "postStartCommand": "./aidlc recover",
+  "customizations": {
+    "vscode": { "extensions": ["ms-python.python", "charliermarsh.ruff", "esbenp.prettier-vscode"] }
+  },
+  "hostRequirements": { "cpus": 2, "memory": "4gb" }
+}

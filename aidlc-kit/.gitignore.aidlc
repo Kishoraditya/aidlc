@@ -1,0 +1,59 @@
+
+# ==== AI-DLC kit additions (merged by install.sh) ====
+# --- Secrets & local config (NEVER commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+credentials*.json
+.claude/settings.local.json
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# --- Node ---
+node_modules/
+.next/
+.turbo/
+npm-debug.log*
+pnpm-debug.log*
+
+# --- IaC / containers ---
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl.bak
+
+# --- AI agent scratch (keep .aidlc/state committed!) ---
+.aidlc/state/scratch/
+.aidlc.local/
+.aidlc/state/LOCK
+.aidlc/state/analysis/fitness.json
+.aidlc/state/mailbox/.*.read
+.aidlc/state/STOP.local
+.aider*
+*.agent.tmp
+# ==== end AI-DLC ====

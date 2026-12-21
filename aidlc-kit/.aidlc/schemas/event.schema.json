@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aidlc/event.schema.json",
+  "title": "AI-DLC process event (maps to OTel GenAI spans, see process/16)",
+  "type": "object",
+  "required": ["ts", "agent", "role", "event", "status"],
+  "properties": {
+    "ts": {"type": "string", "format": "date-time"},
+    "trace_id": {"type": "string"},
+    "span_id": {"type": "string"},
+    "parent_span_id": {"type": ["string", "null"]},
+    "agent": {"type": "string"},
+    "model": {"type": "string"},
+    "role": {"enum": ["orchestrator", "planner", "architect", "builder", "tester", "reviewer", "security", "doc-keeper", "release", "human"]},
+    "task": {"type": "string"},
+    "event": {"enum": ["session_start", "session_end", "plan", "decision", "tool", "gate", "build", "test", "review", "security", "handoff", "message", "block", "error", "release", "docs"]},
+    "name": {"type": "string"},
+    "status": {"enum": ["ok", "fail", "blocked", "skipped", "info"]},
+    "duration_ms": {"type": "integer", "minimum": 0},
+    "tokens_in": {"type": "integer", "minimum": 0},
+    "tokens_out": {"type": "integer", "minimum": 0},
+    "cost_usd": {"type": "number", "minimum": 0},
+    "attrs": {"type": "object"}
+  }
+}

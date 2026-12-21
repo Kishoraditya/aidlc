@@ -1,0 +1,33 @@
+# Environment for GitHub Copilot coding agent (and any GitHub-hosted agent runner).
+# GitHub runs the job named `copilot-setup-steps` before the agent starts. Keep it in sync with .devcontainer and
+# `./aidlc env` so the agent gets exactly the environment the gates expect. Checked by `./aidlc cloud check`.
+name: copilot-setup-steps
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/copilot-setup-steps.yml]
+  pull_request:
+    paths: [.github/workflows/copilot-setup-steps.yml]
+permissions:
+  contents: read
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: lts/* }
+      - name: Sandbox tooling
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends bubblewrap util-linux
+      - name: AI-DLC environment
+        env: { AIDLC_RUNTIME: github-runner }
+        run: |
+          ./aidlc doctor
+          if ! { ./aidlc env bootstrap && ./aidlc env health; }; then ./aidlc env diagnose; fi
+          ./aidlc sandbox adversarial || true   # records which escape probes this runner blocks (evidence, not a gate)

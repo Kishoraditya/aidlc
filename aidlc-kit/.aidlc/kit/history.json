@@ -1,0 +1,1221 @@
+{
+"files": {
+".aidlc/00-start-here.md": [
+"7c14f04d0d582d9c52387694feb3377cda97d1209afd9dcf7979c6226389d93c",
+"e5f732302fd657a8f705071c618e6af2c96379fb2f5429278c587c148a33df57",
+"8f39111f172dd1afbb35f258239e57d863f637885afe6def1be3dbd88b4e0e57",
+"58b019a9c04ed1d9847afb7396eda5879c67b42040bd6255f4eb0632850201ca",
+"fda1b365e34cd4e9dc80fb117d51bd4a17f908f7901070c50bbd64714a582767"
+],
+".aidlc/CONSTITUTION.md": [
+"aa49caaeb035dafeffe909270021579efc7ff8043e9d9aab0773820b2f361b69"
+],
+".aidlc/LICENSE": [
+"8637c7b6584561df7581a9d83380f360abc6ee3e0cd2ff406a83385278d0c43a"
+],
+".aidlc/VERSION": [
+"5eee6c0c5c6901f5e523f0a434bca4106e1ff7136deb451f982b0bb1a7b13716",
+"f5e3e93e58ffc2a20a3ca53e8025bc50d7c1dccbef4b34e2388aa9bbf8678466",
+"76120c1f2c4311c2154c22a6b58e00e411e0ebe76afae0daf608d9196c61f114",
+"e1d49c569ae09b2ede16e2d83820a3809b35eb6c44c13ba9b5330598d6b8f43c",
+"3b10b6ad566eadbcacadb33c591f1ec629593d6adf47442e56e0f61996829ef7"
+],
+".aidlc/adapters/ci/azure-pipelines.json": [
+"4c13decfbcde71fd0ed512762b214c9f28ea6a46680fbc81cd2684ef46889869"
+],
+".aidlc/adapters/ci/bitbucket.json": [
+"ae6df875f25c46c60e218c86c2739644732ad91ad4846e9797bc8e7b90b36b03"
+],
+".aidlc/adapters/ci/circleci.json": [
+"c43a7400c68ff96a16203df6a953d72049e3ee700d9d1c8e5d7dfb580a011941"
+],
+".aidlc/adapters/ci/github-actions.json": [
+"299bbf14bd0893432904544e1a3105ee94b92c93c76a91f3baea1bd72f5bebb8"
+],
+".aidlc/adapters/ci/gitlab-ci.json": [
+"e092492528bf7a8f2fe2de0d289d5e87a0508bcb8bc1cf09b9cbde0f9e1beb6c"
+],
+".aidlc/adapters/ci/jenkins.json": [
+"92cc931e38efaa0ca8decfbd136274b9de949f7a0be523faed428e1532c57aa2"
+],
+".aidlc/adapters/databases/mongodb.json": [
+"967eb2a4a48f890ebe8c27ae64fdde3ebe0a2272e5941c6490a29542b9bc4e68"
+],
+".aidlc/adapters/databases/mysql.json": [
+"c30b2417e94abcb7befad7dd67f641a191c6a1a873fc06ee62890377c09de4d5"
+],
+".aidlc/adapters/databases/postgres.json": [
+"65104ac06187290af3f03d89ceaec7b860c4082012cc3dc3233ff808eded5efa"
+],
+".aidlc/adapters/databases/redis.json": [
+"2cdb329ba2bb90276f570570545df08f80c4507305fffbfe488ddad1e75dbc40"
+],
+".aidlc/adapters/databases/sqlite.json": [
+"07e4d4070caf8938adc571925f60a5846e0e4e18a0f72f8e854a263e1e6c0132"
+],
+".aidlc/adapters/ecosystems/android.json": [
+"e9f98ed8714cfc846d277519a3a821580c7a7b54339f21dd992f9d8b4638f243"
+],
+".aidlc/adapters/ecosystems/cpp-cmake.json": [
+"4d1ec323f5c936f43b9ddd94f1ae5333a88a6a6eee3f15ce076374dc885ff644"
+],
+".aidlc/adapters/ecosystems/docker.json": [
+"f28473465da56a98c601a49b33502e7cb84b1e323c95c594fd7f48db54d3317d"
+],
+".aidlc/adapters/ecosystems/docs-only.json": [
+"e5e14ca6816af58bd794203e3a858109e9dfc962a1f519f784a465669cabd5ba"
+],
+".aidlc/adapters/ecosystems/dotnet.json": [
+"0d8a614771fce8e77fadad82f659ebd3e809350e321bf315e053d4d0a2134a13"
+],
+".aidlc/adapters/ecosystems/dvc-ml.json": [
+"cdb108757ea563ea9c60f86eb92e37cddd29b806ee51b7a8a24538c7c1268462"
+],
+".aidlc/adapters/ecosystems/go.json": [
+"0bf5601d1c88c1ea530a23006eba42819c2202b08a57fc02453eef47e55fdc56"
+],
+".aidlc/adapters/ecosystems/iac-only.json": [
+"6114dd6902ca89e5c192913055859f6ea3c918d9d6604f62a43dd416d4974fb4"
+],
+".aidlc/adapters/ecosystems/ios.json": [
+"fbe8895df02e61019c1f89afcdf07413426fcc95f30c388ff0b3b3bf10601364"
+],
+".aidlc/adapters/ecosystems/java-gradle.json": [
+"54644c00b47c75d82273ca027cc4535004d5028dd5af4d65d9f6251ca6f95924"
+],
+".aidlc/adapters/ecosystems/java-maven.json": [
+"17c469af0c07f17b828c0c7270798ec1c4d233782cab430a9df18f412e25fc7c"
+],
+".aidlc/adapters/ecosystems/kubernetes.json": [
+"17805a1bd0075362d5b995cb18686fe42a78ef9408fca458425d2301a48e6937"
+],
+".aidlc/adapters/ecosystems/node.json": [
+"dc6b1fc92793c7dc3b32e84309f90cc8f92295fc2160e26f6e289e793a5a73ed"
+],
+".aidlc/adapters/ecosystems/notebooks.json": [
+"c305745587da421d93a459170dbb3312cc26aa2cae5b2412afe673b012291e50"
+],
+".aidlc/adapters/ecosystems/python.json": [
+"f1297bed4edddab4923a6b9fbfe9f57a2217bf77453b41f1c7e4830529047d3c"
+],
+".aidlc/adapters/ecosystems/rust.json": [
+"99d83d0172a10a82b58ec7d31015f07ec854778dcba096e8f6730bd988a83d5f"
+],
+".aidlc/adapters/ecosystems/sql.json": [
+"58c0352b009f3f4feb7f8b1bfd4af7c477e7c57e98fce581b6a0bc4f81b77f39"
+],
+".aidlc/adapters/ecosystems/terraform.json": [
+"f7eab3577868afbdb01d647d325e335c1e075cfce8a917633be3e49f679a24fe"
+],
+".aidlc/adapters/ecosystems/unity.json": [
+"8ced729fd85af0f23e542782463f88892f84a6ea06aa1b2619eb51c2b30e44d4"
+],
+".aidlc/adapters/vcs/github.json": [
+"5bcc8dd225a33ae32d2b051e79032b719e956b27fdb32846f51cd844dc2dfd92"
+],
+".aidlc/adapters/vcs/gitlab.json": [
+"b93dfc48e0195318e58e967bc8b635a119c200c241815f98581571a6c6914f2c"
+],
+".aidlc/adapters/vcs/jira.json": [
+"a743826225073f24ca8bf36a05a7f4c1792648677d63ea5a679954451dbbfd16"
+],
+".aidlc/adapters/vcs/linear.json": [
+"b29868fadf26e84a61dd2fc1b5e992e90c2cdb6e5d4dcb2f479ac81ddccc6bc5"
+],
+".aidlc/agents/registry.yaml": [
+"6a2784c07ed15968f3d663ad32fdc7db7394b8729dffaaf420131ed68eadc91c"
+],
+".aidlc/cli/adr.py": [
+"c3c9ff2394a045afe13d66e43df0f9bdb117fa99bc0746253b59c59c1b0edeab"
+],
+".aidlc/cli/aidlc.py": [
+"e89843e47d656afa5abe395608928c542b36c1d176962489c93c4f38ff3af1cb",
+"1e6ff5d0c3b5b38194ecbfefe847f5e899dc52bf7fe26946fc2e951ecd829446",
+"cdb95b75eec8e79302f42b9bebedbe1e1fd4d2520b5394ef723d2ac5b75caed0",
+"b6a3ba197377cafb19cbb085b6954880289a051e8ed45c6d5e26b60d93f9c9d3",
+"c7877abb1eecaa1e375eca3e9e83e7ca1d031b2ccbf8be0ba0b4ac792d5f21cd"
+],
+".aidlc/cli/analyze.py": [
+"84abe6c2517d78862558155b95a9e082439e3aa448d57d147c5ca4921b315bae"
+],
+".aidlc/cli/autonomy.py": [
+"8bc7f365f2dfe409997fb985147ef1004c18f58b67c91bd1105a704b0a7503ee",
+"6dc1edd9e28c255e3252b079ae530c550e28f0d6c58ed15725546f5051e205dc",
+"029feacec66720a890e7f3330e3e80c2697d8f3e7ac49ebf33ffa1a4639c2955"
+],
+".aidlc/cli/bench.py": [
+"b2da4b635ff70bd966d1f0ce10bd0e39f0a6c43a2e2ce665f8ace6bcb9c168cd",
+"32933c95b213c6ff5d4652f985495d0f8cfd85cdf7c5fdc183de12163c5b46b4"
+],
+".aidlc/cli/bisect_batch.py": [
+"2a104ba906477019edcb902a1c22bd34124ed2526564a9bf5454047dc2cff78d"
+],
+".aidlc/cli/board.py": [
+"d0d1fdcdffc8e0af86dd2bd70e7e2be7c7855aa4ccf27aebe52813c6e5fad034",
+"28d6c0adc228d2b8830562e5b978eac45d0ef14ea5c5b054d417931506e88ec4",
+"3a01e8ff59b84ea2bdd3385ec251c6fff3f425faa0161d5ee9e91827d0ea6fd2"
+],
+".aidlc/cli/calibrate.py": [
+"81f229f357472be2b2abd9264bd8946d92f0a897ca604dfcfcd5383330e6a13a"
+],
+".aidlc/cli/capabilities.py": [
+"91705775d486e9441ab8826e1e3ef97050d8313fd8a9e4afcf5a047a2494834c"
+],
+".aidlc/cli/card.py": [
+"36519b93d5baa1b8228fe312afadf6d68431e69ec537df157694efb65b34c3da"
+],
+".aidlc/cli/ci.py": [
+"9d75139cc8a4e49d43584090edd07e1ea980d993cda068ad33158bd12f96ae85",
+"9a7c706ad5bb56089837e024ae0c11d1c9dc5569bda0427db58329320c158452"
+],
+".aidlc/cli/clickdummy.py": [
+"eeb5a8e1e31c849bad289da81a5e14d865ae57cd95a2e95d86b7c571b9bd658d"
+],
+".aidlc/cli/cloud.py": [
+"812d7182a0c99fd76056e47ac7f9345f4465f658626099387a679d1d41a3f0ab"
+],
+".aidlc/cli/collab.py": [
+"d0997ec4c8b10274935957c48193105c816bb66cbe6334abf24a37e10e609cc8",
+"5f181071540a89946a2a886df214b49d12b4d9bd38edaec2089dacfad40a3cd2",
+"d2f170fe138606af6e77a59619fdca18312d902cae8f2339c93dc114b90379ee"
+],
+".aidlc/cli/commands.py": [
+"760c79abdabdc71006339582a82cda25f7d30da66d024cbb1512aba306ce0143",
+"17a33cf21d3d74220a4e4e977eae369566eb309f3f434765567e20a836245fc0",
+"a71c2215ed4307ad5e173ea44f763607fb7b8b2838a7fffedf1d8a0c07ff58d6",
+"df466a70b6e59e97e81926a3bedfdae7e44c1defa98e78c72747f436fae8e635",
+"94129b0deba30eefd0c9b65b3aa118e64b5243a855143423a42978e85ed7990d"
+],
+".aidlc/cli/commands_v4.py": [
+"f09330615a1bf317b962b72201779cec0f091686ca07a35073c8b9ed145bc116",
+"ae0130360d79f0685743b77e0b6e66f084f7053c99e9a3a9d4b76be59f689c00"
+],
+".aidlc/cli/context.py": [
+"59aa3c910b827916c9b761ed18f6ec015f940bfa14911f7194488dfcb11381f6",
+"babdd9a528a0292bcc4f473603fe95d1ac86027b8f5c696749029f17f9dd122f",
+"f168a45cd9f5e6e77b1446981a0c5c4696208637c6f5531a6de03ce00b9e088d"
+],
+".aidlc/cli/contracts.py": [
+"e9fde9b4eca9b7499cd8ad2ee0c3dfeb007cc4fbd779fd5247d10778da8ce0f9",
+"bc139587f084aa98c80350d6498a3aaf3e481c7f2d23b9ceca077115fe61cf21"
+],
+".aidlc/cli/core.py": [
+"c5f4bc563b0e34aef957cd64b9a92da62c99c0022963145badf1023462af6e1e",
+"40c09291430c86176961bf889ceeeeadb3abcc31026358f3971dd674dbd2ce0b",
+"c98c52c68592315c2659b175147ddce83d0989ded6492b623ad504c311f0f36c",
+"b2aea20eba6b1240f67d5ff8524a47d62ce13ba2a91334cc4069309023b0671f",
+"1abaf1bf346b9f60756b74b17d36e7276c17392adf8108563f97437b691c236e"
+],
+".aidlc/cli/corpus.py": [
+"16a86142502b204c240d184a22d106b3e03f4bbe09ec673e2fef282327800fbd",
+"440a79549cd4c750fb5a54be4755eb23ad5aa345086ee9f529e23ad0a4665c24"
+],
+".aidlc/cli/dashboard.html": [
+"9660d5606804c46712228608c63d873fdb182ea9c37e354829d5341ad38398eb",
+"75df5472eda864224d4f317472b6465979f588575374358ee7ec9502ccf9a970",
+"52d24113229877fd74927777cc71941acbe36280e450aa6c2153376faaa2fe14"
+],
+".aidlc/cli/dashboard.py": [
+"8d414200fa815cc918229e3690f2978b779355f99cc9ed792d4acd9237d64751",
+"df8ea508434b7bed2e02670ead7d5a9079218d8ed53e2e93ad7f38e3840e861c"
+],
+".aidlc/cli/deploy.py": [
+"8465616cc7070325e9d863481816745d413bd3ee485725d4c6fd194b91c86ccb",
+"649390e63b653d06766fa15b96b5911ebcb8fd766a69a5fb92e2e62d8497d9dc"
+],
+".aidlc/cli/dr.py": [
+"651ea9549c678843ee648d76cbef5e452933524813a39eb27c5194d392b95a75",
+"3b49555f2f1732cba1f2938e8ee5bcff54da2977d58e5d517fdcf0682eb4d63a"
+],
+".aidlc/cli/drift.py": [
+"e457b3afe3d246c400ae1a36941c5eff9e2157f3dc76bed9e282306af546baa3",
+"5f3ffdb24947b687fd424d7b3349d12918a253cc69ae77b0b42c51e1fb5afd75",
+"68004a0bbd988c7ae4e2a49eba2c7ec012aba68adfd8ecd86383fb1a0826ca0f"
+],
+".aidlc/cli/ecosystems.py": [
+"d5c7e8cb1c6f0b4908708164def01924fa681292844446022131f8b262d7f28a",
+"44fbfc026fcef3a78c3b7c85b1682a8f6fcb76ce82400b042a52fcc008e5a44f"
+],
+".aidlc/cli/envlife.py": [
+"f564c56acc353921de42ccd72f30f4168c23d8d5be6898393d015be28c1ddd85",
+"046d2ff564a36b1c20b29ba2a2f9c96b23319ac016d2aecbcd0265dea338b5d2"
+],
+".aidlc/cli/evaluator.py": [
+"f2debff474b9657045cfda8cc3d0aada5046c38f15ac251aa7c9129e3ad368cf",
+"b156a877468fad30412265ffb26998ec24ddbf7bcd14d9f9885799720f107866",
+"fd28e27b793ffe04f03c0d83e25529345997f3db54e96cecd76f76e05554d1b9"
+],
+".aidlc/cli/execution.py": [
+"40e9a58524f07e2e97f5c62e53dda37cb9723a248d20800ad5b92dfa9a160b2b",
+"85f543b4259762f397098b2659a889408884f463c82e51ffcfce674bf4eba2ba"
+],
+".aidlc/cli/experiment.py": [
+"e5f3dfa7a6fb5138aee0f9de0c727eaaa1fddd183a305eb0ba89de839a37ce6e",
+"a1d0f62fb52b6fad0542bb93a2e82cbe7c8bb300919b97f8a3d4ea54f2576b24",
+"7ab10b2561e709c22091e248274f06860daf5252e5efe47874b3335b83433598"
+],
+".aidlc/cli/extras.py": [
+"c76cda78be69181dc063ea6d5b4ec3d118e17dffcb977c66018d736c6fc8a88a",
+"d2db05f2e75ff4a49d90bb85f3300175d8bf29fb27794fc947efae229e56e3a9",
+"1571a5098b8c8d2440cb980b077e0a8735ce31aac056b600ebec1710ad41eb47",
+"3e054944de43f9c9e55ec6f487295860f7c0575703126ec522429ebd691efdea",
+"69003a1cee7f8c6b4beb0cbb5e59852ed44cea737adecf45522565aac5008099",
+"5b0648d604402624b3fcdc6b1ba47fdcf351904509b32724e3415024f63d7604",
+"787be8e39fa90b2fdc39030b1e9bb00d83ac33a9780d947d48a2f8b704dea275"
+],
+".aidlc/cli/fast.py": [
+"62c5d1be71cfe4a2a62152feda50e38cc433516d37c1464d8f0407ee25f3284c",
+"0064ad3326eadcb0bc95ec9e58e95154c44be451cd371a8881f6017cd6e3f0cc",
+"edb2bfc8b82563dcc90e12a60def20ea325ee3e1d85acd2ab88df157a400679f",
+"80968004af52496535d09544f77d14022b8c204463cb47800bf9992c52fe5980"
+],
+".aidlc/cli/fastmode.py": [
+"b39fd44e10e95471edc5c443a94745a68348dda37e080548cd981cb2b791c70f"
+],
+".aidlc/cli/features.py": [
+"e5a313f522a7acb4c5ca75c2182cf6d3d4e23c466ed5bf990d2daf5be1808b08",
+"f4bbab3e6132eb65e624374f5901d92bbae1deb3b4829d56fc6a5951d04bc6c8",
+"9699391c99c0407641ab070acd2f1d7f0750732eef7abe0a5bd1b956cb217892",
+"ac9bc38b45a3b0165a69a7557efa5cff29abfb9475ca2270554fe139e4dfb884",
+"b058bb94a25ccd3b88d5bf5e36a1f1465a8a9f7a28955dce98efe4fd67e0170f",
+"33c82ddcbe4b3d4515724de7582b80c7fd9cd597575c9a467a7822fd1946ca88",
+"80c97dc08fa81878d450d91af4d5fa43841fae202b25b8ddb412912a2ccda04b",
+"3ee84da06fffa6297ed7a899a0f07f94b2a5fcfeaa0f1ce11eb16fa43a12f74e"
+],
+".aidlc/cli/firstrun.py": [
+"cf93ed02060e28327da0f79bc1da93d428c82d4befe6611af872123cb70ccdd2",
+"21b33eb69274d68e0672f97e142ec13e7bdd99aa176dcbb01450b98f8e54e8cd"
+],
+".aidlc/cli/gitsetup.py": [
+"449a1c25f16aebd5682cb916b35ca65df88abc6825fd8e91a81d47c1709bcb12"
+],
+".aidlc/cli/governance.py": [
+"5fc8b8af73da21769d10ddccbae6b87cb01d97c05f64637fc71ef7b1004b8770",
+"926bc4a6cccd318473d193feb8e63090a97acb2fa09a274b119361cf0b92cc25",
+"a36a9e50f3bf298bbea9f92e74f54beaa72c660557e19aba965c5cb19b202c0b"
+],
+".aidlc/cli/harness.py": [
+"50371d10aecc863255c587785abc232c389eabd1d8f5965d082d9fb61a7b099b",
+"e67a9ff1e3c703f0d2afc67ea6dd6f59144cb4f226231fb27a19153cfd17ae51"
+],
+".aidlc/cli/health.py": [
+"f9652cc7a312cc92a1d12deab025f07c21638401d29badee58eb2656ab98b66a"
+],
+".aidlc/cli/holdout.py": [
+"c160362bb4c69c70b525cb14938e871ac692c6eb56aad714cd1b6989271ed528"
+],
+".aidlc/cli/identity.py": [
+"701776d00be16482140e89f10a5b80c8deddfa16be9ab44e58d0108884d2c182"
+],
+".aidlc/cli/impact.py": [
+"18065a2613756c6e2c41ac998de47ba9e4b8ea31591ccd7dedf8de2249c57ae6"
+],
+".aidlc/cli/inception.py": [
+"281f6483ce750b16ef6c5632a7d26813a77824a922acac1d4c3aa7669f5bc954",
+"f471d7d04ae4171fa5929126f3852c43c1bae3eae4401f81a7908dea6d7ab31b"
+],
+".aidlc/cli/inception_checks.py": [
+"efaf1a7bba837d4112f63d76a54528c17b165e7c8d81cefc5f9f47fbc33951f4",
+"6e2857a1e5ce8001e7e4d1ec1f0931a57a907b38ef526e7b79889a48dcca5b0e",
+"87c461a326d5dbc31ae989cec18d881ebf92c71347a019858b43ec3b58b2dc4f"
+],
+".aidlc/cli/inception_lib.py": [
+"8952dec43ba07067e21a904409e25f252906203246198d290c8f16ec62af50f2",
+"d5dd7ff21a6701dec9c8abdc7e5ece742d9a3cd0b0f119e15940a1b75a3c4d7e"
+],
+".aidlc/cli/instructions.py": [
+"1f136e651d8813ea4ec4032ae6cd57a5f1a401953bc9e070c33ab76ebd85eccf",
+"47462d178fd4b7e6e2ebecb9e249daaa19240425670a9bd9fd6d0fe6f47a2cad"
+],
+".aidlc/cli/integrations.py": [
+"a2fb191ddd5f5b14d38d7067a6b411a952f4889625a0c3eca79a901dd358dd8d",
+"b37ab1219208ed250516afb958a598729dda012cacf79cbff10e6500bcda93da"
+],
+".aidlc/cli/integrity.py": [
+"a5d6f041a4a7567ad8ddb2a8df25d7e7fa8a449431ce0484ff9bc421d413189e",
+"13e76b96ce568de0de4a57e6d266c43868108880c1b196414e194b1699236f76",
+"aab467d585ad9a756afd784ee62413f6e8d64af6e9515b7069ab62584ce52aad"
+],
+".aidlc/cli/intel.py": [
+"85c4cb2f99f437507e6949eefb6dd96b3bbc7b68ae9c1b1bc2109f6a60b40aed"
+],
+".aidlc/cli/kbase.py": [
+"5d536f083d8740e222c38f9024968fb953ea6ccdafb84d1dcecba7c3df5ec7b6",
+"53c000dad2ef509e7c91735dec800ccb40f5bc1b0b66b2e084d651a057fb7f99"
+],
+".aidlc/cli/kitpatch.py": [
+"f5b067999f39af2b2249097e06bb28fa07f20d19d3c016d5539edc10c5159d72"
+],
+".aidlc/cli/ledgerops.py": [
+"fcd87e8da2284f477afcf9698ba7003da1d1366e5573f75cb4c94e7032b6330f",
+"b2c72112a4db4c37ec50dd57e151372bd2058d597eaedec3a832c525935c3b41"
+],
+".aidlc/cli/lifecycle.py": [
+"34f1995aa224647b32983a5ba261e7af33f54271f88315c800529a1d250c0f95",
+"e8357156792cdf014ca01469b1beda09412c1329acdab8924f3112001b0d3e59"
+],
+".aidlc/cli/mcp_server.py": [
+"ab9d8f707ecdac5d535888f312e4d6899e9f87a685832ff7da5f672b664d95f1"
+],
+".aidlc/cli/microagent.py": [
+"81e25b7aefb040459e77134eb821cca7b4a544248a08033abfb13fc1a5dc47ce"
+],
+".aidlc/cli/ops.py": [
+"84e83c02fe8a5dd7a03265d975d02dadb9f4642d67b37097eda915927735c6dd"
+],
+".aidlc/cli/otel.py": [
+"18c0d9a0718e526112304b02f6cb3a919e2559a04eee97da4f1cb68d8a5c23f5"
+],
+".aidlc/cli/outcomes.py": [
+"291c8cfdcaacef50563d372b6216c18f31e2dfd310240bec8109c7b7367a6d95",
+"0751af31b97b4afa990f2c6f2f3146a18da7d49f6bd9822289c210fd70ee33dc",
+"83bbdbc3a30b48ecb93aeda21f60cd9c8c103073f7f553fb595ba7c4d2255eb0"
+],
+".aidlc/cli/pipeline.py": [
+"5ed8fdf6786dfe59f3376918a1ecfb56b0d3450fbe32b11e0d1d40913f609e0c",
+"af551332e90ef92e6d1ef1dc86cba1f3c921990a70c5e76644d9191f7691347a",
+"addc890697497f687b0ed18858a7dc1a44e94121a58ba5ef0382c595297c7e70",
+"826af8a872790ec7f76d5ce4cef1f2aab7895624158f8212e09dea875e80764f",
+"2a97897e451715fbcf6050b4ad85bc4b74869ba2c6277769a8a99bfe3165ff9f",
+"3b5df0865b3168c7eb8141b7af6af6df3e997177a847c1b8a744a2ab96360ce3"
+],
+".aidlc/cli/planq.py": [
+"763cf480c541127d1f92f389f74bcdcd668db52af877e2d8099b9f6d2f43f5f6",
+"d0114a4907fcc773b98b539514c891bff897bda2bda80b63e3c995b5ea380a64"
+],
+".aidlc/cli/providers.py": [
+"87292ac30368d76cfbc74e90b1f96a60e577c822c268224b1d00386d6855b40e"
+],
+".aidlc/cli/quality.py": [
+"fb5ded270286b5776b0d97cd861d51b40e5ff27410ad134ec9a5bff2c0e51fae",
+"635a83de0b6a8f3191dfb1393a1bf414215c70ea51497394d23da9946215ae44",
+"2aa8971e241714d895b50bf4209d9d9ab4d90003d4e60e0f1ecf6cd175f3046c",
+"ce84d6be7fe1168225a3758a6124c00315365ce4b73c18623b6c9e0323b47a6e"
+],
+".aidlc/cli/readiness.py": [
+"3a4c5f80ae7811b0ee087e4206faaec502d7dba5b8ba218533ef423225a8d0c5"
+],
+".aidlc/cli/report.py": [
+"3cad0ee166ff19479e6c50c063ac3fc4a56ec162f1fb3938129af3e639d7bf05"
+],
+".aidlc/cli/resilience.py": [
+"de102062916a51aca456d159a2a24a4fd39199d8b98a69188dbc0f85189eb1f8"
+],
+".aidlc/cli/retrieval.py": [
+"396754d9e831dc64de6bb2ef62001e32ad87e45281c1a2296ba709aaf0e15fc1",
+"d38b3613a5ad6317aa2b70684c8ba0aef9758f74e6bef5b5ee03880653080c5a"
+],
+".aidlc/cli/reuse.py": [
+"c843974f166e75a3a36227d14161471b3776f68d5404b7d014f2203ca704ca54"
+],
+".aidlc/cli/sandbox.py": [
+"142f49fa575acd1bde7dd467ff567add6e986576f5cb6ee1d32bcb80174c826c",
+"15c8bb5c9004cfdf01cd166032887dc7db6aa4b169cad492a51fa0f8d5e01f59",
+"690a98c385f77c24a1365133eaeb5a8e3c8c68b808e989f40082742a775f06a7",
+"a5ed00319833dbb689d2305f6ef57cdb17037aa4d948fe77763c2fc932d3ae31",
+"5e8b00ed244e3a1a0b3c5529e08cd02befb5fcc7f743435e27e489905410bdcf"
+],
+".aidlc/cli/sandbox_ns.sh": [
+"f150553ff12d1a0109d3b3c506eb2ba4958b352a654f24a19ec15e231557a90f"
+],
+".aidlc/cli/spec_common.py": [
+"f2e936950d0337c9ad43835c01dc708f33e9f13b6b5e36c32ca924a86083b61a"
+],
+".aidlc/cli/specformats.py": [
+"020e76864b31e182d27b7ac389d75d6ee06561d2d23779b213ec6ed292f99c0d"
+],
+".aidlc/cli/specimport.py": [
+"d565c3fbb40ae5e6decfa10781f976b6e5bbcceae2bc2988e30e9ae7b806eebc"
+],
+".aidlc/cli/statelock.py": [
+"df538213385baed52a9b33605df1f2a46b655d2804387360ef9ce72cb94fc6dd"
+],
+".aidlc/cli/support.py": [
+"bfaf949e78695d5fd967e13455fd7469bd4a629a5de362a3e9410cb50727958f",
+"9869663e527367ae1ca29127e6c5e4f4164d16984c01d1ba84efface2e2b3301"
+],
+".aidlc/cli/symbols.py": [
+"46a447616f9261726fa71552baf573ea74a671972e7d655c12814aa57476fda4",
+"fd7cdda7c792a9d3e0f063688b4489d29ab12037cdb496fb941e22c6f3a91f00"
+],
+".aidlc/cli/taskbound.py": [
+"4102447de68844222375ae8bab2827275307d9bf20538348019c2c69585b5513",
+"8b0484862d2ef267aed441bc00049b7acc156666a256ab9f9f80afc12011193e"
+],
+".aidlc/cli/testdata.py": [
+"83e66272f25751af4ea88219377681e6f14b41b948c1a53f32ddadee13ceeb05",
+"2edfa6ecf1e25111bf6733c62d6225016400da4ac487bfa0b98da7a803b81c2e"
+],
+".aidlc/cli/tiny_yaml.py": [
+"24db54b661712a0e36d018195cf42b4d0e20edfb45f4ee734ca2083c33f0e180"
+],
+".aidlc/cli/tryout.py": [
+"e450f73b5963eaa780c6fb6e528d769e4c7d8a73fa1f6d2dfe0beff3b077963c",
+"8ed936f55f3d489bbf163f0af7b9ab0d8787b682e974cb31db8c1d3bf127e80d",
+"7e06d82d745c164456df667654cd1bc259c0753c0810a3c5ef19b33d056c47ca"
+],
+".aidlc/cli/verify.py": [
+"92ac9ffa43a9d51b118ed312f4870583399550077ae509bc6cbc8b700b457fea",
+"ac76dbc580a606f762367bfa5763f8dc7b4b58b32017f78dd48995168f00ce1c",
+"937ac918185264ccdcb2043b4e587c002c6a7527921eba61a28ef5cda33c89f8",
+"b57bf68adc2b95db05271311b6343d5af84c11e48dd7bfaf850e8b9171982ad9"
+],
+".aidlc/cli/workspace.py": [
+"2432d730fbc738ca99c6508061f7c11e90dec0c7033ff2342393449e568901dd",
+"1e0f13eb16119ec46b6fecd45184f9777d0a4e825f647ea6c5478e0ade0a67e2",
+"b17bd5a650755ec1b4178928ca67e7b8669b0c8f9af352df5f5b1b2f95852772"
+],
+".aidlc/enterprise/_templates/01-company-profile.md": [
+"545665d5719051d210e62b44d75b0b697c2308f006ac841ef53f958240e73b10"
+],
+".aidlc/enterprise/_templates/02-glossary-and-naming.md": [
+"1e7943a24ffcaebaa0a220b0849d8f3b1e4c7e9e5d2b2a14aa1cfb0a2554b688"
+],
+".aidlc/enterprise/_templates/03-brand-and-communication.md": [
+"6871b54ed0b9d1b39038d5392cb77408dc050bb67f643660f0ee407cd8995ea7"
+],
+".aidlc/enterprise/_templates/04-design-system.md": [
+"298c2887bf5f77aeefcd6fd36a0f0860e0cda6bbac38fc21eff2711bedb0d063"
+],
+".aidlc/enterprise/_templates/05-engineering-standards.md": [
+"b0afa63d34ac025f9de90b6ed801c007c4373280f2604b9fca4c42011a4fd0bd"
+],
+".aidlc/enterprise/_templates/06-architecture-principles.md": [
+"62e5ac69e49d27894a366a3d63df4aef9ed1777cabb55dcce44e946e06ec4b4f"
+],
+".aidlc/enterprise/_templates/07-security-and-privacy.md": [
+"b8cc0871996d4c7fc1f2c85f549e257e3dc0e5295ca658f25f30b0fb9e54a384"
+],
+".aidlc/enterprise/_templates/08-regulatory-compliance.md": [
+"03840c63daaeacbc56787359b0aaa3f04709f4f78e6f0dac74f0827c3b96a9df"
+],
+".aidlc/enterprise/_templates/09-infrastructure-and-environments.md": [
+"90a80f7ba87dd7cc22f134b01bbc57b606459349d04adde6ead2d270d7bca494"
+],
+".aidlc/enterprise/_templates/10-development-workflow.md": [
+"7a5c1d5bc8952c445b5b61890bb65997d46b85599b905f35b77c45c8b9ed65b5"
+],
+".aidlc/enterprise/_templates/11-testing-and-quality.md": [
+"accf9742ede970dce99cf34b94b7964e1f5722bb39636ed34ca747018f7e08d7"
+],
+".aidlc/enterprise/_templates/12-operations-and-incident.md": [
+"ab9a75c0adcccd96fa231d3c8e2427008cecc4a9fd58cc7947c70c4c41ce2866"
+],
+".aidlc/enterprise/_templates/13-sops-and-procedures.md": [
+"391240ad5d899d05b1bc6427673625ccc99bdaee242abfef06b53a9f3a1628df"
+],
+".aidlc/enterprise/_templates/14-documentation-sources.md": [
+"7e4916a060799332b1a234a12b6ce4088da2b0694f00252ee1f3513637d26e8b"
+],
+".aidlc/enterprise/_templates/15-approval-chains.md": [
+"44c2d9db3e9248fc14faf80e9819988c4e364ac9493adbba790055c041eddb32"
+],
+".aidlc/enterprise/_templates/16-ai-governance.md": [
+"fe98cf5e60d7c6b1d16168451354f6c2754a0a43d7f8b565ee1552d05f18065d"
+],
+".aidlc/enterprise/_templates/17-product-strategy-and-kpis.md": [
+"6f1181f70161b44a23c423480181e5039f5dc9639aa5ac4300ecf060580306bd"
+],
+".aidlc/evals/README.md": [
+"9a4b555f9fced93ccef9f352ca5e4327dbeb0fb7853be908e7aef74fae45bb5d"
+],
+".aidlc/evals/corpus/public-repos.json": [
+"2ee2bf51f62503638ec391f3449dd743851227c3d1bc3a4222affe8d4d5e67d9"
+],
+".aidlc/evals/evidence-v3.3/README.md": [
+"78170ea8832604d3e05ca6ce6a602332bb4613450d574dd8e83ad7997bdf7752"
+],
+".aidlc/evals/evidence-v3.3/bench.json": [
+"b14cf637d0e2f97b8ab5c0dcfb6733d35a99731bbef36d706faef6619cba5453"
+],
+".aidlc/evals/evidence-v3.3/corpus.json": [
+"e7377acdf73cec3074b3b74b50ec99fb0182a03950fbe402d2adf6a2f1b88595"
+],
+".aidlc/evals/evidence-v3.3/feature-verification.md": [
+"fe517bf570fcc072ecdca0f9aa9b13239e4ea7627afc84bd9a5cc303dfc48bcb"
+],
+".aidlc/evals/evidence-v3.3/sandbox-adversarial.json": [
+"0733955ae26e8d3876c0b6e5ae5f0624e9e6c31a9c23bb34b5dca7bef2bc023c"
+],
+".aidlc/evals/evidence-v3.3/selftest-pythons.json": [
+"f6b97529c9c7142b2c23f5b8366389f933fae827ad9e25affd0ab32407310710"
+],
+".aidlc/evals/evidence-v3.3/selftest.json": [
+"767310ad3558eef8d0f6b68743db928fd6d73bfbb62b1570f76ae17943a5720c"
+],
+".aidlc/evals/evidence-v3.4/README.md": [
+"9de893ed824909cece1e13f637a9463013d0041433d65e0ed1ab814cd3c8bed4"
+],
+".aidlc/evals/evidence-v3.4/bench.json": [
+"2da50ec436d90b9665fee5303b6b7086f498fecb335598dc305cd0f94b1cd1b6"
+],
+".aidlc/evals/evidence-v3.4/corpus.json": [
+"e7377acdf73cec3074b3b74b50ec99fb0182a03950fbe402d2adf6a2f1b88595"
+],
+".aidlc/evals/evidence-v3.4/feature-verification.md": [
+"3166feb8326cb5bf3152e2440c3ec263c21b3bddfcfd968283c5000bb5295a8d"
+],
+".aidlc/evals/evidence-v3.4/sandbox-adversarial.json": [
+"0733955ae26e8d3876c0b6e5ae5f0624e9e6c31a9c23bb34b5dca7bef2bc023c"
+],
+".aidlc/evals/evidence-v3.4/selftest-pythons.json": [
+"ca1a71ade13b85f6d878992715e38a43661e2d0b7bfba32be807cebf7fc3387c"
+],
+".aidlc/evals/evidence-v3.4/selftest.json": [
+"663805575156e3f0efbeadad32af4aa6da65aa8fa673b05589b870f97a83f2e6"
+],
+".aidlc/evals/evidence-v3.5/README.md": [
+"bbb194d36fc47a46206b053fafc5d79027924a69460d93212dfcaa3758ea74af"
+],
+".aidlc/evals/evidence-v3.5/bench.json": [
+"cdd265a2ae1e6577c487baa1c47dcb3a5ea98e22b609e66cc8412d2120a7fe90"
+],
+".aidlc/evals/evidence-v3.5/corpus.json": [
+"9e0ba36ded8159df6b1411db7d5522f503c2654b5687693841b839a6c4cee9af"
+],
+".aidlc/evals/evidence-v3.5/feature-verification.md": [
+"d949cb69b7386656fec312fd9d0022ca89f492341acbedb24504d7c643568a46"
+],
+".aidlc/evals/evidence-v3.5/sandbox-adversarial.json": [
+"ee3407304c4658f99762b989978029d2dd8698da04f8b457fbd064e8c72d27d3"
+],
+".aidlc/evals/evidence-v3.5/selftest-pythons.json": [
+"333bc9e8631fd2b80cffb2c21f9191af9c77e9591eca31a3f0510119e8ab66b5"
+],
+".aidlc/evals/evidence-v3.5/selftest.json": [
+"6b905432985671b1f6b1698a3f621c4b42a7d85191439dc2abf8448484a3bba1"
+],
+".aidlc/intelligence/ci.json": [
+"403421ba48fbe729a9d3697df77df9745966f81f5f94dfa8f560f02f3ebd7b6c"
+],
+".aidlc/kit/CHANGELOG.md": [
+"b3485f25905ff0aa5bd1e32cb22951899fe9f5fb137d2933e11c43ba295072b0",
+"bbb4df730cc983d773f84253f4b8191a2457f8822cd4541a6f0a7340dabdd608",
+"e1395191c42032be6488a5ceefd422b9e12cc80a1b7e251006e633d8e9a08626",
+"abf388000d1e59d56999eacb063eb35a5d0e355e82719be323827a542cc3913a",
+"d07b74742ed211a164a410936a07b6237847eefd2c6696deb389f1d723ceb7da",
+"b0d93d326085ba8dc6fabe54ca79948d0835376b1b95cc0976fb58bd3140af44",
+"f0bbbe783b16dd20fc7c0211beab959a4c47652a018e11931d9c92ff1891a422",
+"0d4f4a78d71b525fd807a0b7492bc899b28e8670c66726d05640d3e030b5ec88"
+],
+".aidlc/kit/FEATURES.md": [
+"98e66c5c764c029a098dd8e4031565af2eda8fd0578e17fe3a2fdd1572435c35",
+"de03c4c7f2471150217396a6be40503e98d2918f027531525a72ea0b421d13c9",
+"e5fdb17e99b35687517b63397bcbd0d598f7a89a9f0d2521438ee40a2b72f04d",
+"cb031cd8ea344a556f57c3cb6098dd05774cda0b652659ddbe976178db1a867b",
+"e56fc93726e5b733b85fcbce4cd9cdcc4f0b1227bba045459428a3e9fcc10268",
+"8e6c08158af1e819a7ac7f4efc9084f13e0c10cda473194e16145fe379ca2fb7",
+"9a118a7099ffb96aa509c0d9c8a7bd6493c70ea7581259236e599b38231646f5",
+"f1810b3e4471cf665d3070a28ea9b8aeb40c32f95a71e8aa670a99f08a08f7f3",
+"e3c71404fc2b2460de86528bb177e9d039b65a48b5220ff5a1b184c6eeed23ee",
+"c12bfd3cdce1280021b8ca9659c80288f7fe71631110f06ee816943108f3c77d"
+],
+".aidlc/plugins/README.md": [
+"7c943f38e43d279574c018eedc0ca50fe134ff07dc0fd1c9ce44bde976fc3fba"
+],
+".aidlc/policy/capabilities.json": [
+"cc511f88eccedcb1486cbaffe586bf3436a8ee172a477994e8edf0a36d59f28a"
+],
+".aidlc/policy/guard-rules.json": [
+"2f0417e91718b51c479257a08d6de7ff0f2940e8d78560e41e67fe51f5d62f2b"
+],
+".aidlc/policy/guard.py": [
+"343ba31cdc3baa7926c4e15849d0279f67fdf072f3b472a576bfc023729a4d53",
+"8109afc861c68621b5dee8ff9d9ba81b211b82eb6669c0bee13e8d1d2cbfa851",
+"2f16f7f7508a4156e7a51f273c8ef392548379a18a982c54d9642fec0e00db1f"
+],
+".aidlc/policy/mcp-allowlist.yaml": [
+"47f50a435ba586ceca7c5c0fd43178e73fe022994fb6ce2ec54e0487b256582e"
+],
+".aidlc/policy/permissions.yaml": [
+"9a12c42acfbd607d5492d784877d01e8a42bbf4992ac0aa8c88c7cc9f728ae3e"
+],
+".aidlc/policy/storage-policy.json": [
+"4d1c4a358e85179b52345bf0a596325eac1018d6f7bd1938e8c6228c76ca5193"
+],
+".aidlc/process/01-lifecycle.md": [
+"f4ee397d2d1a158a6a42b6ceff2ec7c69598b07bea907c8f3720974cc86ff1a7"
+],
+".aidlc/process/02-task-decomposition.md": [
+"2f74cc42529058c3a17bde625170f1875be442d152c6349039ae4bb5d2092cc9"
+],
+".aidlc/process/03-context-engineering.md": [
+"070864b0dba11ad785bbd791afb2c85ae054d27c08cbcdb2980cf5487ae202c9"
+],
+".aidlc/process/04-testing-policy.md": [
+"a24131b8a3170b5ca26c625cfdfff8ad7d07f3492312346d6d82ab23633e9863"
+],
+".aidlc/process/05-git-pr-policy.md": [
+"82074175c616cf857a1d801c47fe19378f10ddab83c6ca7aa3f68b44efb679df"
+],
+".aidlc/process/06-logging-and-traceability.md": [
+"d9ee989a7b8e67b12f47f1bdb10b6bf8411de032ff9b0390f26d407b573c06ba"
+],
+".aidlc/process/07-architecture-recording.md": [
+"1f6497033d3b6851835625d6a8a3a797af7570cb95a980a0f176d2b91e16ca1d"
+],
+".aidlc/process/08-security-compliance.md": [
+"c8aa8461d2b7ba77e09a74b9f29322623f1ddb5fb30a45c601a115572554ecbe"
+],
+".aidlc/process/09-open-source-policy.md": [
+"9acfd212372e09262563eec0468f2135c6a185379de05b262dbeb024ba33ee5b"
+],
+".aidlc/process/10-human-in-the-loop.md": [
+"2c474b49accda2cfe23688d92ebb8818692d5c7272b56c7ed4c54db818667f4f"
+],
+".aidlc/process/11-multi-agent-coordination.md": [
+"657fa426a6f218d46d0737a7c5e652c39b173b5911c4663f7db861215f85496e"
+],
+".aidlc/process/12-definition-of-done.md": [
+"6db72567cc719564ad9346cd579983f330b1dd679d326ab059f58e34ca813c7a"
+],
+".aidlc/process/13-decisions-conflicts-biases.md": [
+"48878aedfff6830e3b7fb356157fe5e193d28a55eb41f1eda39e07be0511d713"
+],
+".aidlc/process/14-agent-roles-and-autonomy.md": [
+"55641d67c88d65d599f9eeca88223674592ac8e420993e9f679e83b50ebaa0b7",
+"f2f583eea530af181a2c56e229a140da5784f747f02699eb170730b042145c17"
+],
+".aidlc/process/15-agent-communication-and-handoff.md": [
+"2ad78fb327f6f95ef49a08d53274d4f273b5da144987ae4045842cf38790d6a8"
+],
+".aidlc/process/16-observability-and-traces.md": [
+"5b08ecb17e12274226400fc45e55460a2f5983ea716e16a5df4372ff5ee9745d"
+],
+".aidlc/process/17-agent-security-and-guardrails.md": [
+"7435341e7bf2ed821da9cfae83200bc604c54a31f224fc6481e30e36b3bb067a"
+],
+".aidlc/process/18-long-running-and-parallel-work.md": [
+"3d2550c9a99aa60e9fc3150959a38b0637fc4df3a0817748d6207313f3ac38b6"
+],
+".aidlc/process/19-metrics-and-evals.md": [
+"19872e032f9f5fce4b2e06566043c4f1dfb96e9621c3bd884654df24877170fd"
+],
+".aidlc/process/20-compliance-crosswalk.md": [
+"c4df58a4889d50f4a72236dc224c7d2dc32c7dac0a8a4deb7482694346b0d3dd"
+],
+".aidlc/process/21-interop-standards-and-frameworks.md": [
+"ef30224723d52ed60113f8cd1dc40a1108b057251bdf38c5eeee7d6d09902e7b"
+],
+".aidlc/process/22-research-and-discovery.md": [
+"d8ab826e03219685d2104fee293a97567d5971fa1fbc5ea063a9d367d9a6e2a4"
+],
+".aidlc/process/23-testing-matrix.md": [
+"4cd4616a711373bf0b92615c13bc5c770a1c0ec27e94dbe84fb625e9d11328f0"
+],
+".aidlc/process/24-architecture-discovery-and-governance.md": [
+"19bac8a49025f7ecf91ce594569c00a5906270be68b728961a94d677166b23e4"
+],
+".aidlc/process/25-task-context-packages.md": [
+"9629acefeac1a198b4e254e4934c6b66cffeb539aea3eb84a81fb7becc16aa39"
+],
+".aidlc/process/26-storage-and-portability.md": [
+"33ce77b1d34e4b5ecfb93485c64a5679bf84ace2a8f81e26ff34d9a64ff526a8"
+],
+".aidlc/process/27-enterprise-context-and-onboarding.md": [
+"085d120d3602f860b10004ebe74ae02c71b7c8f37452a4a13da29620c699b1c8"
+],
+".aidlc/process/28-workflow-and-cli.md": [
+"222befa8410c6aab378ba63ce2f358bc854a832311ee1e3c23780ae36bd826cf"
+],
+".aidlc/process/29-enterprise-capabilities.md": [
+"4d644968aa793e85f0fb44564fd8f605f5a45c50cb723bac617643f8e087f06e"
+],
+".aidlc/process/30-research-synthesis.md": [
+"d6fafd534ac5f70db544c7d649bae52c09ba38550209d8b84fdd0f67d92e4ad2"
+],
+".aidlc/process/31-execution-infrastructure.md": [
+"12c38fae80b3f6a05da2741cb4975d163705cd11fb1718a9b12d3c752680122d"
+],
+".aidlc/process/32-repository-intelligence.md": [
+"970c8d821f32ed5b3503ad6e7330564ddf3426506f82c54c2544d01cc1ab11a2"
+],
+".aidlc/process/33-delivery-and-operations.md": [
+"d982362d757d07222c70ea39c4f299833faef53689886b31a8a587b4ce0249a3"
+],
+".aidlc/process/34-harness-evaluation-and-calibration.md": [
+"c0a85fb66258f555295d8222e80630e4fc8f09dac45aab889072d96c3504d467"
+],
+".aidlc/process/35-integrity-and-supply-chain.md": [
+"0fdb60745f1a421125705250d88b9c538708d694a57bddb57b0db54127386a59"
+],
+".aidlc/process/36-test-quality-and-enforcement.md": [
+"30c3da13a805d2dfdd51a2cbd5e30d327be82a8d4b126d7093ddb034db9c2997"
+],
+".aidlc/process/37-human-leverage.md": [
+"f4f94ad708600cd52bf65fc74e6ade7138f195bbe41bd2b448359e3a5439d1be"
+],
+".aidlc/process/38-cloud-platforms-lifecycle.md": [
+"9075f1069952e62188db1dd00fb499dc03327cbfd7331386fd7fc0f64e3b5465"
+],
+".aidlc/process/39-measurement.md": [
+"d26a5e64cf155152ab2ce8cc17ec7e6f524e5808e7dea6f4d7b8c09c2c4af51e"
+],
+".aidlc/process/40-inception-and-dashboards.md": [
+"c8b509324c3edf35c304747cea6d3434e0a288404092d4f79ca6d9e0e102a329"
+],
+".aidlc/process/41-fast-lane-autonomy-and-windows.md": [
+"c7bf4c405f9be5db159cbc1336f0b7dd090dcb115cbbf2b18da1a0f8b7b929f3"
+],
+".aidlc/process/42-harness-v4.md": [
+"d1781be3acddf1e4d9208b9f338f73c6cc78cd7f8d852c9d43d58958a55b7ff8",
+"dbd85fa2ddda337128ca6f5ce817e370a44bfa40f2899ce6ebde22e5d9d1e9e2",
+"f217effcdfa4bfcecb39b5b47e64c6b3743d402d4a6e9fd2a826adf8ee12eb50"
+],
+".aidlc/process/43-first-users.md": [
+"d33994670620d7fa6fc0d05a48e40f0fea76ece0bd1747e2d76b30e4c069c798"
+],
+".aidlc/registry/tools.json": [
+"45303ba3281a1adb636dfc142bd15c5b94e0f85bb832b90308ef1a2eb8d775fa"
+],
+".aidlc/schemas/event.schema.json": [
+"ba4873cb4c0c7eea9f5be1bffe7977cf24024c490d6ca62301feff655e44034d"
+],
+".aidlc/schemas/handoff.schema.json": [
+"ba6f53ca3fa3afb1ec125ebb071a3a61d18f06d63cea7bfde15fabe281658cf1"
+],
+".aidlc/schemas/message.schema.json": [
+"e53841c6ca4c77cfcc5a34e8ffbbd7dfbe253a7b48316a88bf7e0a9b2d4dcc50"
+],
+".aidlc/scripts/aidlc_lib.py": [
+"5d628fb253f7d42fda6c6d5c4fc83e727966ce200638600fa40d8addec528219",
+"bfb655272c407df38b82c6cdc9c1698cdd939e261bc7345fc788c4e4da7131ed",
+"6a8df843740898c1564bfde8c97c4286e6f38f64e60dca8acc8e325cc29d20c7",
+"38cddf2ea9b2823ad76919b0cdd81dbec2f96a7dfb6bd5b7fe379f9e4c282ef0"
+],
+".aidlc/scripts/check-aidlc.py": [
+"72a3e45adb7ac5780cb16769460d27149fd5bdbedd1973ce1ae9feba471be151",
+"b8f4c0eef0679454a14815399c7fcb32cbee7ea9d2af304dc859152a379de100",
+"7fc112c5c08e48634beefbe3f6f4a4226acddae3a3d96864b32589a2014f5fa0"
+],
+".aidlc/scripts/handoff.py": [
+"f4a72dc271c109312659ff5cb3a9a8bd3c4cb7cfe8f88388ce30e20a0da09593"
+],
+".aidlc/scripts/lock.sh": [
+"3e39d02fc06bc4855a2955c021d4390f164c3aa14cc3454ce1f3fc6f4953e26a"
+],
+".aidlc/scripts/log-event.py": [
+"8339d9211026be556fd5f780386bbcc70cb779d07b46497c1670386edaa61d04"
+],
+".aidlc/scripts/loop.sh": [
+"f5c804c9e5b8455ed07077e922f05b34589bbf1221ea5f6f5255b93560e26147"
+],
+".aidlc/scripts/metrics.py": [
+"990808dd68215d3979aa5eee6a079ee369f4498fc70ee72a88af7d7f4915fb20"
+],
+".aidlc/scripts/msg.py": [
+"aa52eee7d9f58e3698dc60a47efbc942a03664ff34f9e6621322b58752efe82b"
+],
+".aidlc/scripts/new-adr.sh": [
+"687664094a177f767cbe7af88c849efd495eacd0235b259ee5f5bf7af02755c6",
+"2b096470cf1df2dd0c659ac34dcfddc6ccfae98efa78ee62cf91b7e668de5424"
+],
+".aidlc/scripts/new-session.sh": [
+"c82af2efa58133c5877d274a8f80dded7deb6a0f5ed7aab60986cae48af48a01",
+"9abbe1bc604f7e5230ccebedeecdab5ef72080f347affb2bbf83e002ba8ce13d"
+],
+".aidlc/scripts/new-task.sh": [
+"ec7504c2e3393676cf10ab83f8686c26210af478e7ba2a79746be0096c8eb25c",
+"e419c47a01d5b72d5f02b8178c3432560b860911a1604a3328cd622299930141"
+],
+".aidlc/scripts/new_task.py": [
+"e80511ea9b64f610fd3d7d2f942f2075dd7dd60f861dac5c48b9b8f952a15ae1"
+],
+".aidlc/scripts/ready.py": [
+"aa6b0c4b9dc784676af77064a3813d69e1a9d9e3202de3b006bcdfe7cfd6fa51",
+"07c221555ba5288d8a9d8d0777bd6d4bba705b7730755b195b006bf14f0f2f68"
+],
+".aidlc/skills/aidlc-architecture/SKILL.md": [
+"71ad22354bc62057ba26a646781aa5ee4ab9d83217895a5a0520342ad0d0d524"
+],
+".aidlc/skills/aidlc-build-task/SKILL.md": [
+"c2ecbb82eed7addcb2f6855734d9a10337e1e7dc6e7408eb546ed81b5dd1ce79"
+],
+".aidlc/skills/aidlc-decompose/SKILL.md": [
+"01077c46b61e1d9954d9ef190e2ab89bf6ce388cbe81518cb4a2c7c63e8f2d85"
+],
+".aidlc/skills/aidlc-fast/SKILL.md": [
+"854a12b62fefb519a3bfa7604769f0fe97d7d7245976f4cd0847d60c3182c296"
+],
+".aidlc/skills/aidlc-handoff/SKILL.md": [
+"5f4cb86b12a11d9070dffbe0a01dbfb417a78418e4de185ae64ba06d1baa55c5"
+],
+".aidlc/skills/aidlc-inception/SKILL.md": [
+"76450dd52a3368bb0011b968e498e38fb2cb8b5e042af6d7bd950d8ac35b8b2d"
+],
+".aidlc/skills/aidlc-investigate/SKILL.md": [
+"36a459ac634d495f18d503bf31b386a5ac5d9097ad0b20ca1b345d67005f171a"
+],
+".aidlc/skills/aidlc-onboard/SKILL.md": [
+"cdd00b27766929e8925b72f9464537ad7f1917f9071ee51420c84b376facad4c"
+],
+".aidlc/skills/aidlc-product-review/SKILL.md": [
+"81149dc07336919f419ab171b773bbc81eccd65a86c2293df5e2e328d3d5ab9c"
+],
+".aidlc/skills/aidlc-research/SKILL.md": [
+"2049001c6431d2aef009e3249c4546b3e568965b99a0c56b72ca5d61b9458224"
+],
+".aidlc/skills/aidlc-resolve-conflict/SKILL.md": [
+"54c91bcceff802ed062231b5343e4598638bc2631ce8ff8ca1c7941fdf4e4ffc"
+],
+".aidlc/skills/aidlc-retro/SKILL.md": [
+"98f55e4f4a341df2eccccbdecdbf3f83b09058c0db15a0d8df9922d5d899e20c"
+],
+".aidlc/skills/aidlc-review/SKILL.md": [
+"975c93c31dbbcc4f16bbaa7668c6fb988a4d6fe8a1ae050b2bb33e0b3f5c0a96"
+],
+".aidlc/skills/aidlc-security-check/SKILL.md": [
+"12d8887e60ef8110b7b726e7581a5fe6857e30853fe0bba3a8cf82beabedfe4c"
+],
+".aidlc/skills/aidlc-team-lead/SKILL.md": [
+"c1543649c9df8fbf754d03ab8159dbc1bf1642988fc33e7510c36ac5aa7aeb9d"
+],
+".aidlc/templates/CHANGELOG.project.md": [
+"6d681ea0c8dfeb3af5948893b154546d43c85cd90b94dbf286d9bae7a1d3c05f"
+],
+".aidlc/templates/acceptance.json": [
+"3ded83bf3500172c2fdd27fbe6272e4917cbe3e1e0f50e445e381d51bf3b5c8a"
+],
+".aidlc/templates/adr.md": [
+"5cd33a79987914d5338653c016017c24f8ec2bea8a7e956e6db9430e1ef1cdb1"
+],
+".aidlc/templates/conflict-record.md": [
+"15b8404803f209a90a6333e382e514aeab558d5b8cfe2632907504d0ae7df830"
+],
+".aidlc/templates/context-pack.md": [
+"305caf94db38e3d0a7c937e860c74e2aae91bc57e344b64a27550bc5befd2bf7"
+],
+".aidlc/templates/diagrams/c4-container.puml": [
+"54c7ec4b76a3c7ffafc2331d0067157916f84784e88f4be1831520517d8f19b8"
+],
+".aidlc/templates/diagrams/c4-context.mmd": [
+"506aaf03d2343e4d5b501226aedeba366ca6380d64125f461b3236c148dbb306"
+],
+".aidlc/templates/diagrams/dataflow-trust.mmd": [
+"457b141480ca7577ededf3c15bf7ab9939085ef79c55061e2483f151842417ef"
+],
+".aidlc/templates/diagrams/deployment.mmd": [
+"ac5d7c6bf391fa7dea816f75954379f816f9c66d40c859ed146b9db40ca21375"
+],
+".aidlc/templates/diagrams/integration-map.mmd": [
+"f1dac93fdd961649b27fb02b5a9c0e8c6433e36f5c0196e4ca42e5cd627bab08"
+],
+".aidlc/templates/diagrams/sequence.mmd": [
+"bb33ecb50556f0ddaa7a6b5ccbb5372aa19c24d1f198c237a6274e81db05804a"
+],
+".aidlc/templates/handoff.json": [
+"66f299f2c2f19dedeea2ba4b4b84c008256e6dc140d126c8a406955197c8d81e"
+],
+".aidlc/templates/handoff.md": [
+"d83385f69f9873d9ed42bea63b46d6ae121da5bdb9537c3287fa67b24eb658bb"
+],
+".aidlc/templates/inception/IDEA.md": [
+"c818babccaac0afdc1261e0d472e26e56ffa0a79bd832e1323af1e2679452c80"
+],
+".aidlc/templates/inception/constraints.md": [
+"882d4e437d293e761c593c0a819272bffc7ae68c870a12f0061caa1fa9985344",
+"06471e1c4e473e246eba2384eea6c7c769feb8c54b980ee444a3fc238d79ea6f"
+],
+".aidlc/templates/inception/consumer/journeys.md": [
+"5da5718c55cbbea545f001c9319f4abe42f1b4de0cd0538519634929f85eb8e0"
+],
+".aidlc/templates/inception/consumer/prd.md": [
+"8005702a5af35ec90458600319811f96e9bcf0e00af7a00d9328191662a81e02"
+],
+".aidlc/templates/inception/delivery.md": [
+"8a08e98a4097d29ded8c9603ba18f60caea8102d8889e2a4dc1783c07dd7b363",
+"f3977e7559c24b28dd63266b62ae4fdae4bf4a9ba7e9fb16805e716fde669fd8"
+],
+".aidlc/templates/inception/design/adr-0001.md": [
+"84dd4aafd01508a9699d87bd84ab50bf851a486a7acaf3adf06673a459a7ecef"
+],
+".aidlc/templates/inception/design/api.md": [
+"a3db80df72fbef122ac30f67ae2b6af7a7f4dce85a82906ae773cee8a77e9cfe"
+],
+".aidlc/templates/inception/design/c4.md": [
+"bc444242cbfb79844c278a510416815ba08176ef813cc7046d928e2dd8398a62"
+],
+".aidlc/templates/inception/design/cost.md": [
+"44072b4bb2616ac480ff71ad0adf7fd5681b6332af871d74bec86b9a147a3f2e"
+],
+".aidlc/templates/inception/design/data-model.md": [
+"78a60b091ff44644522316eb6c30dfa83352935496c1cca53af934602c6bd2cd"
+],
+".aidlc/templates/inception/design/legal.md": [
+"a7f914dd06252645d1932aaf33a8d7473614e6b5d3969e23ca3584cfe844e300",
+"752725b4908bd0bc1b7c8be2cace4b8c6577eada5be3a781042c40b507fc165e"
+],
+".aidlc/templates/inception/design/threat-model.md": [
+"77939b2d68e76dcba52d2b24dce5f4b3815fb5b9f4d3aa3256f74db4a4624dcb"
+],
+".aidlc/templates/inception/internal/constraints.md": [
+"7192da8e32f7eb372106528bf6fe23d7246148043c3818c24c983892dd15e9c3"
+],
+".aidlc/templates/inception/internal/prd.md": [
+"752bfee278182d24300c5fbbc9fa9098775a215fe6333ba6800bd9ff91c1a3ba"
+],
+".aidlc/templates/inception/journeys.md": [
+"e536c149ee0beab2947f2e46b3564708edf0df8bb6d85a4ec7db36f1fd5b25be"
+],
+".aidlc/templates/inception/legal/EU.md": [
+"3fc66aa810a1ef29e35f56d4950da53ad7927c770d96b1f5d4e5306afb73a647"
+],
+".aidlc/templates/inception/legal/IN.md": [
+"12dcead8cd10b7bd45e523fb8228afc594b4210ea1e8d0c3252bfc29ebf8ab41"
+],
+".aidlc/templates/inception/legal/US.md": [
+"50508772e3d13f2da6a0c640337e3c7f8934ec3da50524406808a4d98a1e4109"
+],
+".aidlc/templates/inception/market.md": [
+"e1f4fdb99e60d3db552f1481ae4286e486a45a556fbce84220c090a6f3f3130b"
+],
+".aidlc/templates/inception/prd.md": [
+"626fac7eaef57c8957b6bb293fdff16ab22e8241dcb875e55799b4af6e65cb60"
+],
+".aidlc/templates/inception/problem.md": [
+"d0f5fbd22a9ebcb930883ac913fa73b440a55f47b48da93d3178bb1f91da6e0e"
+],
+".aidlc/templates/inception/saas/market.md": [
+"ea913aba45f4ab31bd9f5b6d95b762ec26c12158445c3bf57a2d4fccb03ea49e"
+],
+".aidlc/templates/inception/saas/prd.md": [
+"10546e8e5e23cd678b6f7dc076c0066c9cb70c6ac1fd74c86a5e7069d1d45a87"
+],
+".aidlc/templates/inception/screens.md": [
+"12672529d65c2a836af24cbcab9aab6cb4595f6206068fd454cbfae106ef1112"
+],
+".aidlc/templates/inception/tech-research.md": [
+"53ada1b7c48d2808ef66f25680fc073a73409f74199ca2ab58e7c95645381200"
+],
+".aidlc/templates/ops/aidlc-loop.service": [
+"349da3d7e4b9ff5f362cbdc24c40252337b49f6b9f1f0f39854a0d051cf5c05a"
+],
+".aidlc/templates/postmortem.md": [
+"cfd448c30b45e3ef942386ca8cd871d32e7c0da14055a7a1537bae596982c9b1"
+],
+".aidlc/templates/prd.md": [
+"aad121a89ad0ff7dcf2763514de30f3dc0b316ce807e9f4f14da867a2405f018"
+],
+".aidlc/templates/questions.md": [
+"95b2a488e362126ac5e21c87807bc18db00be8f3d07c034a01ee39de16de8e20"
+],
+".aidlc/templates/research-record.md": [
+"7d7d0d1788c63d57721859e2ea66c02cd76d001727dfc0978469dae9438bfb08"
+],
+".aidlc/templates/session-log.md": [
+"048ca87bfa69f87885f9ef26ae5b0236c0fac9ec6ece9a7ff4f1a7fa1294ffc1"
+],
+".aidlc/templates/task-contract.md": [
+"28bb87a1ae1e70d329931b86ddddaf650a072d3e8c7719262060e9312b37e670",
+"a3f8d60d015f877cfecb9e7dccb3f3a2d38eec9382a40ac269b4a2934c7eb4de",
+"cff6567702f8d2d39a2eb8cc929ccf050db200f929c4c6014877ee3db892b3a7"
+],
+".aidlc/templates/tech-design.md": [
+"87589ffddd1a5b86638ed3bd01be5d085369defbe807a3f81989e43e33fa0ab9"
+],
+".aidlc/templates/test-report.md": [
+"6d9f51a5bf86d0ef9c044aeb5e6cce8c2de3e0849097382a08deceb77a582748"
+],
+".aidlc/templates/threat-model.md": [
+"1566c251d21c8a101199ad8c88c76979ff0c27d9c6ab980f9be4d3b10cf145f1"
+],
+".aidlc/templates/user-story.md": [
+"28c7bc1f073539914572085a3af60c2aebf5a69dde101ce60f463f0d5d5f6fb0"
+],
+".aidlc/tests/test_collab.py": [
+"bba3033407bf56aad4906602ad65243afbb54978275256808d44bbccc7e6905b",
+"ce7b6366055a920f5b9df279074bf2c497c600ffc9d7ce08f2857e5178d0c503"
+],
+".aidlc/tests/test_coverage.py": [
+"62cd57054d160c42c8d27626dd0d8a0f1b1d81f66299bc22e38779dafc5fee48",
+"cd4c6da26a239f8da475d127a6fab4a109f3aa7dfe789721fa89ecd464e3e20f",
+"8270a1de78e1f0d50f11d77ae4dbf8e85f067bd9d9209ad9fe03d54d96692c28"
+],
+".aidlc/tests/test_framework.py": [
+"51029b1e47fed56490b68a1b740d1e0b6d5ef69fff70f250304df11e6eea83df",
+"c665b219171d8621a0dacd6af1059640549b0965c4cef87c7b063372ad77919e",
+"0a8d2c60561f462b2be61a9dbee2826a34be62044491a4c72983992f8156e80f",
+"235eab63d0739e48e1e069a45a95c290732b9a1f37cbd452e38d0d37043aa35d"
+],
+".aidlc/tests/test_inception.py": [
+"6bc9698376e3d5c8983f413659460aefbf7bb0f9f3f9cdc753387a0943eb101f",
+"250d62ea918367fdedb5f1cff23ed19f9a57ec6886f750c54e6d1aad1bbda2e7",
+"cc5a03abc83bf01f05b404e2230f855a54a186a6993bf714bc988f335391514f"
+],
+".aidlc/tests/test_infrastructure.py": [
+"8bfc243f510208be0051fffd3bdc5eedb993eeb136a778b8c2635c44a7a25040"
+],
+".aidlc/tests/test_integrity.py": [
+"165cbc184bf8a1e241b88967916c9d2adfb168cbcab34235d6c11509060882e2",
+"7d1785ec8c2a907feafa02e47d14aedfbe16bcc92863fc656dd387fa8bf66248",
+"1ee817e2dc5acd85fbd0c241f4891b4a2f21ad6c433487062126a9e2b59e02d0"
+],
+".aidlc/tests/test_providers.py": [
+"04b70509069f670b524cc0a8f1346603841201294a54df63ba5580d163386d33"
+],
+".aidlc/tests/test_quality.py": [
+"3e87ef718db212c3f74fd0aa161e20a91f7c29d0111dda5b587e53c3320cbedd"
+],
+".aidlc/tests/test_retrieval.py": [
+"7b583255084fe2d405086cc7e8721c0daae395ff2b6fc3ebe4d18552cf891aec"
+],
+".aidlc/tests/test_scale.py": [
+"837e77f146314f262b75b0d988b721f5a3ea046b416b046340b7dac75abff634"
+],
+".aidlc/tests/test_specimport.py": [
+"7fae07a141d3b0011f8140856181572d1c73fb412d40c58f5dc6cb2b8510ca26"
+],
+".aidlc/tests/test_v35.py": [
+"9e318e471d1626e42a4bb8724319aa1b2473e33570de9a509b080ff9e2f4ae50",
+"60fa4b729c65699c5060b172092f36f89a2e6a7695bbeae28d5be74ad1e8b17e",
+"5fa0c8806f855f76ae44565a5c5e18414f4c6e6e53d0a06e18bccd722520ae31"
+],
+".aidlc/tests/test_v4.py": [
+"a8c9bf07bf2ae8ef28ad172aae1897ba5ae1339a64c33fc0256969dad6de58b9",
+"a45b46ed5879ee292c5705cbf3fe72cb5351afe69069a1c551a7dce31eeaafd4"
+],
+".aidlc/tests/test_v41.py": [
+"5e9a83df9fbd58cfbf888ac866d670c1aed3d105c3dc42e4e650351ab9302c45",
+"1441fe6184be20e79742a5347f1c8b74642c3af25b6aef335e5fbc9d2fc4cff9",
+"e7d4c5ed69530bfad67eadace3e7301a0b7effcaab8d0ed29536080c20a35166",
+"5209071c7ff7dd5a0ba2d2bfaef8b818a6f3e60d1576377b32525db4c98911f9",
+"4323baaf63ec0e443002b80ff4acc7f815262c0f2a36607f0ad6d39b30c2fc62"
+],
+".claude/commands/build-and-test-next.md": [
+"29dce792a75fbf39fa3a8a9cd430d665239a6568e6be5fe3b7f5d4f55e3e6d72"
+],
+".claude/settings.json": [
+"a2cd18a7ee98e6c008f887adfb2a820d3acbbcf078d0f5418cc6a878e0318c29"
+],
+".cursor/rules/aidlc.mdc": [
+"395d623c0bb384692048677090be6298245195912ebd4575b805f35bddca3250"
+],
+".devcontainer/devcontainer.json": [
+"b587354da5f1fab5fda37979dbc2fa67642adf0bc5792102f7d72205f46d3167"
+],
+".editorconfig": [
+"16b725578cc4efd980209803ceb7df16655549d90198b2c5ae8ebb179db9859f"
+],
+".env.example": [
+"7c8d15b9b3c3df07b5c9b0d9f992a795e3b008fc8011fb4d4cbdc4adb74da3c4"
+],
+".gitattributes": [
+"721974f837619c42206c3300247c2b7afe1a48e05932cef3f7543441d70ffe5d",
+"eaac01c1f833f36e630ec7b4966c8a862220ea3137c964ec4389acba03c93e51"
+],
+".github/CODEOWNERS": [
+"f08c2a7e9b543e113baf27419df3733775d30462d4d6aab705e68fc0414020df"
+],
+".github/ISSUE_TEMPLATE/bug.yml": [
+"bc20bc08491ff7a09230ec633c936f6521d4a70eac63c00b6eba727b2be4150f"
+],
+".github/ISSUE_TEMPLATE/config.yml": [
+"9ba172b16f28a4106faa5936597f70026cb44aefa44137c82cf03f8b81acc106"
+],
+".github/ISSUE_TEMPLATE/feature.yml": [
+"f32d6b9e81682de63024cb5984b2ff762b109ee90ef9cbe68ba5e8e18a56b561"
+],
+".github/copilot-instructions.md": [
+"ab1e06838d6a5a56558a31778d93d3685aa222351da84e167546154077e29a6e"
+],
+".github/dependabot.yml": [
+"71f1292088e93911fea32f26b3d3fb9ef33df06ac44a83371980f6eea539ce4a"
+],
+".github/pull_request_template.md": [
+"086b9a57878f975e23f7d50207effaa36b7b568a577f64b06c9a6dcf0b524276"
+],
+".github/workflows/aidlc-agent.yml": [
+"6e5a1dd188882052c51e2064282bb60ce157981d5c9f2e0d866257a7b85cf4fa",
+"91d7c4a56a192d0d16609d2c3e8ea9f943eff54101b8e0952b61f186bba6a96b"
+],
+".github/workflows/aidlc-platforms.yml": [
+"719341e3c134c01e07cb6a07a343168817f4063607c579640b4ed6687eef584b",
+"325e3f7e87c2b05ba23103ecce4fd5fb4f8cc9fef3129c1e01dc18b204e054b3"
+],
+".github/workflows/aidlc.yml": [
+"e0ceb4bc0e6d694b14524ef583b3b74696e02efe120a20c88e8de2bc768edced",
+"78620a3c571a4b0ace3651aef8c767edd0ab379f4ecb49ab1494fdbec5fe940f"
+],
+".github/workflows/copilot-setup-steps.yml": [
+"59a1089c7f2e3f35c418b282507959b08d25e5345eb1cd5e2f075b3b0a6d3416",
+"ab8da9e0c1d269f6139bfd258bd0d79ca025e51699bcd3e52bd84f48702da7c5"
+],
+".gitignore.aidlc": [
+"f8a04f77ba644659ebacce7da28edd50800016df567bfb50ba8d5ab238ec68d4"
+],
+".gitmessage": [
+"1578d608b2226300cc51d7d4eff7f200a5b5cfcca66823a1cbd3136f13387dc2"
+],
+".kiro/steering/aidlc.md": [
+"beefb6e6d25cf0b80b20a094243c587bc1096a4b2df34644e948fc785aa28e4a"
+],
+".pre-commit-config.yaml": [
+"6174fbacc96267490070d4d1af8f14336e78a6e86d2fde1af1cc5857c77e9b15"
+],
+"AGENTS.md": [
+"fd1906862d9e1c575eec88002f3f912a9b675ac54378be341d3a3a2484604b4f",
+"f0309678f80c7795db9775af9281e7b48155ec43b2924824f837de04f3c2ca3f",
+"e63396350b5bd479919e85321c898448d1456673d9e1a0f530c05f8ac16d7830",
+"93760911f30c3ed328df4d12464ad534e0ba988921cf43b1d81ef0627964e491"
+],
+"CHANGELOG.md": [
+"798ed8ddd0b5a03744ffb75b577d2d476cfe02648fd98041790e344e7b0ab080"
+],
+"CLAUDE.md": [
+"468b95c9559a8226694bc2c8395a8d7108f78a02b9b6c54244807efe5f50c2b6"
+],
+"CODE_OF_CONDUCT.md": [
+"06b1cc3c7b60731f80a9d8081c655c3ea594564cfcc021f2e7e846e9ff43b149"
+],
+"CONTRIBUTING.md": [
+"a97aa6512fa396c78570aee706db4e6594cffa8d6b03f65043126157efb54231"
+],
+"FEATURES.md": [
+"28693c3f97de98088dd0b11bd52ac7f22393c7c0b1b16a15ad74e580e32738d2"
+],
+"GEMINI.md": [
+"080da5124ffeab00ee91ba3e171442b60944db4900b8b12a7f392b079f42f1c5"
+],
+"INSTALL.md": [
+"4edeb9b37fe77b2277c3a7dc57d3af61d4b4436e91e77355181aea05b6aeb2e6",
+"cab578295fe496931ffeb58f85ffd26e4b6a3217d50f62c4b7138ad709f844a4",
+"f3620060a454e1b96100251e2aa44e992b87bcf44b02bf53492c1f5530335bd3",
+"37330181438d46cc9b21239b65ee34770ae1f3485d3dfec6b48bf76f5e5344fc",
+"055db983b746403ecad7696a11777cca7f8d2fbccbe48aab016cd0219201b8a9",
+"14d87a3c06211e42c45d1cb3f6b0e43b9418294921b5ff48ada44ec0c0412a00"
+],
+"README_APPEND.md": [
+"c7443cd9e61f9af85d77c4a2471d2482a629124c10f372e165b74407fd96cbfe",
+"e1e2eaffb2ccb261e6bbf9fdcdb9e8b44d138aa8472bbc4be407ceb7f5be7705",
+"8166b3780003b2599e7d69593f1914a1498b0cd7f9e8017055737d56090a29c3"
+],
+"SECURITY.md": [
+"f21433feb54a09df4db14d3299cc2b3240a779ef46387c197642079b844195f6"
+],
+"aidlc": [
+"ab77029136335c8aca8afc3fab30209494d48072eccdc4221dc170e8d0e61749",
+"9ab13066b52c14c32b497af350a5d5f507f79e3e1f6922a2eb80cca9c05dac92"
+],
+"aidlc.cmd": [
+"c9ed84d8fd35483249802dd2e68c6dccbd44e2f73ec98c9fc4b90a0d068fbd37",
+"3be37eb55504bedc0fb43a3a9143d87c0ef0272490c00bc5528aeddf6ebc71d7"
+],
+"aidlc.ps1": [
+"53cd1620899150caa96cf58235f580cfecb46f87148ff7b2404e105b37d3d338",
+"5d6cc3ef4ac4b0597a48a468a4a4980bca6d04d32c0282de1e5fe958dd59d7dc"
+],
+"install.sh": [
+"4d49ee8e8beed1ae279edc0c9346cbcd7b0dcfe6151632f6d193890813b31724",
+"016d6013e8fe88d025e6eacb0113f04524ae6d7abc911a410d240ac9bde29898",
+"e20b9c67c06e0f84c691ffd28d0dd799208d8fa6836aecc51dd2bf474cfcc615",
+"70d933a296df1cd0d994a774fca5c4a4f3a9d8b6a421fba30c12ac0bb9d665c3"
+]
+},
+"versions": [
+"3.3.0",
+"3.4.0",
+"3.5.0",
+"4.0.0",
+"4.1.0"
+]
+}

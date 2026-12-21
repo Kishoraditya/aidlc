@@ -1,0 +1,39 @@
+# Release: on a pushed tag vX.Y.Z, run the self-test, check that VERSION matches the tag, build the kit zip with its
+# manifest, write SHA-256 checksums and a file list (a simple SBOM: the kit is stdlib-only, so it has no dependencies),
+# and attach them to a draft GitHub release for a human to review and publish. Nothing runs until a maintainer tags.
+name: release
+# Paused on 20 Dec 2026: runs only when started by hand (Actions tab > Run workflow). To turn the automatic runs
+# back on, restore the commented lines below (see docs/maintainers/ci.md).
+# Run it by hand on a tag: Actions > release > Run workflow, and pick the v* tag under "Use workflow from".
+on:
+  # push:
+  #   tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: "3.13" }
+      - run: python -m pip install pytest
+      - run: git config --global user.email ci@example.com && git config --global user.name ci && git config --global init.defaultBranch main
+      - name: VERSION matches the tag
+        env: { TAG: "${{ github.ref_name }}" }
+        run: test "v$(cat aidlc-kit/.aidlc/VERSION)" = "$TAG"
+      - name: Self-test
+        working-directory: aidlc-kit
+        run: python .aidlc/cli/aidlc.py kit verify-source . && python .aidlc/cli/aidlc.py self-test
+      - name: Build zip, checksums and file list
+        env: { TAG: "${{ github.ref_name }}" }
+        run: |
+          mkdir -p dist
+          zip -qr "dist/aidlc-kit-$TAG.zip" aidlc-kit -x '*/__pycache__/*'
+          python -c "import json; m=json.load(open('aidlc-kit/KIT_MANIFEST.json')); json.dump({'name': 'aidlc-kit', 'version': m['version'], 'dependencies': [], 'files': m['files']}, open('dist/aidlc-kit-$TAG.files.json', 'w'), indent=1)"
+          (cd dist && sha256sum * > SHA256SUMS)
+      - name: Draft release
+        env: { GH_TOKEN: "${{ github.token }}", TAG: "${{ github.ref_name }}" }
+        run: |
+          gh release create "$TAG" dist/* --draft --title "aidlc $TAG" --notes "See CHANGELOG.md. Verify with: sha256sum -c SHA256SUMS"

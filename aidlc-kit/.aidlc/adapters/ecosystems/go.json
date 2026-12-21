@@ -1,0 +1,45 @@
+{
+  "name": "go",
+  "_doc": "Ecosystem adapter (declarative). Edit commands for your repo or add a new file; see ../README.md",
+  "detect": [
+    "go.mod"
+  ],
+  "runtime": {
+    "bin": "go",
+    "version_cmd": "go version",
+    "version_files": {
+      "go.mod": "^go\\s+([0-9.]+)",
+      ".tool-versions": "^golang\\s+([0-9.]+)"
+    }
+  },
+  "install": [
+    {
+      "when": "go.mod",
+      "cmd": "go mod download"
+    }
+  ],
+  "build": [
+    {
+      "cmd": "go build ./..."
+    }
+  ],
+  "test": [
+    {
+      "cmd": "go test ./..."
+    }
+  ],
+  "lint": [
+    {
+      "cmd": "go vet ./..."
+    }
+  ],
+  "typecheck": [],
+  "audit": "govulncheck ./...",
+  "source_globs": [
+    "**/*.go"
+  ],
+  "test_globs": [
+    "**/*_test.go"
+  ],
+  "image": "golang:1.23"
+}

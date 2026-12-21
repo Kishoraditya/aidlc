@@ -1,0 +1,6 @@
+flowchart LR
+  sys((Our system))
+  sys -- "REST /v2 · OAuth2 · SLA 99.9" --> crm[CRM]
+  sys -- "Webhooks · HMAC" --> pay[Payments]
+  sys -- "SMTP" --> mail[Email provider]
+  sys -- "MCP (allow-listed)" --> tools[Agent tools]

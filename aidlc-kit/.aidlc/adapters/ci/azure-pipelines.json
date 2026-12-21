@@ -1,0 +1,11 @@
+{
+  "name": "azure-pipelines",
+  "_doc": "CI adapter: where pipelines live and the CLI commands to read status/logs and trigger runs.",
+  "files": [
+    "azure-pipelines.yml"
+  ],
+  "cli": "az",
+  "status": "az pipelines runs list --branch {branch} -o json",
+  "failed_logs": null,
+  "trigger": "az pipelines run --branch {branch}"
+}

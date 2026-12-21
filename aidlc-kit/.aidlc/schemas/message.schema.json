@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aidlc/message.schema.json",
+  "title": "AI-DLC inter-agent message",
+  "type": "object",
+  "required": ["id", "ts", "from", "to", "type", "task", "body"],
+  "properties": {
+    "id": {"type": "string"},
+    "ts": {"type": "string", "format": "date-time"},
+    "from": {"type": "string", "description": "agent or role id from agents/registry.yaml, or 'human:<name>'"},
+    "to": {"type": "string"},
+    "type": {"enum": ["request", "question", "answer", "handoff", "review", "block", "unblock", "decision", "ack", "fyi"]},
+    "task": {"type": "string", "pattern": "^(TASK-\\d{4}|EPIC-\\d{3}|none)$"},
+    "trace_id": {"type": "string"},
+    "reply_to": {"type": "string"},
+    "body": {"type": "string", "maxLength": 4000},
+    "evidence": {"type": "array", "items": {"type": "string"}},
+    "requires_ack": {"type": "boolean", "default": false}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,15 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+title Container diagram: <system>
+Person(user, "Customer")
+System_Boundary(s, "<System>") {
+  Container(web, "Web App", "Next.js", "UI")
+  Container(api, "API", "Python/FastAPI", "Business logic")
+  ContainerDb(db, "Database", "PostgreSQL", "Core data")
+  ContainerQueue(q, "Queue", "Redis/SQS", "Async jobs")
+}
+Rel(user, web, "Uses", "HTTPS")
+Rel(web, api, "Calls", "JSON/HTTPS")
+Rel(api, db, "Reads/writes", "SQL")
+Rel(api, q, "Publishes", "events")
+@enduml

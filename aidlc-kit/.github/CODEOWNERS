@@ -1,0 +1,6 @@
+# Humans who must review changes (Gate 2). Replace @OWNER handles.
+*                       @OWNER/maintainers
+/.aidlc/process/        @OWNER/leads
+/.aidlc/state/decisions/ @OWNER/leads
+/AGENTS.md              @OWNER/leads
+/.github/               @OWNER/leads

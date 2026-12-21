@@ -1,0 +1,20 @@
+flowchart LR
+  subgraph Internet["🌐 Untrusted: Internet"]
+    U[User browser]
+  end
+  subgraph DMZ["Trust boundary: edge"]
+    G[API Gateway / WAF]
+  end
+  subgraph Core["Trusted: VPC"]
+    A[API service]
+    D[(DB: confidential, PII)]
+    L[LLM provider client]
+  end
+  subgraph Ext["Third party"]
+    M[Model provider]
+  end
+  U -- "HTTPS, untrusted input" --> G --> A
+  A -- "SQL, least privilege" --> D
+  A -- "redacted prompt (no PII)" --> L --> M
+  classDef boundary stroke-dasharray: 5 5
+  class Internet,DMZ,Ext boundary

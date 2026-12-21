@@ -1,0 +1,11 @@
+{
+  "name": "circleci",
+  "_doc": "CI adapter: where pipelines live and the CLI commands to read status/logs and trigger runs.",
+  "files": [
+    ".circleci/config.yml"
+  ],
+  "cli": "circleci",
+  "status": null,
+  "failed_logs": null,
+  "trigger": null
+}

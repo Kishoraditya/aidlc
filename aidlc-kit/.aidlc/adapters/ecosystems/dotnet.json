@@ -1,0 +1,48 @@
+{
+  "name": "dotnet",
+  "_doc": "Ecosystem adapter (declarative). Edit commands for your repo or add a new file; see ../README.md",
+  "detect": [
+    "*.sln",
+    "**/*.csproj",
+    "**/*.fsproj"
+  ],
+  "runtime": {
+    "bin": "dotnet",
+    "version_cmd": "dotnet --version",
+    "version_files": {
+      "global.json": "\"version\"\\s*:\\s*\"([^\"]+)\""
+    }
+  },
+  "install": [
+    {
+      "when": "**/*.csproj",
+      "cmd": "dotnet restore"
+    }
+  ],
+  "build": [
+    {
+      "cmd": "dotnet build --no-restore"
+    }
+  ],
+  "test": [
+    {
+      "cmd": "dotnet test --no-build"
+    }
+  ],
+  "lint": [
+    {
+      "cmd": "dotnet format --verify-no-changes"
+    }
+  ],
+  "typecheck": [],
+  "audit": "dotnet list package --vulnerable",
+  "source_globs": [
+    "**/*.cs",
+    "**/*.fs"
+  ],
+  "test_globs": [
+    "**/*Tests/**",
+    "**/*.Tests/**"
+  ],
+  "image": "mcr.microsoft.com/dotnet/sdk:8.0"
+}

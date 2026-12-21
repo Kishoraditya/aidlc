@@ -1,0 +1,14 @@
+{
+  "name": "github-actions",
+  "_doc": "CI adapter: where pipelines live and the CLI commands to read status/logs and trigger runs.",
+  "files": [
+    ".github/workflows/*.yml",
+    ".github/workflows/*.yaml"
+  ],
+  "cli": "gh",
+  "status": "gh run list --branch {branch} --limit 10 --json databaseId,status,conclusion,name,headSha,createdAt,url",
+  "failed_logs": "gh run view {run_id} --log-failed",
+  "trigger": "gh workflow run {workflow} --ref {branch}",
+  "in_progress": "gh run list --branch {branch} --status in_progress --json databaseId,headSha,name",
+  "queued": "gh run list --branch {branch} --status queued --json databaseId,headSha,name"
+}

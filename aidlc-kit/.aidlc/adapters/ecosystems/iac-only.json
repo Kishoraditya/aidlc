@@ -1,0 +1,75 @@
+{
+  "name": "iac-only",
+  "_doc": "Ecosystem adapter (declarative, v3.3). UNTESTED against a real project of this type in the kit's self-tests: detection is tested, commands are templates.",
+  "detect": [
+    "**/*.tf",
+    "Pulumi.yaml",
+    "cdk.json",
+    "**/*.bicep",
+    "serverless.yml",
+    "ansible.cfg",
+    "**/playbook*.yml"
+  ],
+  "runtime": {
+    "bin": "terraform",
+    "version_cmd": "terraform version"
+  },
+  "install": [
+    {
+      "when": "**/*.tf",
+      "cmd": "terraform init -backend=false",
+      "bin": "terraform"
+    }
+  ],
+  "build": [
+    {
+      "when": "**/*.tf",
+      "cmd": "terraform validate"
+    },
+    {
+      "when": "cdk.json",
+      "cmd": "npx cdk synth",
+      "bin": "npx"
+    },
+    {
+      "when": "Pulumi.yaml",
+      "cmd": "pulumi preview --non-interactive",
+      "bin": "pulumi"
+    }
+  ],
+  "test": [
+    {
+      "when": "**/*.tf",
+      "cmd": "terraform test",
+      "bin": "terraform"
+    },
+    {
+      "when": "ansible.cfg",
+      "cmd": "ansible-playbook --syntax-check playbook.yml",
+      "bin": "ansible-playbook"
+    }
+  ],
+  "lint": [
+    {
+      "cmd": "tflint",
+      "bin": "tflint"
+    },
+    {
+      "cmd": "checkov -d . --quiet",
+      "bin": "checkov"
+    }
+  ],
+  "typecheck": [],
+  "audit": "trivy config --exit-code 1 .",
+  "source_globs": [
+    "**/*.tf",
+    "**/*.bicep",
+    "**/*.yml"
+  ],
+  "test_globs": [
+    "**/*.tftest.hcl"
+  ],
+  "image": "hashicorp/terraform",
+  "notes": "plan/apply against real accounts is production capability: human-only (capabilities.external.production). Agents get validate/plan with -backend=false.",
+  "fallback_only": true
+}

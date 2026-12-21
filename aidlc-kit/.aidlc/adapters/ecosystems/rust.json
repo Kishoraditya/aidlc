@@ -1,0 +1,50 @@
+{
+  "name": "rust",
+  "_doc": "Ecosystem adapter (declarative). Edit commands for your repo or add a new file; see ../README.md",
+  "detect": [
+    "Cargo.toml"
+  ],
+  "runtime": {
+    "bin": "cargo",
+    "version_cmd": "cargo --version",
+    "version_files": {
+      "rust-toolchain.toml": "channel\\s*=\\s*\"([^\"]+)\"",
+      "rust-toolchain": "^([0-9.]+|stable|nightly)",
+      "Cargo.toml": "rust-version\\s*=\\s*\"([^\"]+)\""
+    }
+  },
+  "install": [
+    {
+      "when": "Cargo.toml",
+      "cmd": "cargo fetch"
+    }
+  ],
+  "build": [
+    {
+      "cmd": "cargo build"
+    }
+  ],
+  "test": [
+    {
+      "cmd": "cargo test"
+    }
+  ],
+  "lint": [
+    {
+      "cmd": "cargo clippy -- -D warnings"
+    }
+  ],
+  "typecheck": [
+    {
+      "cmd": "cargo check"
+    }
+  ],
+  "audit": "cargo audit",
+  "source_globs": [
+    "**/*.rs"
+  ],
+  "test_globs": [
+    "tests/**"
+  ],
+  "image": "rust:1"
+}

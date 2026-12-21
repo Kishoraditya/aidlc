@@ -1,0 +1,11 @@
+{
+  "name": "bitbucket",
+  "_doc": "CI adapter: where pipelines live and the CLI commands to read status/logs and trigger runs.",
+  "files": [
+    "bitbucket-pipelines.yml"
+  ],
+  "cli": null,
+  "status": null,
+  "failed_logs": null,
+  "trigger": null
+}

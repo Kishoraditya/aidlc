@@ -1,0 +1,33 @@
+name: Bug report
+description: Something did not work as the docs say
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, what you saw.
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS + version, Python, git, aidlc version (`cat .aidlc/VERSION`), agent CLI if any
+    validations: { required: true }
+  - type: textarea
+    id: report
+    attributes:
+      label: issue-report output
+      description: Run `./aidlc issue-report --cmd "<the failing command>"` and paste the file (read it first; secrets, e-mails and paths are removed).
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I checked docs/troubleshooting.md
+        - label: This is not a security problem (those go to private vulnerability reporting)

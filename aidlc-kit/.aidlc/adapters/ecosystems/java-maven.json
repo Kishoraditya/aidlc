@@ -1,0 +1,47 @@
+{
+  "name": "java-maven",
+  "_doc": "Ecosystem adapter (declarative). Edit commands for your repo or add a new file; see ../README.md",
+  "detect": [
+    "pom.xml"
+  ],
+  "runtime": {
+    "bin": "java",
+    "version_cmd": "java -version",
+    "version_files": {
+      "pom.xml": "<(?:maven\\.compiler\\.release|java\\.version)>([0-9.]+)<",
+      ".java-version": "^([0-9.]+)"
+    }
+  },
+  "install": [
+    {
+      "when": "mvnw",
+      "cmd": "./mvnw -q dependency:go-offline"
+    },
+    {
+      "when": "pom.xml",
+      "cmd": "mvn -q dependency:go-offline",
+      "bin": "mvn"
+    }
+  ],
+  "build": [
+    {
+      "cmd": "mvn -q -DskipTests package"
+    }
+  ],
+  "test": [
+    {
+      "cmd": "mvn -q test"
+    }
+  ],
+  "lint": [],
+  "typecheck": [],
+  "audit": "mvn -q org.owasp:dependency-check-maven:check",
+  "source_globs": [
+    "**/*.java",
+    "**/*.kt"
+  ],
+  "test_globs": [
+    "src/test/**"
+  ],
+  "image": "maven:3-eclipse-temurin-21"
+}

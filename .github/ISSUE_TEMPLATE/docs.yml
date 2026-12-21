@@ -1,0 +1,19 @@
+name: Docs problem
+description: Something in the docs was unclear, wrong or missing
+labels: [docs]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: path or link
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What was unclear or wrong
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected to read

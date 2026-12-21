@@ -1,0 +1,19 @@
+{
+  "task": "TASK-0000",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "ears": "WHEN <trigger> THE <system> SHALL <response>",
+      "kind": "happy",
+      "verify": "<command that exits 0 only when AC-1 holds, e.g. python3 -m pytest -q tests/test_x.py::test_ac1>",
+      "passes": false
+    },
+    {
+      "id": "AC-2",
+      "ears": "IF <unwanted condition> THEN THE <system> SHALL <handle it and log>",
+      "kind": "failure",
+      "verify": "<command that exits 0 only when AC-2 holds>",
+      "passes": false
+    }
+  ]
+}

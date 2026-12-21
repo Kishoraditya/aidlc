@@ -1,0 +1,18 @@
+name: Bug report
+description: Something is broken. The fix starts with a reproducing test.
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened vs what you expected }
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes: { label: Steps to reproduce, description: "Minimal, exact steps or inputs" }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version / commit / environment }
+  - type: textarea
+    id: logs
+    attributes: { label: Logs (REMOVE secrets and personal data), render: shell }

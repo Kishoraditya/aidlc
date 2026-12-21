@@ -1,0 +1,363 @@
+{
+  "ts": "2026-12-11T18:09:23Z",
+  "repos": 6,
+  "crashed": 0,
+  "mean_onboarding_score": 1.0,
+  "rows": [
+    {
+      "name": "click",
+      "ts": "2026-12-11T18:08:35Z",
+      "crashed": false,
+      "install_s": 1.88,
+      "init_s": 1.51,
+      "init_rc": 0,
+      "detected": {
+        "eco": [
+          "python"
+        ],
+        "langs": [
+          "Python",
+          "Shell"
+        ],
+        "ci": "github-actions",
+        "endpoints": 0,
+        "tests": 59,
+        "sym_s": 0.68,
+        "sym_files": 91,
+        "sym_errors": 0
+      },
+      "gates": {
+        "unit": "python3 -m pytest -q",
+        "lint": "ruff check .",
+        "typecheck": "mypy .",
+        "secrets": "./aidlc scan secrets --changed",
+        "test-integrity": "./aidlc quality tests",
+        "dependencies": "./aidlc deps check --changed",
+        "conventions": "./aidlc lint",
+        "mutation": "./aidlc mutate",
+        "architecture": "./aidlc arch check",
+        "contracts": "./aidlc contracts check",
+        "instructions": "./aidlc instructions --check",
+        "test-data": "./aidlc data verify",
+        "dependency-audit": "pip-audit",
+        "e2e": "npx playwright test",
+        "cross-browser": "npx playwright test --project=chromium --project=firefox --project=webkit",
+        "visual-regression": "npx playwright test --grep @visual",
+        "accessibility": "npx playwright test --grep @a11y",
+        "contract": "schemathesis run openapi.yaml --checks all",
+        "migration": "./scripts/test-migrations.sh",
+        "performance": "k6 run perf/smoke.js",
+        "container-scan": "trivy fs --scanners vuln,misconfig --exit-code 1 .",
+        "iac-scan": "trivy config --exit-code 1 .",
+        "sast": "semgrep scan --error --config auto",
+        "dast": "zap-baseline.py -t $AIDLC_STAGING_URL"
+      },
+      "readiness": 59,
+      "blockers": 0,
+      "checks": {
+        "ecosystem_recall": 1.0,
+        "ecosystem_precision": 1.0,
+        "unit_gate_correct": true,
+        "ci_detected": true,
+        "tests_found": true
+      },
+      "score": 1.0
+    },
+    {
+      "name": "requests",
+      "ts": "2026-12-11T18:08:41Z",
+      "crashed": false,
+      "install_s": 1.91,
+      "init_s": 1.25,
+      "init_rc": 0,
+      "detected": {
+        "eco": [
+          "python"
+        ],
+        "langs": [
+          "Python"
+        ],
+        "ci": "github-actions",
+        "endpoints": 0,
+        "tests": 15,
+        "sym_s": 0.45,
+        "sym_files": 37,
+        "sym_errors": 0
+      },
+      "gates": {
+        "unit": "make test",
+        "secrets": "./aidlc scan secrets --changed",
+        "test-integrity": "./aidlc quality tests",
+        "dependencies": "./aidlc deps check --changed",
+        "conventions": "./aidlc lint",
+        "mutation": "./aidlc mutate",
+        "architecture": "./aidlc arch check",
+        "contracts": "./aidlc contracts check",
+        "instructions": "./aidlc instructions --check",
+        "test-data": "./aidlc data verify",
+        "dependency-audit": "pip-audit",
+        "e2e": "npx playwright test",
+        "cross-browser": "npx playwright test --project=chromium --project=firefox --project=webkit",
+        "visual-regression": "npx playwright test --grep @visual",
+        "accessibility": "npx playwright test --grep @a11y",
+        "contract": "schemathesis run openapi.yaml --checks all",
+        "migration": "./scripts/test-migrations.sh",
+        "performance": "k6 run perf/smoke.js",
+        "container-scan": "trivy fs --scanners vuln,misconfig --exit-code 1 .",
+        "iac-scan": "trivy config --exit-code 1 .",
+        "sast": "semgrep scan --error --config auto",
+        "dast": "zap-baseline.py -t $AIDLC_STAGING_URL"
+      },
+      "readiness": 57,
+      "blockers": 1,
+      "checks": {
+        "ecosystem_recall": 1.0,
+        "ecosystem_precision": 1.0,
+        "unit_gate_correct": true,
+        "ci_detected": true,
+        "tests_found": true
+      },
+      "score": 1.0
+    },
+    {
+      "name": "fastapi",
+      "ts": "2026-12-11T18:08:47Z",
+      "crashed": false,
+      "install_s": 1.54,
+      "init_s": 8.61,
+      "init_rc": 0,
+      "detected": {
+        "eco": [
+          "python"
+        ],
+        "langs": [
+          "Python",
+          "Shell",
+          "JavaScript"
+        ],
+        "ci": "github-actions",
+        "endpoints": 1749,
+        "tests": 679,
+        "sym_s": 3.65,
+        "sym_files": 1243,
+        "sym_errors": 0
+      },
+      "gates": {
+        "unit": "python3 -m pytest -q",
+        "lint": "ruff check .",
+        "typecheck": "mypy .",
+        "secrets": "./aidlc scan secrets --changed",
+        "test-integrity": "./aidlc quality tests",
+        "dependencies": "./aidlc deps check --changed",
+        "conventions": "./aidlc lint",
+        "mutation": "./aidlc mutate",
+        "architecture": "./aidlc arch check",
+        "contracts": "./aidlc contracts check",
+        "instructions": "./aidlc instructions --check",
+        "test-data": "./aidlc data verify",
+        "dependency-audit": "pip-audit",
+        "e2e": "npx playwright test",
+        "cross-browser": "npx playwright test --project=chromium --project=firefox --project=webkit",
+        "visual-regression": "npx playwright test --grep @visual",
+        "accessibility": "npx playwright test --grep @a11y",
+        "contract": "schemathesis run openapi.yaml --checks all",
+        "migration": "./scripts/test-migrations.sh",
+        "performance": "k6 run perf/smoke.js",
+        "container-scan": "trivy fs --scanners vuln,misconfig --exit-code 1 .",
+        "iac-scan": "trivy config --exit-code 1 .",
+        "sast": "semgrep scan --error --config auto",
+        "dast": "zap-baseline.py -t $AIDLC_STAGING_URL"
+      },
+      "readiness": 55,
+      "blockers": 2,
+      "checks": {
+        "ecosystem_recall": 1.0,
+        "ecosystem_precision": 1.0,
+        "unit_gate_correct": true,
+        "ci_detected": true,
+        "tests_found": true,
+        "endpoints_found": true
+      },
+      "score": 1.0
+    },
+    {
+      "name": "cobra",
+      "ts": "2026-12-11T18:09:07Z",
+      "crashed": false,
+      "install_s": 1.64,
+      "init_s": 0.93,
+      "init_rc": 0,
+      "detected": {
+        "eco": [
+          "go"
+        ],
+        "langs": [
+          "Go"
+        ],
+        "ci": "github-actions",
+        "endpoints": 0,
+        "tests": 17,
+        "sym_s": 0.21,
+        "sym_files": 36,
+        "sym_errors": 0
+      },
+      "gates": {
+        "unit": "make test",
+        "lint": "make lint",
+        "secrets": "./aidlc scan secrets --changed",
+        "test-integrity": "./aidlc quality tests",
+        "dependencies": "./aidlc deps check --changed",
+        "conventions": "./aidlc lint",
+        "mutation": "./aidlc mutate",
+        "architecture": "./aidlc arch check",
+        "contracts": "./aidlc contracts check",
+        "instructions": "./aidlc instructions --check",
+        "test-data": "./aidlc data verify",
+        "unit-go": "go test ./...",
+        "lint-go": "go vet ./...",
+        "build-go": "go build ./...",
+        "dependency-audit": "npm audit --audit-level=high",
+        "e2e": "npx playwright test",
+        "cross-browser": "npx playwright test --project=chromium --project=firefox --project=webkit",
+        "visual-regression": "npx playwright test --grep @visual",
+        "accessibility": "npx playwright test --grep @a11y",
+        "contract": "schemathesis run openapi.yaml --checks all",
+        "migration": "./scripts/test-migrations.sh",
+        "performance": "k6 run perf/smoke.js",
+        "container-scan": "trivy fs --scanners vuln,misconfig --exit-code 1 .",
+        "iac-scan": "trivy config --exit-code 1 .",
+        "sast": "semgrep scan --error --config auto",
+        "dast": "zap-baseline.py -t $AIDLC_STAGING_URL"
+      },
+      "readiness": 55,
+      "blockers": 1,
+      "checks": {
+        "ecosystem_recall": 1.0,
+        "ecosystem_precision": 1.0,
+        "unit_gate_correct": true,
+        "ci_detected": true,
+        "tests_found": true
+      },
+      "score": 1.0
+    },
+    {
+      "name": "express",
+      "ts": "2026-12-11T18:09:11Z",
+      "crashed": false,
+      "install_s": 1.66,
+      "init_s": 1.1,
+      "init_rc": 0,
+      "detected": {
+        "eco": [
+          "node"
+        ],
+        "langs": [
+          "JavaScript"
+        ],
+        "ci": "github-actions",
+        "endpoints": 310,
+        "tests": 92,
+        "sym_s": 0.23,
+        "sym_files": 142,
+        "sym_errors": 0
+      },
+      "gates": {
+        "unit": "npm test --silent",
+        "lint": "npm run lint --silent",
+        "secrets": "./aidlc scan secrets --changed",
+        "test-integrity": "./aidlc quality tests",
+        "dependencies": "./aidlc deps check --changed",
+        "conventions": "./aidlc lint",
+        "mutation": "./aidlc mutate",
+        "architecture": "./aidlc arch check",
+        "contracts": "./aidlc contracts check",
+        "instructions": "./aidlc instructions --check",
+        "test-data": "./aidlc data verify",
+        "dependency-audit": "npm audit --audit-level=high",
+        "e2e": "npx playwright test",
+        "cross-browser": "npx playwright test --project=chromium --project=firefox --project=webkit",
+        "visual-regression": "npx playwright test --grep @visual",
+        "accessibility": "npx playwright test --grep @a11y",
+        "contract": "schemathesis run openapi.yaml --checks all",
+        "migration": "./scripts/test-migrations.sh",
+        "performance": "k6 run perf/smoke.js",
+        "container-scan": "trivy fs --scanners vuln,misconfig --exit-code 1 .",
+        "iac-scan": "trivy config --exit-code 1 .",
+        "sast": "semgrep scan --error --config auto",
+        "dast": "zap-baseline.py -t $AIDLC_STAGING_URL"
+      },
+      "readiness": 59,
+      "blockers": 0,
+      "checks": {
+        "ecosystem_recall": 1.0,
+        "ecosystem_precision": 1.0,
+        "unit_gate_correct": true,
+        "ci_detected": true,
+        "tests_found": true,
+        "endpoints_found": true
+      },
+      "score": 1.0
+    },
+    {
+      "name": "ripgrep",
+      "ts": "2026-12-11T18:09:16Z",
+      "crashed": false,
+      "install_s": 1.79,
+      "init_s": 2.82,
+      "init_rc": 0,
+      "detected": {
+        "eco": [
+          "rust"
+        ],
+        "langs": [
+          "Rust",
+          "Shell",
+          "Ruby"
+        ],
+        "ci": "github-actions",
+        "endpoints": 0,
+        "tests": 17,
+        "sym_s": 0.51,
+        "sym_files": 105,
+        "sym_errors": 0
+      },
+      "gates": {
+        "secrets": "./aidlc scan secrets --changed",
+        "test-integrity": "./aidlc quality tests",
+        "dependencies": "./aidlc deps check --changed",
+        "conventions": "./aidlc lint",
+        "mutation": "./aidlc mutate",
+        "architecture": "./aidlc arch check",
+        "contracts": "./aidlc contracts check",
+        "instructions": "./aidlc instructions --check",
+        "test-data": "./aidlc data verify",
+        "unit": "cargo test",
+        "lint-rust": "cargo clippy -- -D warnings",
+        "typecheck-rust": "cargo check",
+        "build-rust": "cargo build",
+        "dependency-audit": "npm audit --audit-level=high",
+        "e2e": "npx playwright test",
+        "cross-browser": "npx playwright test --project=chromium --project=firefox --project=webkit",
+        "visual-regression": "npx playwright test --grep @visual",
+        "accessibility": "npx playwright test --grep @a11y",
+        "contract": "schemathesis run openapi.yaml --checks all",
+        "migration": "./scripts/test-migrations.sh",
+        "performance": "k6 run perf/smoke.js",
+        "container-scan": "trivy fs --scanners vuln,misconfig --exit-code 1 .",
+        "iac-scan": "trivy config --exit-code 1 .",
+        "sast": "semgrep scan --error --config auto",
+        "dast": "zap-baseline.py -t $AIDLC_STAGING_URL"
+      },
+      "readiness": 52,
+      "blockers": 1,
+      "checks": {
+        "ecosystem_recall": 1.0,
+        "ecosystem_precision": 1.0,
+        "unit_gate_correct": true,
+        "ci_detected": true,
+        "tests_found": true
+      },
+      "score": 1.0
+    }
+  ]
+}

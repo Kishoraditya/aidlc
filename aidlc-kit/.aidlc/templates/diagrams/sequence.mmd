@@ -1,0 +1,12 @@
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant W as Web
+  participant A as API
+  participant D as DB
+  U->>W: action
+  W->>A: POST /resource (contract: openapi.yaml#/paths/~1resource)
+  A->>D: INSERT ...
+  D-->>A: ok
+  A-->>W: 201 Created
+  Note over A: errors → 4xx with problem+json (enterprise/06)

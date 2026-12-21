@@ -1,0 +1,21 @@
+{
+  "name": "mysql",
+  "_doc": "Database adapter: detection, health check and SAFE reset (local/test databases only).",
+  "detect_deps": [
+    "mysqlclient",
+    "pymysql",
+    "mysql2",
+    "mysql"
+  ],
+  "detect_images": [
+    "mysql",
+    "mariadb"
+  ],
+  "health": "mysqladmin ping -h ${MYSQL_HOST:-127.0.0.1} --silent",
+  "reset": "mysql -h ${MYSQL_HOST:-127.0.0.1} -e 'DROP DATABASE IF EXISTS ${AIDLC_DB:-app_test}; CREATE DATABASE ${AIDLC_DB:-app_test}'",
+  "url_env": [
+    "DATABASE_URL",
+    "MYSQL_URL",
+    "MYSQL_HOST"
+  ]
+}

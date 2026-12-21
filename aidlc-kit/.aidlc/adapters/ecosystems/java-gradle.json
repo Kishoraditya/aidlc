@@ -1,0 +1,43 @@
+{
+  "name": "java-gradle",
+  "_doc": "Ecosystem adapter (declarative). Edit commands for your repo or add a new file; see ../README.md",
+  "detect": [
+    "build.gradle",
+    "build.gradle.kts"
+  ],
+  "runtime": {
+    "bin": "java",
+    "version_cmd": "java -version",
+    "version_files": {
+      "build.gradle": "languageVersion\\s*=\\s*JavaLanguageVersion\\.of\\((\\d+)\\)",
+      "build.gradle.kts": "JavaLanguageVersion\\.of\\((\\d+)\\)"
+    }
+  },
+  "install": [
+    {
+      "when": "gradlew",
+      "cmd": "./gradlew --quiet dependencies"
+    }
+  ],
+  "build": [
+    {
+      "cmd": "./gradlew build -x test"
+    }
+  ],
+  "test": [
+    {
+      "cmd": "./gradlew test"
+    }
+  ],
+  "lint": [],
+  "typecheck": [],
+  "audit": "./gradlew dependencyCheckAnalyze",
+  "source_globs": [
+    "**/*.java",
+    "**/*.kt"
+  ],
+  "test_globs": [
+    "src/test/**"
+  ],
+  "image": "gradle:8-jdk21"
+}

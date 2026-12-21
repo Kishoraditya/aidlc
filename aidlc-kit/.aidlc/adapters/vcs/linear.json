@@ -1,0 +1,9 @@
+{
+  "name": "linear",
+  "_doc": "Work-tracking / code-hosting adapter used by `aidlc intake`, `aidlc pr` and `aidlc issue sync`.",
+  "api": "graphql",
+  "env": [
+    "LINEAR_API_KEY"
+  ],
+  "endpoint": "https://api.linear.app/graphql"
+}

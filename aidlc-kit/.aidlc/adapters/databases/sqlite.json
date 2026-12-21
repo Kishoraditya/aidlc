@@ -1,0 +1,14 @@
+{
+  "name": "sqlite",
+  "_doc": "Database adapter: detection, health check and SAFE reset (local/test databases only).",
+  "detect_deps": [
+    "sqlite3",
+    "better-sqlite3"
+  ],
+  "detect_images": [],
+  "health": "true",
+  "reset": "rm -f ${AIDLC_SQLITE:-test.db}",
+  "url_env": [
+    "DATABASE_URL"
+  ]
+}

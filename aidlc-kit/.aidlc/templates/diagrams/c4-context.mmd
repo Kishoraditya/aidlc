@@ -1,0 +1,9 @@
+C4Context
+  title System Context: <system>
+  Person(user, "Customer", "Uses the product")
+  System(sys, "<System>", "What it does")
+  System_Ext(idp, "Identity Provider", "SSO / OIDC")
+  System_Ext(pay, "Payment Processor", "Payments")
+  Rel(user, sys, "Uses", "HTTPS")
+  Rel(sys, idp, "Authenticates via", "OIDC")
+  Rel(sys, pay, "Charges via", "REST")

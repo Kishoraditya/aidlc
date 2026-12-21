@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.aidlc.local/
+# self-test results written when the kit tests itself in this repository
+aidlc-kit/.aidlc/state/selftest*.json
+__pycache__/

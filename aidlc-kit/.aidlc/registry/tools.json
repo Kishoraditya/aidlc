@@ -1,0 +1,15 @@
+{
+  "_doc": "Approved tools + versions (tool registry). `aidlc doctor`/build step 2 fail if a required tool is missing. Change via ADR.",
+  "tools": {
+    "git": {"bin": "git", "min_version": "2.38", "required": true, "why": "merge-tree integration checks"},
+    "python3": {"bin": "python3", "min_version": "3.10", "required": true, "why": "aidlc CLI"},
+    "gitleaks": {"bin": "gitleaks", "required": false, "why": "secret scanning (CI)"},
+    "semgrep": {"bin": "semgrep", "required": false, "why": "SAST"},
+    "trivy": {"bin": "trivy", "required": false, "why": "container/IaC/vuln scanning"},
+    "syft": {"bin": "syft", "required": false, "why": "full SBOM (aidlc analyze writes a minimal one)"},
+    "playwright": {"bin": "npx", "required": false, "why": "e2e, cross-browser, visual, a11y (with axe)"},
+    "k6": {"bin": "k6", "required": false, "why": "performance/load"}
+  },
+  "mcp_servers": "see .aidlc/policy/mcp-allowlist.yaml",
+  "models": {"_doc": "approved models per data classification (AI governance)", "public": ["any approved"], "internal": ["<fill>"], "confidential": ["<fill: e.g. only zero-retention enterprise endpoints>"], "restricted": []}
+}

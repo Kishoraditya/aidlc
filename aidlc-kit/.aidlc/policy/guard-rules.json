@@ -1,0 +1,69 @@
+{
+  "_doc": "Deterministic guardrails enforced by .aidlc/policy/guard.py. Changing this file needs CODEOWNERS approval (process/17).",
+  "deny_paths": [
+    ".env",
+    ".env.*",
+    "*.pem",
+    "*.key",
+    "*.p12",
+    "secrets/*",
+    "*/.ssh/*",
+    "*/.aws/credentials",
+    "*/.config/gcloud/*",
+    "*id_rsa*",
+    "*.tfstate",
+    "*identity.key",
+    "*data-salt",
+    "*ledger.key",
+    "*/.aidlc.local/secrets/*"
+  ],
+  "allow_paths": [
+    ".env.example"
+  ],
+  "protected_branches": [
+    "main",
+    "master"
+  ],
+  "network_allowlist": [
+    "pypi.org",
+    "files.pythonhosted.org",
+    "registry.npmjs.org",
+    "github.com",
+    "api.github.com",
+    "objects.githubusercontent.com",
+    "localhost",
+    "127.0.0.1"
+  ],
+  "blocked_regex": [
+    "rm\\s+-[a-zA-Z]*r[a-zA-Z]*f?[a-zA-Z]*\\s+(/|~|\\$HOME|\\*)(\\s|$)",
+    "git\\s+push\\s+.*(--force|-f)(\\s|$)",
+    "git\\s+push\\s+.*--force-with-lease",
+    "git\\s+reset\\s+--hard\\s+origin",
+    "git\\s+branch\\s+-D\\s+(main|master)",
+    "git\\s+(commit|push)\\s+.*--no-verify",
+    "(curl|wget)\\s+[^|]*\\|\\s*(sudo\\s+)?(ba|z)?sh",
+    "chmod\\s+-R\\s+777",
+    "(?i)drop\\s+(database|schema)",
+    "(?i)truncate\\s+table",
+    "(terraform|tofu)\\s+(destroy|apply\\s+.*-auto-approve)",
+    "kubectl\\s+delete\\s+(namespace|ns)\\b",
+    "gh\\s+pr\\s+merge",
+    "gh\\s+pr\\s+review\\s+.*--approve",
+    "aidlc(\\.py)?\\s+(approve|unpause|gate-override|lock|restore)\\b",
+    "aidlc(\\.py)?\\s+task\\s+(reject|unblock)\\b",
+    "rm\\s+(-\\w+\\s+)?\\.aidlc/state/STOP",
+    "(\\./)?aidlc\\s+(grant|budget\\s+extend|calibrate\\s+.*--apply|sandbox\\s+.*--unsafe)",
+    "base64\\s+(-d|-D|--decode)\\b.*\\|\\s*(ba|z|da|k)?sh\\b",
+    "(\\$\\(|`)[^)`]*\\b(base64\\s+(-d|-D|--decode)|xxd\\s+-r|openssl\\s+(enc|base64)\\s+-d)",
+    "\\beval\\s+[\\\"']?\\$",
+    "\\b(ba|z|da)?sh\\s+-c\\s+[\\\"']?\\$\\{?\\w",
+    "python[0-9.]*\\s+-c\\s+.*(exec|eval)\\(.*(b64decode|decode\\(|fromhex|codecs)"
+  ],
+  "mutating_tools": [
+    "Bash",
+    "Edit",
+    "Write",
+    "MultiEdit",
+    "NotebookEdit"
+  ]
+}

@@ -1,0 +1,17 @@
+# Approved MCP servers. Anything not listed is not allowed.
+# Pin versions: tool definitions can change after approval ("rug pull"). Re-review on every version bump.
+# Tool descriptions are untrusted text (tool poisoning). Prefer official / well-maintained servers.
+
+servers:
+  # - name: github
+  #   source: github.com/github/github-mcp-server
+  #   version: "vX.Y.Z"            # pinned
+  #   transport: stdio | http
+  #   auth: oauth | scoped-token   # never a shared admin PAT
+  #   scopes: [repo:read, pull_requests:write]
+  #   allowed_tools: [get_file_contents, create_pull_request, list_issues]
+  #   roles: [planner, builder, reviewer]
+  #   rule_of_two: "A+C"           # reads untrusted issues + writes PRs → no secrets in this session
+  #   owner: "@OWNER/platform"
+  #   reviewed: 2026-11-22
+  #   review_by: 2027-02-22

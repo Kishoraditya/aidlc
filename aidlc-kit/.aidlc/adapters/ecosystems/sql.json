@@ -1,0 +1,24 @@
+{
+  "name": "sql",
+  "_doc": "Ecosystem adapter (declarative). Edit commands for your repo or add a new file; see ../README.md",
+  "detect": [
+    "**/*.sql",
+    "**/migrations/**"
+  ],
+  "runtime": {},
+  "install": [],
+  "build": [],
+  "test": [],
+  "lint": [
+    {
+      "if_bin": "sqlfluff",
+      "cmd": "sqlfluff lint ."
+    }
+  ],
+  "typecheck": [],
+  "audit": "",
+  "source_globs": [
+    "**/*.sql"
+  ],
+  "test_globs": []
+}

@@ -1,0 +1,51 @@
+{
+  "name": "dvc-ml",
+  "_doc": "Ecosystem adapter (declarative, v3.3). UNTESTED against a real project of this type in the kit's self-tests: detection is tested, commands are templates.",
+  "detect": [
+    "dvc.yaml",
+    "dvc.lock",
+    ".dvc/config",
+    "MLproject",
+    "params.yaml"
+  ],
+  "runtime": {
+    "bin": "dvc",
+    "version_cmd": "dvc --version"
+  },
+  "install": [
+    {
+      "cmd": "dvc pull --run-cache || true",
+      "bin": "dvc"
+    }
+  ],
+  "build": [
+    {
+      "cmd": "dvc repro --dry",
+      "bin": "dvc"
+    }
+  ],
+  "test": [
+    {
+      "cmd": "dvc repro && dvc metrics diff --targets metrics.json",
+      "bin": "dvc"
+    }
+  ],
+  "lint": [
+    {
+      "cmd": "dvc status",
+      "bin": "dvc"
+    }
+  ],
+  "typecheck": [],
+  "audit": null,
+  "source_globs": [
+    "**/*.py",
+    "dvc.yaml",
+    "params.yaml"
+  ],
+  "test_globs": [
+    "tests/**"
+  ],
+  "image": null,
+  "notes": "Data and models are referenced, never committed. Treat metrics regressions (dvc metrics diff) as a gate; `aidlc eval` covers model quality."
+}

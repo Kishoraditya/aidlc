@@ -1,0 +1,19 @@
+name: Feature request
+description: A problem aidlc should solve
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you were trying to do, and what got in the way. The problem matters more than the solution.
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea (optional)
+  - type: textarea
+    id: others
+    attributes:
+      label: How other tools handle it (optional)
+      description: A link helps; see COMPARISON.md for the ones we already looked at.

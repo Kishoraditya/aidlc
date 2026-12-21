@@ -1,0 +1,27 @@
+# Weekly check that the coding-agent CLIs aidlc drives still accept the flags its adapters use (`aidlc harness flags`).
+# It installs the CLIs and reads their --help only: no model call, no API key, no cost beyond the runner minutes.
+# A failure means an agent renamed or removed a flag: update ADAPTERS in aidlc-kit/.aidlc/cli/harness.py.
+name: agent-flags
+# Paused on 20 Dec 2026: runs only when started by hand (Actions tab > Run workflow). To turn the automatic runs
+# back on, restore the commented lines below (see docs/maintainers/ci.md).
+on:
+  # schedule:
+  #   - cron: "17 6 * * 1"      # Mondays 06:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  flags:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { shell: bash, working-directory: aidlc-kit }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: "3.12" }
+      - name: Install agent CLIs (help text only)
+        run: |
+          npm install -g @anthropic-ai/claude-code @openai/codex @google/gemini-cli opencode-ai @sourcegraph/amp || true
+          python -m pip install mini-swe-agent || true
+      - name: Check adapter flags
+        run: python .aidlc/cli/aidlc.py harness flags

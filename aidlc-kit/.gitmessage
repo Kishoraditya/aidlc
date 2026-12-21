@@ -1,0 +1,12 @@
+# <type>(<scope>): <imperative summary> [TASK-####]
+#
+# Why (not what). Reference ADRs. Note BREAKING CHANGE: if any.
+#
+# --- AI-DLC provenance trailers (required for agent commits) ---
+# Task: TASK-####
+# Agent: <claude-code | codex-cli | gemini-cli | human:name>
+# Model: <model id or none>
+# Role: <builder | tester | ...>
+# Co-Authored-By: <agent> <email>
+#
+# Enable: git config commit.template .gitmessage

@@ -1,0 +1,34 @@
+{
+  "name": "docker",
+  "_doc": "Ecosystem adapter (declarative). Edit commands for your repo or add a new file; see ../README.md",
+  "detect": [
+    "**/Dockerfile*",
+    "**/compose*.y*ml",
+    "**/docker-compose*.y*ml"
+  ],
+  "runtime": {
+    "bin": "docker",
+    "version_cmd": "docker --version",
+    "version_files": {}
+  },
+  "install": [],
+  "build": [
+    {
+      "when": "Dockerfile",
+      "cmd": "docker build -t aidlc-local ."
+    }
+  ],
+  "test": [],
+  "lint": [
+    {
+      "if_bin": "hadolint",
+      "cmd": "hadolint Dockerfile"
+    }
+  ],
+  "typecheck": [],
+  "audit": "trivy fs --scanners vuln,misconfig --exit-code 1 .",
+  "source_globs": [
+    "**/Dockerfile*"
+  ],
+  "test_globs": []
+}

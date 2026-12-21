@@ -1,0 +1,84 @@
+{
+  "_doc": "Where each kind of data lives (process/26). Enforced by `aidlc audit` (and partly by .gitignore). Change via ADR.",
+  "layers": {
+    "1_shared_git": [
+      "requirements/specs",
+      "architecture + ADRs",
+      "task contracts, acceptance, status/history, handoffs",
+      "API/DB contracts",
+      "coding standards",
+      "test reports (summaries)",
+      "verification records (summaries)",
+      "events.jsonl (metadata only, redacted)",
+      "analysis outputs (small)"
+    ],
+    "2_external_store": [
+      "full gate/test logs",
+      "agent transcripts and traces",
+      "screenshots, videos, coverage HTML, performance reports",
+      "build outputs",
+      "large research docs",
+      "snapshots (DR)",
+      "cost/usage exports"
+    ],
+    "3_developer_local": [
+      ".aidlc.local/ (personal config, model config, run journals, caches, scratch)",
+      ".env",
+      "IDE settings",
+      "machine-specific paths",
+      "local credentials"
+    ]
+  },
+  "never_commit": [
+    ".env",
+    ".env.*",
+    "*.pem",
+    "*.key",
+    "*.p12",
+    "*.pfx",
+    "id_rsa*",
+    "*.tfstate",
+    "*.tfstate.*",
+    "secrets/**",
+    "credentials*.json",
+    ".aidlc.local/**",
+    "**/.claude/settings.local.json"
+  ],
+  "local_only": [
+    ".aidlc.local/**",
+    ".vscode/settings.json",
+    ".idea/**",
+    "*.local.json"
+  ],
+  "optional_commit": [
+    ".aidlc/state/visuals/*.mmd",
+    ".aidlc/state/analysis/*",
+    ".aidlc/state/mailbox/*.jsonl"
+  ],
+  "must_encrypt": [
+    "anything in secrets manager scope: never in git, even encrypted, unless approved via ADR (e.g. SOPS/age with KMS)"
+  ],
+  "redact_before_write": [
+    "tokens/keys/passwords",
+    "private keys",
+    "JWTs",
+    "emails",
+    "phone numbers",
+    "national IDs",
+    "card numbers"
+  ],
+  "retention_days": {
+    "events_git": "forever (rotate yearly into Layer 2)",
+    "gate_logs_layer2": 180,
+    "transcripts_layer2": 90,
+    "screenshots_layer2": 180,
+    "snapshots": 365,
+    "release_provenance": "forever"
+  },
+  "max_state_file_bytes": 1000000,
+  "allow_commit": [
+    ".env.example",
+    "**/.env.example",
+    "**/*.example"
+  ]
+}

@@ -1,0 +1,29 @@
+# Durable unattended loop (systemd). Copy to ~/.config/systemd/user/aidlc-loop.service, set WorkingDirectory, then:
+#   systemctl --user daemon-reload && systemctl --user enable --now aidlc-loop
+# Crash-safe: every restart runs `aidlc recover --yes` first (rolls forward interrupted transitions, releases expired
+# leases, kills zombies), and the loop resumes from durable state; nothing is held only in memory.
+# Stop cleanly with `./aidlc pause` (the loop drains and exits); `./aidlc cancel TASK-x` stops one task.
+[Unit]
+Description=AI-DLC unattended build loop
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/src/your-repo
+Environment=AIDLC_AGENT=claude
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStartPre=/usr/bin/env ./aidlc recover --yes
+ExecStart=/usr/bin/env ./aidlc build-and-test next --run --loop 50
+Restart=on-failure
+RestartSec=60
+# Back off when the loop keeps failing (e.g. budget exhausted, credential expired): systemd stops after 5 tries/hour
+StartLimitIntervalSec=3600
+StartLimitBurst=5
+# Hardening (the agent still runs inside the AI-DLC sandbox profile for its task)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=%h/src/your-repo %h/.aidlc-artifacts
+
+[Install]
+WantedBy=default.target

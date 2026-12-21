@@ -1,0 +1,40 @@
+{
+  "name": "cpp-cmake",
+  "_doc": "Ecosystem adapter (declarative). Edit commands for your repo or add a new file; see ../README.md",
+  "detect": [
+    "CMakeLists.txt"
+  ],
+  "runtime": {
+    "bin": "cmake",
+    "version_cmd": "cmake --version",
+    "version_files": {
+      "CMakeLists.txt": "cmake_minimum_required\\s*\\(\\s*VERSION\\s+([0-9.]+)"
+    }
+  },
+  "install": [],
+  "build": [
+    {
+      "cmd": "cmake -S . -B build && cmake --build build"
+    }
+  ],
+  "test": [
+    {
+      "cmd": "ctest --test-dir build --output-on-failure"
+    }
+  ],
+  "lint": [],
+  "typecheck": [],
+  "audit": "",
+  "source_globs": [
+    "**/*.c",
+    "**/*.cc",
+    "**/*.cpp",
+    "**/*.h",
+    "**/*.hpp"
+  ],
+  "test_globs": [
+    "test/**",
+    "tests/**"
+  ],
+  "image": "gcc:14"
+}

@@ -1,0 +1,306 @@
+"""v4.1: first-user features and the bugs a guided dry run found. Each test drives the real CLI in a throwaway repo.
+
+  B13  a task sent back by the evaluator is verified again on the next run (a resumed run kept "verify: done")
+  B14  the drift report counts scope vetoes, sandbox violations, verification failures and halts (fields were misread)
+  B15  a fresh install reports no "weakened tests" (the kit's own test files were counted as the project's)
+  F1   aidlc try: the guided first run passes every step
+  F2   hold-out acceptance tests: human-only, invisible to builders (boundary, guard, retrieval), run by the evaluator
+  F3   the read boundary covers shell reads (cat, head, grep, sed, `< file`)
+  F4   fast bisect finds the task that breaks a shared gate, and an interaction between two tasks
+  F5   feedback and issue-report write local files with secrets, e-mails and the repo path removed
+  F6   harness flags reports a flag that an installed agent CLI no longer accepts
+  F7   commands: the lite view per role
+  F8   get.sh installs from a release tarball (verified, nothing overwritten) — runs only in the aidlc repository
+  B16  an installed Docker is not picked for agent runs unless an image is set, and containers cannot read the key
+  B17  portability found by the OS × Python matrix: cp1252 consoles, macOS /private paths, a private HOME on every
+       backend, "Z" timestamps on Python 3.9/3.10, and restoring a snapshot without tarfile's data filter
+"""
+from __future__ import annotations
+
+import json
+import os
+import stat
+import subprocess
+import sys
+import tempfile
+import textwrap
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_framework import fill_task, make_repo, sh  # noqa: E402
+from test_v4 import good_task, py  # noqa: E402
+
+
+def guard(d: Path, tool: str, tool_input: dict, tid: str) -> subprocess.CompletedProcess:
+    env = {**os.environ, "AIDLC_TASK": tid, "AIDLC_AGENT": "claude"}
+    env.pop("AIDLC_SESSION_TOKEN", None)
+    return subprocess.run([sys.executable, ".aidlc/policy/guard.py"], cwd=d, env=env, capture_output=True, text=True,
+                          input=json.dumps({"tool_name": tool, "tool_input": tool_input}))
+
+
+class TestFirstRun(unittest.TestCase):
+    def test_f1_try_passes_every_step_and_b13_b14(self):
+        """aidlc try --json: install, Gate 1 refusal, plan, scope veto, re-verification after the veto (B13), agent
+        refused at approval, human approval; the drift report counts the scope veto (B14)."""
+        d = make_repo()
+        target = Path(tempfile.mkdtemp(prefix="aidlc-try-test-")) / "calc"
+        r = sh(f"./aidlc try --json --dir {target}", d, check=False)
+        out = json.loads(r.stdout[r.stdout.index("{"):])
+        self.assertTrue(out["ok"], json.dumps(out["steps"], indent=1))
+        self.assertEqual(len(out["steps"]), 7)
+        dr = json.loads(py(target, "import outcomes, json; print(json.dumps(outcomes.drift()))").stdout.strip().splitlines()[-1])
+        self.assertEqual(dr["scope veto (changed outside touches)"], 1)
+        self.assertGreaterEqual(dr["pipeline halts"], 1)
+        self.assertEqual(dr["weakened-test findings (this branch)"], 0)
+
+    def test_b15_fresh_install_has_no_weakened_test_findings(self):
+        d = make_repo()
+        r = py(d, "import quality; print(len([f for f in quality.test_integrity()['findings'] if f['severity'] == 'block']))")
+        self.assertEqual(r.stdout.strip(), "0", r.stderr)
+        p = d / ".aidlc/tests/test_scale.py"                    # an edited kit file counts again
+        p.write_text(p.read_text() + "\n@unittest.skip('x')\ndef test_extra():\n    assert True\n")
+        r = py(d, "import quality; print(len([f for f in quality.test_integrity()['findings'] if f['severity'] == 'block']))")
+        self.assertNotEqual(r.stdout.strip(), "0")
+
+    def test_f7_commands_lite_view(self):
+        d = make_repo()
+        out = sh("./aidlc commands", d).stdout
+        self.assertIn("approve plan all", out)
+        self.assertIn("./aidlc card TASK", out)
+        self.assertIn("aidlc try", out)
+        self.assertIn("holdout add", sh("./aidlc commands --for reviewer", d).stdout)
+
+
+class TestHoldout(unittest.TestCase):
+    def test_f2_holdout_hidden_from_builders_and_run_by_the_evaluator(self):
+        d = make_repo()
+        tid = good_task(d, "Add subtract", "src/calc/ops.py,tests/test_ops.py")
+        agent = {"AIDLC_AGENT": "claude", "AIDLC_MODEL": "m"}
+        r = sh(f"./aidlc holdout add {tid} --ears 'WHEN sub(5,3) THE calc SHALL return 2' --verify 'test -f .aidlc/holdout/check.txt'",
+               d, env=agent, check=False)
+        self.assertNotEqual(r.returncode, 0, "an agent must not write hold-out criteria")
+        sh(f"./aidlc holdout add {tid} --ears 'WHEN sub(5,3) THE calc SHALL return 2' --verify 'test -f .aidlc/holdout/check.txt'", d)
+        self.assertIn("hidden from agents", sh(f"./aidlc holdout list {tid}", d, env=agent).stdout)
+        self.assertIn("verify:", sh(f"./aidlc holdout list {tid}", d).stdout)
+        sh(f"git add -A && git commit -qm x && ./aidlc context {tid}", d)
+        r = py(d, f"import taskbound; print(taskbound.check_path('{tid}', '.aidlc/holdout/{tid}.json', 'read'))")
+        self.assertIn("False", r.stdout)
+        self.assertIn("hold-out", r.stdout)
+        g = guard(d, "Read", {"file_path": str(d / f".aidlc/holdout/{tid}.json")}, tid)
+        self.assertEqual(g.returncode, 2, g.stderr)
+        g = guard(d, "Bash", {"command": f"cat .aidlc/holdout/{tid}.json"}, tid)
+        self.assertEqual(g.returncode, 2, g.stderr)
+        self.assertIn("hold-out", g.stderr)
+        r = py(d, f"import taskbound; taskbound.expand('{tid}', '.aidlc/holdout/{tid}.json', 'I want to see it')")
+        self.assertNotEqual(r.returncode, 0)
+        f = json.loads(py(d, f"import evaluator, json; print(json.dumps(evaluator.deterministic('{tid}', [])))").stdout.strip().splitlines()[-1])
+        hold = [x for x in f if x["rule"] == "holdout"]
+        self.assertEqual(len(hold), 1, f)
+        self.assertNotIn("test -f", hold[0]["detail"], "the command is never shown to the builder")
+        (d / ".aidlc/holdout/check.txt").write_text("ok")
+        f = json.loads(py(d, f"import evaluator, json; print(json.dumps(evaluator.deterministic('{tid}', [])))").stdout.strip().splitlines()[-1])
+        self.assertFalse([x for x in f if x["rule"] == "holdout"], f)
+        self.assertEqual(sh(f"./aidlc holdout run {tid}", d).returncode, 0)
+
+
+class TestShellReads(unittest.TestCase):
+    def test_f3_parser(self):
+        d = make_repo()
+        cases = {"cat src/a.py": ["src/a.py"], "grep -n foo src/a.py | head -5": ["src/a.py"], "sed -n 1,40p x.py && wc -l < y.py": ["x.py", "y.py"],
+                 "head -n 20 tests/t.py": ["tests/t.py"], "cat $F": [], "X=1 cat a/b.md": ["a/b.md"], "grep -e pat -- a.py b.py": ["a.py", "b.py"],
+                 "python3 -c 'print(1)'": []}
+        r = py(d, "import taskbound, json; print(json.dumps({c: taskbound.shell_reads(c) for c in " + json.dumps(list(cases)) + "}))")
+        self.assertEqual(json.loads(r.stdout.strip().splitlines()[-1]), cases)
+
+    def test_f3_guard_blocks_shell_reads_outside_the_boundary(self):
+        d = make_repo()
+        tid = good_task(d, "Add subtract", "src/calc/ops.py,tests/test_ops.py")
+        (d / "elsewhere").mkdir()
+        (d / "elsewhere/x.md").write_text("x")
+        sh(f"git add -A && git commit -qm x && ./aidlc context {tid}", d)
+        self.assertEqual(guard(d, "Bash", {"command": "cat src/calc/ops.py | head -3"}, tid).returncode, 0)
+        g = guard(d, "Bash", {"command": "grep -n x elsewhere/x.md"}, tid)
+        self.assertEqual(g.returncode, 2, g.stderr)
+        self.assertIn("shell read", g.stderr)
+        p = d / ".aidlc/config.json"
+        cfg = json.loads(p.read_text())
+        cfg.setdefault("context", {})["enforce_reads"] = "warn"
+        p.write_text(json.dumps(cfg))
+        self.assertEqual(guard(d, "Bash", {"command": "cat elsewhere/x.md"}, tid).returncode, 0)
+
+
+class TestBisect(unittest.TestCase):
+    def _repo(self):
+        d = Path(tempfile.mkdtemp(prefix="aidlc-bisect-test-"))
+        (d / ".aidlc").mkdir()                             # core.ROOT is the folder that holds .aidlc
+        sh("git init -q -b main && git config user.email d@example.com && git config user.name D", d)
+        for i in range(1, 5):
+            (d / f"f{i}.txt").write_text("ok\n")
+        sh("git add -A && git commit -qm base && git switch -q -c batch", d)
+        return d
+
+    def _commit(self, d, tid, rel, body):
+        (d / rel).write_text(body)
+        sh(f"git add -A && git commit -qm 'work {tid}\n\nTask: {tid}'", d)
+
+    def test_f4_finds_the_culprit_and_an_interaction(self):
+        d = self._repo()
+        self._commit(d, "TASK-0001", "f1.txt", "ok\nmore\n")
+        self._commit(d, "TASK-0002", "f2.txt", "BROKEN\n")
+        self._commit(d, "TASK-0003", "f3.txt", "ok\nfine\n")
+        sh("git commit -qm 'chore(aidlc): state' --allow-empty", d)
+        kit = Path(__file__).resolve().parents[1] / "cli"
+        code = ("import sys; sys.path[:0] = [%r, %r]; import bisect_batch as b, json; "
+                "print(json.dumps(b.bisect('main', 'batch', None, '! grep -q BROKEN f*.txt')))") % (str(kit), str(kit.parent / "scripts"))
+        r = subprocess.run([sys.executable, "-c", code], cwd=d, capture_output=True, text=True, env={**os.environ, "AIDLC_ROOT": str(d)})
+        out = json.loads(r.stdout.strip().splitlines()[-1])
+        self.assertEqual(out["culprits"], ["TASK-0002"], r.stdout + r.stderr)
+        self.assertLessEqual(out["gate_runs"], 8)
+        d = self._repo()                                   # f3 and f4 are fine alone, broken together
+        self._commit(d, "TASK-0001", "f3.txt", "A\n")
+        self._commit(d, "TASK-0002", "f4.txt", "B\n")
+        code = code.replace("'! grep -q BROKEN f*.txt'", "'! (grep -q A f3.txt && grep -q B f4.txt)'")
+        r = subprocess.run([sys.executable, "-c", code], cwd=d, capture_output=True, text=True, env={**os.environ, "AIDLC_ROOT": str(d)})
+        out = json.loads(r.stdout.strip().splitlines()[-1])
+        self.assertEqual(out["culprits"], [], r.stdout + r.stderr)
+        self.assertEqual(out["interactions"], [["TASK-0001", "TASK-0002"]])
+
+
+class TestSupport(unittest.TestCase):
+    def test_f5_feedback_and_issue_report_are_scrubbed(self):
+        d = make_repo()
+        secret = "sk-" + "a1B2c3D4e5F6g7H8i9J0k1L2m3N4"
+        env = {"OPENAI_API_KEY": secret}
+        fb = d / ".aidlc.local/fb.md"
+        sh(f"./aidlc feedback --out {fb}", d, env=env)
+        text = fb.read_text()
+        self.assertIn("## Where agents drifted", text)
+        self.assertNotIn(str(d), text)
+        ir = d / ".aidlc.local/ir.md"
+        sh(f"./aidlc issue-report --out {ir} --cmd 'echo dev@example.com {secret} {d}/x; exit 3'", d, env=env)
+        text = ir.read_text()
+        self.assertIn("exit 3", text)
+        self.assertNotIn(secret, text)
+        self.assertNotIn("dev@example.com", text)
+        self.assertNotIn(str(d), text)
+        self.assertIn("## doctor", text)
+
+
+class TestAdapterFlags(unittest.TestCase):
+    def test_f6_flag_dropped_by_an_agent_cli_is_reported(self):
+        d = make_repo()
+        bindir = Path(tempfile.mkdtemp(prefix="aidlc-fakebin-"))
+        fake = bindir / "codex"
+        fake.write_text("#!/bin/sh\necho 'Usage: codex exec [OPTIONS] [PROMPT]'\necho '  -m, --model <MODEL>'\n")
+        fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+        env = {"PATH": f"{bindir}{os.pathsep}{os.environ.get('PATH', '')}"}
+        r = sh("./aidlc harness flags --json", d, env=env, check=False)
+        rows = json.loads(r.stdout[r.stdout.index("["):])
+        cx = next(x for x in rows if x["adapter"] == "codex")
+        self.assertFalse(cx["ok"])
+        self.assertIn("--sandbox", cx["missing"])
+        self.assertNotEqual(r.returncode, 0)
+
+    def test_b16_docker_not_auto_picked_and_secrets_masked(self):
+        """Found on GitHub's runners: with Docker installed, auto mode ran every agent in python:3.12-slim (no git,
+        no agent CLI, host paths missing) and the workdir mount exposed .aidlc.local/identity.key."""
+        d = make_repo()
+        r = py(d, textwrap.dedent("""
+            import sandbox, json
+            from pathlib import Path
+            sandbox.backends = lambda refresh=False: ['docker', 'ns', 'rlimit']
+            out = {'auto': sandbox.best_backend()}
+            sandbox.settings_orig = sandbox.settings
+            sandbox.settings = lambda: {**sandbox.settings_orig(), 'image': 'my/agent:1'}
+            out['with_image'] = sandbox.best_backend()
+            wd = Path('.').resolve()
+            (wd / '.aidlc.local').mkdir(exist_ok=True)
+            (wd / '.aidlc.local/identity.key').write_text('k')
+            prof = sandbox.settings()['profiles']['S2']
+            out['docker'] = sandbox.build_command('true', 'docker', prof, wd, {}, 'none')
+            out['bwrap'] = sandbox.build_command('true', 'bwrap', prof, wd, {'HOME': '/tmp/h'}, 'none')
+            print(json.dumps(out))
+        """))
+        out = json.loads(r.stdout.strip().splitlines()[-1])
+        self.assertEqual(out["auto"], "ns", r.stderr)
+        self.assertEqual(out["with_image"], "docker")
+        self.assertIn("/dev/null:/work/.aidlc.local/identity.key:ro", out["docker"])
+        i = out["bwrap"].index("/dev/null")
+        self.assertTrue(out["bwrap"][i + 1].endswith(".aidlc.local/identity.key"))
+
+
+
+class TestPortability(unittest.TestCase):
+    def test_b17_cp1252_console_does_not_crash(self):
+        d = make_repo()
+        env = {**os.environ, "PYTHONIOENCODING": "cp1252"}
+        env.pop("PYTHONUTF8", None)
+        r = subprocess.run([sys.executable, ".aidlc/cli/aidlc.py", "doctor"], cwd=d, env=env, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+        self.assertNotIn("UnicodeEncodeError", r.stderr, r.stderr[-800:])
+        self.assertIn("git repository", r.stdout)
+
+    def test_b17_scrub_covers_macos_private_paths(self):
+        d = make_repo()
+        r = py(d, textwrap.dedent("""
+            import support
+            from pathlib import Path
+            support.ROOT = Path('/private/var/folders/xy/T/repo')
+            print(support.scrub('a /var/folders/xy/T/repo/x b /private/var/folders/xy/T/repo/y'))
+        """))
+        self.assertEqual(r.stdout.strip(), "a <repo>/x b <repo>/y", r.stderr)
+
+    def test_b17_every_backend_gets_a_private_home(self):
+        d = make_repo()
+        r = py(d, textwrap.dedent("""
+            import sandbox, json
+            print(json.dumps(sandbox.run('echo "H=$HOME"', 'S2', timeout=10, backend='rlimit')))
+        """))
+        out = json.loads(r.stdout.strip().splitlines()[-1])["output"]
+        home = out.split("H=", 1)[1].splitlines()[0].strip()
+        self.assertTrue(home, out)
+        self.assertNotEqual(home, os.path.expanduser("~"))
+
+    def test_b17_z_timestamps_and_snapshot_restore_without_data_filter(self):
+        d = make_repo()
+        r = py(d, textwrap.dedent("""
+            import tarfile, dr, extras, drift
+            from datetime import datetime
+            # what 3.9/3.10 do with a trailing Z: refuse it, so the code must convert before parsing
+            src = open(extras.__file__).read() + open(drift.__file__).read()
+            print('raw-Z-left' if 'fromisoformat(code_mod)' in src or 'fromisoformat(mod)' in src else 'ok')
+            dr.snapshot()
+        """))
+        self.assertIn("ok", r.stdout, r.stderr)
+        snap = r.stdout.split("snapshot ", 1)[1].split()[0]
+        c = d / ".aidlc/config.json"
+        orig = c.read_text()
+        c.write_text("{}")
+        r = py(d, f"import tarfile, dr\nif hasattr(tarfile, 'data_filter'): del tarfile.data_filter\ndr.restore({snap!r})")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(c.read_text(), orig)
+
+class TestOneLineInstaller(unittest.TestCase):
+    def test_f8_get_sh_installs_from_a_tarball(self):
+        from test_framework import KIT
+        get = KIT.parent / "get.sh"
+        if not get.exists() or not (KIT / "install.sh").exists():
+            self.skipTest("get.sh lives at the root of the aidlc repository, not in an installed kit")
+        tmp = Path(tempfile.mkdtemp(prefix="aidlc-get-"))
+        tar = tmp / "aidlc.tar.gz"
+        sh(f"tar -czf {tar} --exclude=.git --exclude=__pycache__ -C {KIT.parent} aidlc-kit", tmp)
+        repo = tmp / "repo"
+        repo.mkdir()
+        (repo / "README.md").write_text("# mine\n")
+        sh("git init -q", repo)
+        r = sh(f"bash {get} --dir {repo}", tmp, env={"AIDLC_TARBALL": str(tar)})
+        self.assertIn("verified", r.stdout)
+        self.assertTrue((repo / "aidlc").exists() and (repo / ".aidlc/VERSION").exists())
+        self.assertTrue((repo / "README.md").read_text().startswith("# mine"), "an existing file is never replaced")
+        r = sh(f"bash {get} --dir {tmp / 'nope'}", tmp, env={"AIDLC_TARBALL": str(tar)}, check=False)
+        self.assertNotEqual(r.returncode, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

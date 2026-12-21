@@ -1,0 +1,72 @@
+{
+  "name": "docs-only",
+  "_doc": "Ecosystem adapter (declarative, v3.3). UNTESTED against a real project of this type in the kit's self-tests: detection is tested, commands are templates.",
+  "detect": [
+    "mkdocs.yml",
+    "docusaurus.config.js",
+    "docs/conf.py",
+    "_config.yml",
+    "book.toml",
+    "antora.yml"
+  ],
+  "runtime": {
+    "bin": "python3",
+    "version_cmd": "python3 --version"
+  },
+  "install": [
+    {
+      "when": "mkdocs.yml",
+      "cmd": "python3 -m pip install mkdocs-material"
+    },
+    {
+      "when": "docusaurus.config.js",
+      "cmd": "npm ci",
+      "bin": "npm"
+    }
+  ],
+  "build": [
+    {
+      "when": "mkdocs.yml",
+      "cmd": "mkdocs build --strict",
+      "bin": "mkdocs"
+    },
+    {
+      "when": "docusaurus.config.js",
+      "cmd": "npm run build",
+      "bin": "npm"
+    },
+    {
+      "when": "docs/conf.py",
+      "cmd": "sphinx-build -W -b html docs docs/_build",
+      "bin": "sphinx-build"
+    },
+    {
+      "when": "book.toml",
+      "cmd": "mdbook build",
+      "bin": "mdbook"
+    }
+  ],
+  "test": [
+    {
+      "cmd": "npx -y markdown-link-check -q $(git ls-files '*.md')",
+      "bin": "npx"
+    }
+  ],
+  "lint": [
+    {
+      "cmd": "npx -y markdownlint-cli2 '**/*.md'",
+      "bin": "npx"
+    }
+  ],
+  "typecheck": [],
+  "audit": null,
+  "source_globs": [
+    "**/*.md",
+    "**/*.mdx",
+    "**/*.rst"
+  ],
+  "test_globs": [],
+  "image": "squidfunk/mkdocs-material",
+  "notes": "The build with warnings-as-errors and a link check are the tests for a docs repo.",
+  "fallback_only": true
+}

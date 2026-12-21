@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# aidlc: one command for the AI-DLC workflow. Usage: ./aidlc <command>   (./aidlc --help)
+# Tip: alias aidlc="$(git rev-parse --show-toplevel)/aidlc"
+export PYTHONUTF8=1   # Windows: UTF-8 console output and file I/O for this process and the tools it starts
+exec python3 "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/.aidlc/cli/aidlc.py" "$@"

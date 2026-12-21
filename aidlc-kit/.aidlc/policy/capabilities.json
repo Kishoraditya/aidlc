@@ -1,0 +1,299 @@
+{
+  "_doc": "Capability-based tool authorization (process/31). Each task gets .aidlc/state/tasks/T/capabilities.json generated from: role \u2192 minus risk denials \u2192 minus always_deny \u2192 plus human grants (expiring). guard.py checks every tool call against it at execution time.",
+  "tool_classes": [
+    [
+      "^git\\s+push\\s+.*(--force|-f\\b|--mirror|--delete)",
+      "git.destructive"
+    ],
+    [
+      "^git\\s+(reset\\s+--hard|clean\\s+-\\w*f|filter-branch|filter-repo|reflog\\s+expire|gc\\s+--prune)",
+      "git.destructive"
+    ],
+    [
+      "^git\\s+push\\b",
+      "git.push"
+    ],
+    [
+      "^git\\s+(add|commit|stash|merge|cherry-pick|revert|rebase|am|apply|mv|rm)\\b",
+      "git.commit"
+    ],
+    [
+      "^git\\s+(switch|checkout|branch|worktree|tag)\\b",
+      "git.branch"
+    ],
+    [
+      "^git\\s+diff\\b",
+      "git.diff"
+    ],
+    [
+      "^git\\s+(status|log|show|blame|rev-parse|ls-files|grep|fetch|remote|config\\s+--get|describe|shortlog|merge-tree|merge-base|cat-file|ls-tree|symbolic-ref|for-each-ref)\\b",
+      "git.read"
+    ],
+    [
+      "^(python3?\\s+-m\\s+(pytest|unittest)|pytest|npm\\s+(test|run\\s+test)|yarn\\s+test|pnpm\\s+test|bun\\s+test|go\\s+test|cargo\\s+test|mvn\\b.*\\btest\\b|\\./mvnw\\b.*\\btest\\b|\\./gradlew\\s+test|gradle\\s+test|dotnet\\s+test|ctest|jest|vitest|npx\\s+(jest|vitest|playwright\\s+test)|make\\s+test|tox|nox)",
+      "test.run"
+    ],
+    [
+      "^(ruff|flake8|pylint|black\\s+--check|isort\\s+--check|eslint|prettier\\s+--check|mypy|pyright|tsc|go\\s+vet|golangci-lint|cargo\\s+(clippy|fmt\\s+--check|check)|npm\\s+run\\s+(lint|typecheck)|make\\s+lint|hadolint|shellcheck|terraform\\s+fmt|sqlfluff|semgrep|gitleaks|trivy|pip-audit|npm\\s+audit|govulncheck|cargo\\s+audit)\\b",
+      "lint.run"
+    ],
+    [
+      "^(npm\\s+run\\s+build|yarn\\s+build|pnpm\\s+build|make(\\s|$)|cargo\\s+build|go\\s+build|mvn\\b|\\./mvnw\\b|\\./gradlew\\b|gradle\\b|dotnet\\s+build|cmake\\b|docker\\s+build|podman\\s+build|npx\\s+tsc)",
+      "build.run"
+    ],
+    [
+      "^(pip3?\\s+install|python3?\\s+-m\\s+pip\\s+install|npm\\s+(ci|install|i)\\b|yarn(\\s+(add|install))?$|yarn\\s+(add|install)\\b|pnpm\\s+(add|install|i)\\b|bun\\s+(add|install)|poetry\\s+(add|install)|uv\\s+(sync|add|pip\\s+install)|pipenv\\s+install|go\\s+(get|mod\\s+download)|cargo\\s+(add|fetch)|apt(-get)?\\s+install|brew\\s+install|gem\\s+install|composer\\s+(install|require))",
+      "pkg.install"
+    ],
+    [
+      "^(curl|wget|http|https|httpie|xh|nc|ncat|telnet|ftp)\\b",
+      "network.request"
+    ],
+    [
+      "^(psql|mysql|sqlite3|mongosh|mongo|redis-cli|cqlsh)\\b.*\\b(insert|update|delete|drop|truncate|alter|create|grant|revoke|flushdb|flushall|dropDatabase)\\b",
+      "db.write"
+    ],
+    [
+      "^(psql|mysql|sqlite3|mongosh|mongo|redis-cli|cqlsh)\\b",
+      "db.read"
+    ],
+    [
+      "^(kubectl\\s+(apply|delete|scale|rollout|patch|edit|create|replace|set|drain|cordon)|terraform\\s+(apply|destroy|import|state\\s+(rm|mv|push))|helm\\s+(install|upgrade|uninstall|rollback|delete)|pulumi\\s+(up|destroy)|aws\\s+\\S+\\s+(create|delete|put|update|modify|terminate|run)|gcloud\\s+.*\\b(create|delete|deploy|update)\\b|az\\s+.*\\b(create|delete|update)\\b|flyctl\\s+deploy|vercel\\s+(--prod|deploy)|serverless\\s+deploy)",
+      "infra.mutate"
+    ],
+    [
+      "^(kubectl\\s+(get|describe|logs|top|explain|diff)|terraform\\s+(plan|validate|show|output|init)|helm\\s+(lint|template|list|status)|aws\\s+\\S+\\s+(describe|list|get)|gcloud\\s+.*\\b(list|describe)\\b)",
+      "infra.read"
+    ],
+    [
+      "^(docker|podman)\\s+(run|exec|compose|start|stop|rm|kill)\\b",
+      "container.run"
+    ],
+    [
+      "^(rm|rmdir|unlink|shred)\\b",
+      "fs.delete"
+    ],
+    [
+      "^(ssh|scp|sftp|mosh)\\b|^rsync\\b.*:",
+      "remote.shell"
+    ],
+    [
+      "^(sudo|su|doas|chmod\\s+[0-7]*7[0-7]*\\s+/|chown\\s+.*\\s+/)\\b",
+      "privilege.escalate"
+    ],
+    [
+      "^(\\./)?aidlc\\b|^python3?\\s+\\.aidlc/",
+      "aidlc.cli"
+    ],
+    [
+      "^(cat|ls|head|tail|grep|egrep|rg|ag|find|fd|wc|sort|uniq|cut|tr|sed\\s+-n|awk|jq|yq|echo|printf|pwd|which|type|file|stat|du|df|tree|diff|cmp|true|false|cd|test|\\[|basename|dirname|realpath|date|env|printenv|sleep|mkdir|touch|cp|mv|tee|xargs|less|more)\\b",
+      "shell.read"
+    ]
+  ],
+  "default_class": "shell.exec",
+  "write_classes": [
+    "shell.exec"
+  ],
+  "roles": {
+    "builder": {
+      "tools": [
+        "git.read",
+        "git.diff",
+        "git.commit",
+        "git.branch",
+        "git.push",
+        "test.run",
+        "lint.run",
+        "build.run",
+        "pkg.install",
+        "aidlc.cli",
+        "shell.read",
+        "shell.exec",
+        "container.run",
+        "db.read",
+        "db.write",
+        "infra.read",
+        "fs.delete",
+        "network.request"
+      ],
+      "network": "restricted",
+      "database": "sandbox"
+    },
+    "tester": {
+      "tools": [
+        "git.read",
+        "git.diff",
+        "git.commit",
+        "git.branch",
+        "git.push",
+        "test.run",
+        "lint.run",
+        "build.run",
+        "aidlc.cli",
+        "shell.read",
+        "shell.exec",
+        "container.run",
+        "db.read",
+        "db.write",
+        "network.request"
+      ],
+      "network": "restricted",
+      "database": "sandbox"
+    },
+    "reviewer": {
+      "tools": [
+        "git.read",
+        "git.diff",
+        "test.run",
+        "lint.run",
+        "aidlc.cli",
+        "shell.read"
+      ],
+      "network": "none",
+      "database": "none",
+      "write": []
+    },
+    "security": {
+      "tools": [
+        "git.read",
+        "git.diff",
+        "test.run",
+        "lint.run",
+        "aidlc.cli",
+        "shell.read"
+      ],
+      "network": "restricted",
+      "database": "none",
+      "write": []
+    },
+    "planner": {
+      "tools": [
+        "git.read",
+        "git.diff",
+        "git.commit",
+        "aidlc.cli",
+        "shell.read"
+      ],
+      "network": "restricted",
+      "database": "none",
+      "write": [
+        ".aidlc/state/**",
+        "docs/**"
+      ]
+    },
+    "architect": {
+      "tools": [
+        "git.read",
+        "git.diff",
+        "git.commit",
+        "aidlc.cli",
+        "shell.read",
+        "infra.read"
+      ],
+      "network": "restricted",
+      "database": "none",
+      "write": [
+        ".aidlc/state/**",
+        "docs/**",
+        "**/*.md"
+      ]
+    },
+    "doc-keeper": {
+      "tools": [
+        "git.read",
+        "git.diff",
+        "git.commit",
+        "aidlc.cli",
+        "shell.read"
+      ],
+      "network": "none",
+      "database": "none",
+      "write": [
+        "docs/**",
+        "**/*.md",
+        ".aidlc/state/**",
+        "llms.txt"
+      ]
+    },
+    "release": {
+      "tools": [
+        "git.read",
+        "git.diff",
+        "aidlc.cli",
+        "shell.read",
+        "build.run",
+        "test.run"
+      ],
+      "network": "restricted",
+      "database": "none",
+      "write": [
+        "CHANGELOG.md",
+        ".aidlc/state/**"
+      ]
+    },
+    "ops": {
+      "tools": [
+        "git.read",
+        "aidlc.cli",
+        "shell.read",
+        "infra.read",
+        "db.read",
+        "network.request"
+      ],
+      "network": "restricted",
+      "database": "read",
+      "production": "read",
+      "write": [
+        ".aidlc/state/**"
+      ]
+    },
+    "orchestrator": {
+      "tools": [
+        "git.read",
+        "git.diff",
+        "git.commit",
+        "git.branch",
+        "aidlc.cli",
+        "shell.read"
+      ],
+      "network": "restricted",
+      "database": "none",
+      "write": [
+        ".aidlc/state/**"
+      ]
+    }
+  },
+  "risk": {
+    "R": {
+      "deny_tools": [
+        "pkg.install",
+        "db.write",
+        "container.run",
+        "fs.delete"
+      ],
+      "network": "none"
+    },
+    "L": {
+      "deny_tools": [
+        "pkg.install"
+      ],
+      "network": "restricted"
+    }
+  },
+  "always_deny": [
+    "git.destructive",
+    "remote.shell",
+    "privilege.escalate",
+    "infra.mutate"
+  ],
+  "credential_pattern": "\\$\\{?([A-Z][A-Z0-9_]*(?:TOKEN|SECRET|KEY|PASSWORD|PASSWD|PASS|CREDENTIALS?|PRIVATE)[A-Z0-9_]*)\\}?|printenv\\s+([A-Z][A-Z0-9_]*(?:TOKEN|SECRET|KEY|PASSWORD|CREDENTIALS?)[A-Z0-9_]*)",
+  "production_markers": [
+    "--context[= ]\\S*prod",
+    "--env(ironment)?[= ]prod",
+    "-e\\s+prod(uction)?\\b",
+    "\\bprod(uction)?\\.[a-z0-9.-]+\\.(com|net|io|internal)",
+    "--profile[= ]\\S*prod",
+    "AWS_PROFILE=\\S*prod",
+    "kube-context[= ]\\S*prod"
+  ]
+}

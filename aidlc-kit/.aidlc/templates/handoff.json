@@ -1,0 +1,19 @@
+{
+  "task": "TASK-0000",
+  "from": "<agent>",
+  "to": "<agent or any>",
+  "ts": "YYYY-MM-DDTHH:MM:SSZ",
+  "branch": "feat/TASK-0000-slug",
+  "git_sha": "<sha>",
+  "state_summary": "<one line>",
+  "acceptance": {"AC-1": true, "AC-2": false},
+  "done": ["…"],
+  "next_steps": ["exact command or action 1", "…"],
+  "open_questions": ["questions.md#Q2"],
+  "decisions": ["DECISION: … | why: …"],
+  "assumptions": ["ASSUMPTION: …"],
+  "gotchas": ["…"],
+  "context_delta": ["path/beyond/context-pack.md"],
+  "tests": {"command": "make test", "status": "failing-known", "detail": "AC-2 test red by design"},
+  "read_back": null
+}

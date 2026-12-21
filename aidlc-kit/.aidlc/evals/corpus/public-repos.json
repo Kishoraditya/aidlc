@@ -1,0 +1,90 @@
+[
+ {
+  "name": "click",
+  "repo": "https://github.com/pallets/click.git",
+  "expect": {
+   "ecosystems": [
+    "python"
+   ],
+   "ci": "github-actions",
+   "has_tests": true,
+   "unit_cmd_any": [
+    "pytest"
+   ]
+  }
+ },
+ {
+  "name": "requests",
+  "repo": "https://github.com/psf/requests.git",
+  "expect": {
+   "ecosystems": [
+    "python"
+   ],
+   "ci": "github-actions",
+   "has_tests": true,
+   "unit_cmd_any": [
+    "pytest",
+    "make test"
+   ]
+  }
+ },
+ {
+  "name": "fastapi",
+  "repo": "https://github.com/fastapi/fastapi.git",
+  "expect": {
+   "ecosystems": [
+    "python"
+   ],
+   "ci": "github-actions",
+   "has_tests": true,
+   "min_endpoints": 10,
+   "unit_cmd_any": [
+    "pytest"
+   ]
+  }
+ },
+ {
+  "name": "cobra",
+  "repo": "https://github.com/spf13/cobra.git",
+  "expect": {
+   "ecosystems": [
+    "go"
+   ],
+   "ci": "github-actions",
+   "has_tests": true,
+   "unit_cmd_any": [
+    "go test",
+    "make test"
+   ]
+  }
+ },
+ {
+  "name": "express",
+  "repo": "https://github.com/expressjs/express.git",
+  "expect": {
+   "ecosystems": [
+    "node"
+   ],
+   "ci": "github-actions",
+   "has_tests": true,
+   "min_endpoints": 5,
+   "unit_cmd_any": [
+    "npm test"
+   ]
+  }
+ },
+ {
+  "name": "ripgrep",
+  "repo": "https://github.com/BurntSushi/ripgrep.git",
+  "expect": {
+   "ecosystems": [
+    "rust"
+   ],
+   "ci": "github-actions",
+   "has_tests": true,
+   "unit_cmd_any": [
+    "cargo test"
+   ]
+  }
+ }
+]

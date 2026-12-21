@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem (private)
+    url: https://github.com/Kishoraditya/aidlc/security/advisories/new
+    about: Agents approving, boundary escapes, ledger edits going unnoticed, secrets leaking. Please do not open a public issue.
+  - name: General feedback and questions
+    url: https://github.com/Kishoraditya/aidlc/discussions
+    about: How it went, ideas, questions. Paste `./aidlc feedback` output if you like.

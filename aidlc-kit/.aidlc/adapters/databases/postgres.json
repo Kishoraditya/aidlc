@@ -1,0 +1,24 @@
+{
+  "name": "postgres",
+  "_doc": "Database adapter: detection, health check and SAFE reset (local/test databases only).",
+  "detect_deps": [
+    "psycopg",
+    "psycopg2",
+    "psycopg2-binary",
+    "asyncpg",
+    "pg",
+    "postgres",
+    "sqlalchemy"
+  ],
+  "detect_images": [
+    "postgres",
+    "postgis"
+  ],
+  "health": "pg_isready -h ${PGHOST:-localhost} -p ${PGPORT:-5432}",
+  "reset": "dropdb --if-exists ${AIDLC_DB:-app_test} && createdb ${AIDLC_DB:-app_test}",
+  "url_env": [
+    "DATABASE_URL",
+    "POSTGRES_URL",
+    "PGHOST"
+  ]
+}
