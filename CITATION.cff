@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use aidlc in research or a write-up, please cite it as below."
+title: "aidlc: governance for AI coding agents"
+version: 4.1.0
+date-released: 2026-12-21
+license: MIT
+repository-code: "https://github.com/Kishoraditya/aidlc"
+authors:
+  - alias: Kishoraditya
