@@ -4,7 +4,7 @@ title: Turn automatic CI back on
 type: chore
 size: S
 risk: S
-status: open
+status: done
 labels: [maintainers]
 needs: maintainer access
 ---

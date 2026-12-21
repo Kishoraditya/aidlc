@@ -2,12 +2,9 @@
 # manifest, write SHA-256 checksums and a file list (a simple SBOM: the kit is stdlib-only, so it has no dependencies),
 # and attach them to a draft GitHub release for a human to review and publish. Nothing runs until a maintainer tags.
 name: release
-# Paused on 20 Dec 2026: runs only when started by hand (Actions tab > Run workflow). To turn the automatic runs
-# back on, restore the commented lines below (see docs/maintainers/ci.md).
-# Run it by hand on a tag: Actions > release > Run workflow, and pick the v* tag under "Use workflow from".
 on:
-  # push:
-  #   tags: ["v*"]
+  push:
+    tags: ["v*"]
   workflow_dispatch:
 permissions:
   contents: write

@@ -23,8 +23,8 @@ If something private does get pushed, rotate any secret first, then follow GitHu
 2. Security → private vulnerability reporting on (the code of conduct also uses it for reports).
 3. Features → Discussions on, with a "Feedback" category; Issues on.
 4. Labels: `good first issue`, `help wanted`, `test-report`, `bug`, `enhancement`, `docs`, `adapter`, `backlog`.
-5. Branch protection on `main`: pull request required, one review. Require the `ci` check only once the automatic
-   CI triggers are back on ([CI](ci.md)); while CI runs by hand, a required check blocks every merge.
+5. Branch protection on `main`: pull request required, one review; optionally require the `ci` and `codeql` checks
+   ([CI](ci.md)).
 6. Code-of-conduct contact in `CODE_OF_CONDUCT.md` (until then reports go through GitHub, as that file says).
-7. Run the full CI matrix by hand once (standard runners are free on public repositories).
+7. Check the full CI matrix is green on `main` (standard runners are free on public repositories).
 8. Tag the release ([releasing](releasing.md)).

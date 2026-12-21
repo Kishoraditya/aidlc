@@ -143,7 +143,7 @@ in [FEATURES.md](FEATURES.md).
 | macOS, Python 3.9 | full self-test passed on GitHub's runners (macOS 3.9 and 3.13, Linux 3.9), 20 Dec 2026 |
 | Windows | `./aidlc try` passed on GitHub's runners (3.9 and 3.13); the full self-test has **not completed** there yet |
 | `get.ps1` | written, **not run** |
-| Root workflows | `ci` ran on Linux, macOS and Windows; all three workflows now run only when started by hand ([CI](docs/maintainers/ci.md)) |
+| Root workflows | `ci` runs on every pull request (Linux) and every push to main (Linux, macOS, Windows); CodeQL on pull requests, main and weekly ([CI](docs/maintainers/ci.md)) |
 | Real projects | one pilot on an older version (3.4); v4 has not run on a real backlog yet |
 
 ## Documentation

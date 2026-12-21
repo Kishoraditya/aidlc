@@ -1,40 +1,36 @@
 # CI for this repository (maintainers)
 
-**Bottom line:** since 20 Dec 2026 the workflows in `.github/workflows/` run only when a maintainer starts
-them by hand. Nothing runs on a push, a pull request, a tag or a schedule, so nothing uses Actions minutes unasked.
-Start a run from the Actions tab, or turn the automatic triggers back on as below.
+**Bottom line:** the workflows in `.github/workflows/` run automatically again since 21 Dec 2026. This repository is
+public, so GitHub's standard runners cost nothing. Every workflow can also be started by hand.
 
-## Run a workflow by hand
+## What runs when
 
-Actions tab → pick the workflow → **Run workflow** → choose the branch (or tag) under "Use workflow from".
-
-| Workflow | What it does | Inputs |
+| Workflow | Runs on | What it does |
 |---|---|---|
-| `ci` | manifest check, `aidlc try`, full self-test | `matrix` off: Linux, Python 3.13 only. On: Linux, macOS and Windows × Python 3.9 and 3.13. `os`: limit the matrix, for example `["windows-latest"]` |
-| `agent-flags` | installs the agent CLIs and runs `./aidlc harness flags` | none |
-| `codeql` | CodeQL code scanning (Python and workflow files, security-extended queries); results under Security → Code scanning | none |
-| `release` | on a `v*` tag only: VERSION check, self-test, zip, checksums, file list, draft release | pick the tag; on a branch it stops at the VERSION check |
+| `ci` | every pull request (Linux, Python 3.13); every push to `main` (Linux, macOS, Windows × Python 3.9 and 3.13); by hand | manifest check, `aidlc try`, full self-test |
+| `codeql` | every pull request; every push to `main`; Mondays 04:23 UTC; by hand | CodeQL code scanning (Python and workflow files, security-extended queries); results under Security → Code scanning |
+| `agent-flags` | Mondays 06:17 UTC; by hand | installs the agent CLIs and runs `./aidlc harness flags` |
+| `release` | a pushed `v*` tag; by hand | VERSION check, self-test, zip, checksums, file list, draft release |
 
-From a terminal: `gh workflow run ci --ref <branch> -f matrix=true -f os='["windows-latest"]'`.
+The full matrix stays off pull requests to keep them quick. To run it on a branch: Actions tab → `ci` → **Run
+workflow** → tick `matrix`, or from a terminal:
 
-## Turn the automatic runs back on
+```bash
+gh workflow run ci --ref <branch> -f matrix=true                      # Linux, macOS and Windows
+gh workflow run ci --ref <branch> -f matrix=true -f os='["windows-latest"]'
+```
 
-Each file has its original triggers as comments under `on:`. Remove the `#` from those lines:
+## Pausing the automatic runs
 
-- `ci.yml`: `pull_request:` (Linux on every pull request) and `push: branches: [main]` (full matrix on main).
-- `agent-flags.yml`: the weekly `schedule:` (Mondays 06:17 UTC).
-- `release.yml`: `push: tags: ["v*"]` (a draft release for each pushed tag).
-- `codeql.yml`: `push` to main, `pull_request` and a weekly `schedule` (Mondays 04:23 UTC).
+To go back to runs by hand only, comment out the trigger lines under `on:` in each file and keep
+`workflow_dispatch:`. Do this on a private fork or copy: there, macOS minutes count 10× and Windows 2× against the
+free allowance, and a full matrix run is about 20 to 30 minutes of runner time before that multiplier.
 
-## Minutes
+GitHub may also start its own checks that are not files in this repository (for example "Code scanning AI findings"
+on pull requests). Those come from the Advanced Security settings, not from these workflows.
 
-While the repository is private, GitHub counts macOS minutes 10× and Windows 2× against the free allowance, and a
-full matrix run is about 20 to 30 minutes of runner time before that multiplier. Public repositories get standard
-runners free. If GitHub refuses to start jobs with "recent account payments have failed or your spending limit needs
-to be increased", the fix is in the account's Billing settings, not in the code.
+## Status of the last runs
 
-## Status of the last runs (20 Dec 2026, PR #4)
-
-- Linux (Python 3.13 and 3.9) and macOS (3.13 and 3.9): the full self-test passed.
-- Windows (3.9 and 3.13): `./aidlc try` passed. The full self-test has not completed there yet; the last fix (Git
-  Bash for the test helper) has not been run.
+- 20 Dec 2026 (private repository, PR #4): Linux (Python 3.13 and 3.9) and macOS (3.13 and 3.9) passed the full
+  self-test. Windows (3.9 and 3.13) passed `./aidlc try`; the full self-test had not completed there.
+- See the Actions tab for runs since the repository went public.

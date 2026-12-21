@@ -2,11 +2,9 @@
 # It installs the CLIs and reads their --help only: no model call, no API key, no cost beyond the runner minutes.
 # A failure means an agent renamed or removed a flag: update ADAPTERS in aidlc-kit/.aidlc/cli/harness.py.
 name: agent-flags
-# Paused on 20 Dec 2026: runs only when started by hand (Actions tab > Run workflow). To turn the automatic runs
-# back on, restore the commented lines below (see docs/maintainers/ci.md).
 on:
-  # schedule:
-  #   - cron: "17 6 * * 1"      # Mondays 06:17 UTC
+  schedule:
+    - cron: "17 6 * * 1"      # Mondays 06:17 UTC
   workflow_dispatch:
 permissions:
   contents: read
