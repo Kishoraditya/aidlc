@@ -1,0 +1,61 @@
+name: Planned task
+description: Propose a piece of work for the backlog (problem, scope and how we'll know it's done)
+labels: [task]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        When a maintainer labels this issue `accepted`, a bot pull request turns it into a task file in `backlog/`
+        with the next free `BL-0xx` id, and this issue becomes that task's issue on the project board. For a bug, use
+        the bug report form; for a rough idea, start a discussion.
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The problem this solves, and for whom.
+    validations: { required: true }
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What's in, and what's out.
+      value: |
+        - **In:**
+        - **Out:**
+    validations: { required: true }
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: One line each, in "When …, it shall …" form.
+    validations: { required: true }
+  - type: input
+    id: files
+    attributes:
+      label: Likely files
+  - type: textarea
+    id: done
+    attributes:
+      label: How to show it's done
+      description: The evidence a reviewer will look for (a test, a report, a recording).
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [feature, test, docs, chore]
+    validations: { required: true }
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options: ["S: under a day", "M: a few days", "L: a week or more"]
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk class (your guess; a maintainer confirms)
+      options: [XS, S, M, L, R, not sure]
+  - type: input
+    id: needs
+    attributes:
+      label: What someone needs to do it
+      description: Accounts, platforms or budget.

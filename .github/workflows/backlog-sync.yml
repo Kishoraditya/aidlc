@@ -1,0 +1,65 @@
+# Keeps one GitHub issue per backlog task (backlog/BL-*.md) and the labels in .github/labels.yml in step with the
+# repository, so planned work shows on the project board next to bug reports and pull requests.
+# The task file is the source of truth; scripts/sync_backlog.py says exactly what it changes (it never deletes).
+# Pull requests that touch these files get the tests and a dry run (a printed plan, no writes).
+# The other direction (board -> files) is .github/workflows/backlog-from-board.yml.
+# How the board picks the issues up: docs/maintainers/project-board.md.
+name: backlog-sync
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backlog/BL-*.md"
+      - ".github/labels.yml"
+      - "scripts/sync_backlog.py"
+      - ".github/workflows/backlog-sync.yml"
+  pull_request:
+    paths:
+      - "backlog/BL-*.md"
+      - ".github/labels.yml"
+      - "scripts/sync_backlog.py"
+      - "scripts/tests/**"
+      - ".github/workflows/backlog-sync.yml"
+      - ".github/workflows/backlog-from-board.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: backlog-sync-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Tests
+        run: python3 -m unittest discover -s scripts/tests -v
+      - name: Dry run (what a merge would change)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/sync_backlog.py labels --dry-run
+          python3 scripts/sync_backlog.py issues --dry-run
+          python3 scripts/sync_backlog.py files --dry-run
+  sync:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Sync labels
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_backlog.py labels
+      - name: Sync backlog issues
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_backlog.py issues

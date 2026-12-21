@@ -11,6 +11,8 @@ public, so GitHub's standard runners cost nothing. Every workflow can also be st
 | `codeql` | every pull request; every push to `main`; Mondays 04:23 UTC; by hand | CodeQL code scanning (Python and workflow files, security-extended queries); results under Security → Code scanning |
 | `agent-flags` | Mondays 06:17 UTC; by hand | installs the agent CLIs and runs `./aidlc harness flags` |
 | `wiki` | a push to `main` that changes docs or root Markdown; by hand | rebuilds the wiki from `docs/` and the root files (`scripts/build_wiki.py`) |
+| `backlog-sync` | a push to `main` that changes `backlog/BL-*.md`, `.github/labels.yml` or the script; pull requests touching them (tests and dry run only); by hand | one issue per backlog task, labels from `.github/labels.yml` ([project board](project-board.md)) |
+| `backlog-from-board` | a backlog issue assigned, unassigned, closed or reopened; a planned task labelled `accepted`; by hand | updates task files from the board in one bot pull request ([project board](project-board.md)) |
 | `release` | a pushed `v*` tag; by hand | VERSION check, self-test, zip, checksums, file list, draft release |
 
 The full matrix stays off pull requests to keep them quick. To run it on a branch: Actions tab → `ci` → **Run

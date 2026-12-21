@@ -1,0 +1,69 @@
+# Labels for this repository, kept in step by `python3 scripts/sync_backlog.py labels` (workflow: backlog-sync).
+# Add or change a label here, not on GitHub. Labels that are not listed are left alone; nothing is deleted.
+# Format: a list of items, each with name, color (6 hex digits, no #) and description.
+
+# What kind of item it is
+- name: bug
+  color: d73a4a
+  description: Something did not work as the docs say
+- name: enhancement
+  color: a2eeef
+  description: A feature or a change in behaviour
+- name: docs
+  color: 0075ca
+  description: Docs were unclear, wrong or missing
+- name: test-report
+  color: 1d76db
+  description: Results from a test scenario (pass or fail)
+- name: task
+  color: bfd4f2
+  description: A proposed piece of planned work, before it becomes a backlog file
+- name: accepted
+  color: 0e8a16
+  description: A maintainer accepted this planned task; a bot pull request adds it to backlog/
+- name: backlog
+  color: fbca04
+  description: A task from backlog/, kept in step with its file
+- name: maintainers
+  color: 5319e7
+  description: Needs maintainer access to do
+- name: adapter
+  color: c5def5
+  description: Agent CLI adapters
+- name: dependencies
+  color: 0366d6
+  description: Dependency updates (Dependabot)
+
+# Who can pick it up
+- name: good first issue
+  color: 7057ff
+  description: Good for newcomers
+- name: help wanted
+  color: 008672
+  description: Extra attention is needed
+
+# Backlog task size and risk (see backlog/README.md)
+- name: "size: S"
+  color: c2e0c6
+  description: Under a day
+- name: "size: M"
+  color: 7bc96f
+  description: A few days
+- name: "size: L"
+  color: 2f8a3c
+  description: A week or more; agree the design on the issue first
+- name: "risk: XS"
+  color: ededed
+  description: aidlc risk class XS
+- name: "risk: S"
+  color: d4c5f9
+  description: aidlc risk class S; fine for AI agents
+- name: "risk: M"
+  color: f9d0c4
+  description: aidlc risk class M; maintainer asks first
+- name: "risk: L"
+  color: e99695
+  description: aidlc risk class L; maintainer asks first
+- name: "risk: R"
+  color: b60205
+  description: aidlc risk class R (restricted); maintainers only

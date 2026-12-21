@@ -1,0 +1,57 @@
+# The other half of the backlog sync: changes made on the board or on issues flow back into the task files.
+# - Assigning someone to a backlog issue sets `status: claimed`; removing everyone sets `status: open`.
+# - Closing it as completed sets `status: done`; reopening a done task sets `status: open`.
+# - Labelling a "Planned task" issue `accepted` writes a new task file (next free BL id, same format).
+# - The task table in backlog/README.md is rebuilt from the files.
+# Nothing lands on main by itself: the changes go to one pull request (branch bot/backlog-from-board) for a person to
+# review and merge. That pull request needs the repository setting "Allow GitHub Actions to create and approve pull
+# requests" (Settings → Actions → General). Without it the branch is still pushed and the run prints a link to open it.
+# Untrusted issue text only ever reaches files through scripts/sync_backlog.py, never a shell command.
+name: backlog-from-board
+on:
+  issues:
+    types: [assigned, unassigned, closed, reopened, labeled]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: backlog-from-board
+  cancel-in-progress: false
+jobs:
+  files:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.issue.labels.*.name, 'backlog') ||
+      (github.event.action == 'labeled' && github.event.label.name == 'accepted')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - name: Work out file changes from the issues
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_backlog.py files
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: bot/backlog-from-board
+        run: |
+          if git diff --quiet; then echo "task files already match the board"; exit 0; fi
+          git switch -c "$BRANCH"
+          git add backlog
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "backlog: update task files from the project board"
+          git push --force origin "$BRANCH"
+          open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=${GITHUB_REPOSITORY_OWNER}:${BRANCH}&state=open" --jq 'length')
+          if [ "$open" != "0" ]; then echo "updated the open pull request"; exit 0; fi
+          body="Task file changes from the project board: status from assignees and closed issues, accepted planned tasks as new files, and the task table. Made by the backlog-from-board workflow; review and merge. Merging runs backlog-sync, which updates the issues."
+          if ! gh api -X POST "repos/$GITHUB_REPOSITORY/pulls" -f title="backlog: update task files from the board" \
+               -f head="$BRANCH" -f base=main -f body="$body" --jq .html_url; then
+            echo "::warning::Could not open the pull request (turn on Settings → Actions → General → Allow GitHub Actions to create and approve pull requests). Open it by hand: https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH"
+          fi
