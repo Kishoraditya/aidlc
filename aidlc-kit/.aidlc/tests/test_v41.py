@@ -49,6 +49,7 @@ class TestFirstRun(unittest.TestCase):
         out = json.loads(r.stdout[r.stdout.index("{"):])
         self.assertTrue(out["ok"], json.dumps(out["steps"], indent=1))
         self.assertEqual(len(out["steps"]), 7)
+        self.assertIn("move the edit to its own task", out["steps"][3]["detail"])    # the veto's advice is not cut off
         dr = json.loads(py(target, "import outcomes, json; print(json.dumps(outcomes.drift()))").stdout.strip().splitlines()[-1])
         self.assertEqual(dr["scope veto (changed outside touches)"], 1)
         self.assertGreaterEqual(dr["pipeline halts"], 1)

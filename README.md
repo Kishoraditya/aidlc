@@ -8,8 +8,8 @@ who review them. It drives the agent you already use (Claude Code, Codex, Gemini
 others, or any MCP client) through one lifecycle: plan → Gate 1 → build inside a boundary → verify → evaluate → one
 human review → merge. Stdlib-only Python, offline, nothing to `pip install`, MIT-licensed.
 
-> **Status: v4.1.0 pre-release, looking for testers.** 214 self-tests pass on Linux (Python 3.13). Not yet
-> verified: live model-provider calls, live builds through agent adapters, Windows and macOS runs. See
+> **Status: v4.1.0, looking for testers.** All 214 self-tests pass on Linux, macOS and Windows (Python 3.9 and
+> 3.13). Not yet verified: live model-provider calls and live builds through agent adapters. See
 > [what is tested](#what-is-tested-and-what-is-not) and [help us test](docs/contributing/testing-tasks.md).
 
 aidlc is independent and not affiliated with AWS. It started from the
@@ -17,10 +17,13 @@ aidlc is independent and not affiliated with AWS. It started from the
 
 ## See it work in about a minute
 
+![aidlc try: Gate 1 refuses a template plan, the evaluator vetoes an out-of-scope edit, an agent is refused at approval and a human approves](docs/assets/demo/aidlc-try.svg)
+
 ```bash
 git clone https://github.com/Kishoraditya/aidlc
 cd aidlc/aidlc-kit
 ./aidlc try          # one governed change on a bundled sample repo: no model, no API key, no network
+./aidlc try --pause  # the same, waiting for Enter after each step (for a demo or a screen recording)
 ```
 
 `aidlc try` installs the kit into a throwaway sample repository and runs one change end to end: Gate 1 refuses a
@@ -70,14 +73,16 @@ Full guide: [docs/getting-started.md](docs/getting-started.md).
 ## One governed change, in five commands
 
 ```bash
-./aidlc plan "Add CSV export to the reports page"      # draft task contracts (or: ./aidlc fast plan with a planner model)
+./aidlc plan "Add CSV export to the reports page"      # a planning brief your agent turns into task contracts
 ./aidlc plan lint                                      # Gate 1 refuses templates; fix until it passes
 ./aidlc approve plan all --by human:you                # Gate 1 (humans only)
 ./aidlc build-and-test next                            # your agent builds inside the task boundary; run again when done
 ./aidlc approve TASK-0001 --by human:you               # Gate 2, after verification and evaluation pass
 ```
 
-With MCP, your agent does the middle steps itself: `./aidlc mcp config claude` prints the snippet.
+No agent yet? Write the task yourself with `./aidlc task new --title "…" --touches "path,…"`, as in the
+[tutorial](docs/tutorials/first-governed-change.md). With MCP, your agent does the middle steps itself:
+`./aidlc mcp config claude` prints the snippet.
 For a backlog of small tasks: `./aidlc fast on --by human:you`, then `./aidlc fast plan "…"` and `./aidlc fast go`.
 
 ## Use aidlc as an MCP server
@@ -133,9 +138,9 @@ in [FEATURES.md](FEATURES.md).
 
 ## What is tested and what is not
 
-| | State on 19 Dec 2026 |
+| | State on 22 Dec 2026 |
 |---|---|
-| Self-tests | 214 pass on Linux, Python 3.13 (1 skipped outside this repository) (`./aidlc self-test`, about 10 minutes) |
+| Self-tests | 214 pass on Linux, macOS and Windows, Python 3.9 and 3.13 (1 skipped outside this repository) (`./aidlc self-test`, about 10 minutes) |
 | Guided first run | `./aidlc try` passes all 7 steps, in this repository and in an installed copy |
 | Agent adapter flags | checked against `--help` of Claude Code 2.1.353, Codex CLI 0.179.0, Gemini CLI 0.74.1, OpenCode 1.19.6, Amp and mini-SWE-agent 3.1.0 (no model call) |
 | Live builds through adapters | **not run**: needs your account and key |

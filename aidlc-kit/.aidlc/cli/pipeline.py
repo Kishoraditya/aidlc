@@ -35,6 +35,12 @@ STEPS = ["read_state", "readiness", "policies", "select_task", "dependencies", "
          "execute", "verify", "approval", "integration", "evidence", "handoff", "next"]
 
 
+def _clip(text: str, n: int) -> str:
+    """Shorten text to n characters at a word boundary, marking the cut with an ellipsis."""
+    text = " ".join(str(text).split())
+    return text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + " …"
+
+
 def me() -> str:
     """Identity of the executor (agent id or human)."""
     return os.environ.get("AIDLC_AGENT") or human_identity()
@@ -453,7 +459,7 @@ def _evaluate_first(tid: str, ctx: dict) -> dict | None:
         transition(tid, "executing", me(), "independent evaluation blocked it: " + "; ".join(
             f["detail"][:80] for f in rec["deterministic"] + rec["model"].get("findings", []) if f["severity"] == "blocker")[:400])
         raise Halt("evaluation blocked the task (see evaluation.json / review.md): " + "; ".join(
-            f"{f['rule']}: {f['detail'][:90]}" for f in rec["deterministic"] + rec["model"].get("findings", []) if f["severity"] == "blocker")[:600])
+            f"{f['rule']}: {_clip(f['detail'], 200)}" for f in rec["deterministic"] + rec["model"].get("findings", []) if f["severity"] == "blocker")[:600])
     return rec
 
 
