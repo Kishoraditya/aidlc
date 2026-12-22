@@ -151,7 +151,9 @@ def run_task(tid: str | None, rounds: int, agent: str = "") -> int:
             say(f"✅ {tid}: verified and evaluated in {rnd + 1} round(s): waits for one human review")
             return 0
         if st in {"blocked", "failed", "dropped"} or rnd == rounds:
-            say(f"⛔ {tid}: {st} after {rnd + 1} round(s). Findings: {task_dir(tid) / 'feedback.md'}")
+            fbf = task_dir(tid) / "feedback.md"
+            say(f"⛔ {tid}: {st} after {rnd + 1} round(s). "
+                + (f"Findings: {fbf}" if fbf.exists() else f"See its log: {task_dir(tid) / 'log.md'}"))
             return 2
         fb = _feedback(tid)
         if not fb:

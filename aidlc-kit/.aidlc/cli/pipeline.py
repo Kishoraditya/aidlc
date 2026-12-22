@@ -35,6 +35,12 @@ STEPS = ["read_state", "readiness", "policies", "select_task", "dependencies", "
          "execute", "verify", "approval", "integration", "evidence", "handoff", "next"]
 
 
+def _clip(text: str, n: int) -> str:
+    """Shorten text to n characters at a word boundary, marking the cut with an ellipsis."""
+    text = " ".join(str(text).split())
+    return text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + " …"
+
+
 def me() -> str:
     """Identity of the executor (agent id or human)."""
     return os.environ.get("AIDLC_AGENT") or human_identity()
@@ -410,7 +416,9 @@ def s_execute(ctx):
     exm.save_partial(tid, f"retries exhausted ({ctx.get('last_failure_class')})", Path(ctx["workdir"]) if ctx.get("workdir") else None)
     event("escalation", "fail", tid, "retries_exhausted", attempts=attempts, failure_class=ctx.get("last_failure_class"))
     transition(tid, "failed", ctx["agent"], f"agent failed after {attempts} attempts ({ctx.get('last_failure_class')})")
-    raise Halt(f"agent failed {attempts}× ({ctx.get('last_failure_class')}); see events/log")
+    tail = [ln.strip() for ln in str(ctx.get("last_failure_tail", "")).splitlines() if ln.strip()][-3:]
+    raise Halt(f"agent failed {attempts}× ({ctx.get('last_failure_class')}); see events/log"
+               + (f". Its last output: {_clip(' | '.join(tail), 300)}" if tail else ""))
 
 
 def s_verify(ctx):
@@ -453,7 +461,7 @@ def _evaluate_first(tid: str, ctx: dict) -> dict | None:
         transition(tid, "executing", me(), "independent evaluation blocked it: " + "; ".join(
             f["detail"][:80] for f in rec["deterministic"] + rec["model"].get("findings", []) if f["severity"] == "blocker")[:400])
         raise Halt("evaluation blocked the task (see evaluation.json / review.md): " + "; ".join(
-            f"{f['rule']}: {f['detail'][:90]}" for f in rec["deterministic"] + rec["model"].get("findings", []) if f["severity"] == "blocker")[:600])
+            f"{f['rule']}: {_clip(f['detail'], 200)}" for f in rec["deterministic"] + rec["model"].get("findings", []) if f["severity"] == "blocker")[:600])
     return rec
 
 

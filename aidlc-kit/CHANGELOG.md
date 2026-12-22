@@ -5,6 +5,16 @@ Versioning: [SemVer](https://semver.org/). Each entry references its `TASK-####`
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-23
+First public release.
+
+### Fixed (found while recording the demo)
+- A scope veto's advice in the pipeline output is no longer cut mid-sentence ("…or move the edit to its");
+  long findings are shortened at a word, with an ellipsis.
+- A headless build whose agent fails before doing anything (for example a CLI that is not signed in) shows the
+  agent's last output in the halt message and the task log, not only "agent failed 3× (unknown)"; the harness points
+  to the task log instead of a `feedback.md` it never wrote.
+
 ### Fixed (Windows, found by the first full Windows CI run: 16 of 214 self-tests failed)
 - Paths printed and recorded by the CLI are POSIX on every OS (research records, fixture registry, capability checks,
   sandbox tamper detection), so records match across machines and harness tampering is detected on Windows.
@@ -15,7 +25,7 @@ Versioning: [SemVer](https://semver.org/). Each entry references its `TASK-####`
 - `doctor`/support scrubbing covers macOS `/private` paths written with either slash.
 - Self-tests: Windows-runnable fake CLIs, directory symlinks, and the exec bit checked in git's index on Windows.
 
-## [4.1.0] - pre-release (merged for testing, not tagged)
+### 4.1.0 pre-release notes
 First users. Everything a newcomer meets in the first ten minutes, plus the gaps the 100-tool comparison found.
 Feature tracker section 53. Licence: MIT (`.aidlc/LICENSE`).
 
