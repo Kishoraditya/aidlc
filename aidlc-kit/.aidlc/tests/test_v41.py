@@ -14,6 +14,8 @@
   B16  an installed Docker is not picked for agent runs unless an image is set, and containers cannot read the key
   B17  portability found by the OS × Python matrix: cp1252 consoles, macOS /private paths, a private HOME on every
        backend, "Z" timestamps on Python 3.9/3.10, and restoring a snapshot without tarfile's data filter
+  B18  a headless build that fails before writing anything (an agent CLI that is not signed in) shows the agent's own
+       last words, and the harness does not point to a findings file it never wrote
 """
 from __future__ import annotations
 
@@ -166,6 +168,27 @@ class TestBisect(unittest.TestCase):
         out = json.loads(r.stdout.strip().splitlines()[-1])
         self.assertEqual(out["culprits"], [], r.stdout + r.stderr)
         self.assertEqual(out["interactions"], [["TASK-0001", "TASK-0002"]])
+
+
+class TestAgentFailure(unittest.TestCase):
+    def test_b18_failed_agent_shows_its_output(self):
+        d = make_repo()
+        tid = good_task(d, "Add subtract", "src/calc/ops.py,tests/test_ops.py")
+        (d / "fake_agent.py").write_text("import sys\nsys.stderr.write('Authentication error: not signed in, run login first\\n')\nsys.exit(1)\n")
+        loc = d / ".aidlc.local/config.json"
+        cfg = json.loads(loc.read_text()) if loc.exists() else {}
+        cfg.update({"agents": {"fake": {"command": "python3 fake_agent.py", "roles": ["builder"], "timeout_s": 60,
+                                        "registry_id": "claude"}}, "default_agent": "fake"})
+        loc.parent.mkdir(exist_ok=True)
+        loc.write_text(json.dumps(cfg))
+        sh("git add -A && git commit -qm 'plan' && ./aidlc approve plan all --by human:lead", d)
+        sh("git add -A && git commit -qm 'gate 1'", d, check=False)
+        r = sh(f"./aidlc harness run --task {tid}", d, check=False)
+        self.assertNotEqual(r.returncode, 0)
+        out = r.stdout + r.stderr
+        self.assertIn("not signed in", out)                                  # the agent's own words reach the human
+        self.assertNotIn("feedback.md", out)                                 # no pointer to a file that was never written
+        self.assertIn("not signed in", (d / f".aidlc/state/tasks/{tid}/log.md").read_text())
 
 
 class TestSupport(unittest.TestCase):

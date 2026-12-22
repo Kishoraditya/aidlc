@@ -416,7 +416,9 @@ def s_execute(ctx):
     exm.save_partial(tid, f"retries exhausted ({ctx.get('last_failure_class')})", Path(ctx["workdir"]) if ctx.get("workdir") else None)
     event("escalation", "fail", tid, "retries_exhausted", attempts=attempts, failure_class=ctx.get("last_failure_class"))
     transition(tid, "failed", ctx["agent"], f"agent failed after {attempts} attempts ({ctx.get('last_failure_class')})")
-    raise Halt(f"agent failed {attempts}× ({ctx.get('last_failure_class')}); see events/log")
+    tail = [ln.strip() for ln in str(ctx.get("last_failure_tail", "")).splitlines() if ln.strip()][-3:]
+    raise Halt(f"agent failed {attempts}× ({ctx.get('last_failure_class')}); see events/log"
+               + (f". Its last output: {_clip(' | '.join(tail), 300)}" if tail else ""))
 
 
 def s_verify(ctx):

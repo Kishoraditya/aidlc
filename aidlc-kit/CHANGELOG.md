@@ -11,6 +11,9 @@ First public release.
 ### Fixed (found while recording the demo)
 - A scope veto's advice in the pipeline output is no longer cut mid-sentence ("…or move the edit to its");
   long findings are shortened at a word, with an ellipsis.
+- A headless build whose agent fails before doing anything (for example a CLI that is not signed in) shows the
+  agent's last output in the halt message and the task log, not only "agent failed 3× (unknown)"; the harness points
+  to the task log instead of a `feedback.md` it never wrote.
 
 ### Fixed (Windows, found by the first full Windows CI run: 16 of 214 self-tests failed)
 - Paths printed and recorded by the CLI are POSIX on every OS (research records, fixture registry, capability checks,
