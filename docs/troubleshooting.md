@@ -18,7 +18,7 @@ text, or a path is outside the task's boundary. The message says which. If it do
 
 | Message (start of it) | What it means | What to do |
 |---|---|---|
-| `approvals/overrides are human-only (AIDLC_AGENT is set …)` | your shell has `AIDLC_AGENT` set, so aidlc treats you as an agent | open a fresh shell, or `unset AIDLC_AGENT AIDLC_TASK AIDLC_ROLE`, then approve |
+| `approvals/overrides are human-only (… is set: this looks like an agent session)` | your shell has `AIDLC_AGENT` or an agent harness's marker (such as `CLAUDECODE`) set, for example because you ran the command from inside the agent | run it in your own terminal, outside the agent (or `unset AIDLC_AGENT AIDLC_TASK AIDLC_ROLE` in a shell you opened yourself) |
 | `cannot approve: verification is not fresh (files changed since verification …)` | the approval would not match the code you would approve | `./aidlc verify TASK` (or `build-and-test next`) then approve |
 | `Goal is empty or still the template`, `Scope 'In:' is empty …` | Gate 1 found template text | write the section; `./aidlc plan lint TASK` shows every gap at once |
 | `… a failure path …` / `whole-suite verify` | criteria need one failure-path criterion, and from M a targeted test per criterion | add an `IF … THEN … SHALL` criterion; point `verify` at one test |

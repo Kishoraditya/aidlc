@@ -1,7 +1,7 @@
 # aidlc
 
-**Governance for AI coding agents: plans that can't be empty, work checked before you review it, approvals only a
-human can give.**
+**Governance for AI coding agents: plans that can't be empty, work checked before you review it, and approvals that
+stay with you.**
 
 aidlc is a copy-in kit that turns any git repository into a governed workspace for AI coding agents and the humans
 who review them. It drives the agent you already use (Claude Code, Codex, Gemini CLI, OpenCode, Cursor, Aider and
@@ -49,10 +49,36 @@ want planning documents (Spec Kit, OpenSpec or Kiro; aidlc can import them later
 | "Done" is claimed, not shown | approval needs fresh verification of every criterion, bound to the diff | `./aidlc approve TASK` |
 | Agents edit and read outside the task | per-task write and read boundaries, enforced on tool and shell reads | `./aidlc card TASK` |
 | Tests get weakened, or the builder writes code to pass visible tests | test-integrity checks plus hold-out tests the builder cannot read | `./aidlc holdout add` |
-| An agent approves its own work | approvals are human-only and recorded in a hash-chained ledger | `./aidlc audit` |
+| An agent approves its own work | approvals are refused in agent sessions and recorded in a hash-chained ledger; teams can take Gate 2 from GitHub reviews only | `./aidlc audit` |
 | One review per tiny task | risk-scaled batches: one review per wave of small tasks; bisect a failing batch | `./aidlc fast on` |
 | Every agent tool has its own rules | one policy over 10 agent CLIs and an MCP server (no approve tool) | `./aidlc mcp serve` |
 | Nobody knows whether it made you faster | lead time, review wait, fix rounds, cost and a drift report | `./aidlc outcomes` |
+
+## Questions people ask
+
+**What is aidlc?** An open-source (MIT) governance kit for AI coding agents. You copy it into a git repository and it
+runs every agent change through a checked plan (Gate 1), a task boundary, verification, an automatic evaluator and
+one human review (Gate 2), with a hash-chained record of who approved what.
+
+**Is it free?** Yes. It is MIT-licensed, runs offline and has no account, service or paid tier.
+
+**Which agents does it work with?** Claude Code, Codex, Gemini CLI, OpenCode, Cursor, Aider and others through
+adapters, and any MCP client through `./aidlc mcp serve`.
+
+**Can an agent approve its own work?** Not from its own session. `aidlc approve` is refused when `AIDLC_AGENT` or the
+agent harness's own marker (Claude Code, Gemini CLI, Codex and others) is set, the guard hook blocks the command and
+its disguised forms, and the MCP server has no approve tool. A local tool cannot fully tell a person from a program
+running as the same user, so for a guarantee set `approval.source` to `pr`: Gate 2 then comes only from a
+CODEOWNER's review on GitHub, and GitHub does not let an author approve their own pull request. See
+[SECURITY.md](SECURITY.md#limits-of-local-approvals).
+
+**How is it different from Spec Kit, Kiro or a review bot?** Those help you write specs or review diffs. aidlc
+governs the whole change: it refuses empty plans, keeps the agent inside the task, checks the work before you read it
+and binds your approval to that exact diff. It can import Spec Kit, OpenSpec and Kiro plans. See
+[COMPARISON.md](COMPARISON.md).
+
+**Do I need an API key to try it?** No. `./aidlc try` runs a full governed change on a sample repo with no model and
+no network.
 
 ## Install into your repository
 

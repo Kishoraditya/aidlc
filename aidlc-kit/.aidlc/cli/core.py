@@ -79,7 +79,9 @@ DEFAULT_CONFIG: dict = {
         {"pattern": "**/security/**", "class": "R"}, {"pattern": ".github/workflows/**", "class": "R"},
         {"pattern": "**/api/**", "class": "M"}, {"pattern": "**/*.sql", "class": "M"},
     ],
-    "approval": {"auto_approve_classes": [], "independent_review_classes": ["L", "R"]},
+    # source: local (`aidlc approve` in your own terminal) | pr (Gate 2 only from a CODEOWNER's GitHub review: --from-pr)
+    "approval": {"auto_approve_classes": [], "independent_review_classes": ["L", "R"], "source": "local",
+                 "agent_env_markers": []},
     "contracts_globs": ["**/openapi*.y*ml", "**/openapi*.json", "**/*.schema.json", "**/schemas/**", "**/*.proto",
                        "**/migrations/**", "**/contracts/**"],
     "fitness": {"no_cycles": True, "max_fan_out": 25, "max_file_lines": 800, "forbidden": []},
@@ -238,9 +240,29 @@ def apply_session_defaults() -> None:
             os.environ[env] = str(val)
 
 
+# Environment variables that agent harnesses set in the shells they run commands in. Agents are asked to set
+# AIDLC_AGENT, but an agent that does not (or a shell it opens) still carries its harness's own marker, so human-only
+# steps (approvals, overrides, grants) are refused there too. Teams add their own with approval.agent_env_markers.
+AGENT_ENV_MARKERS = ("AIDLC_AGENT", "CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", "AI_AGENT", "GEMINI_CLI",
+                     "CODEX_SANDBOX", "CODEX_SANDBOX_NETWORK_DISABLED", "CURSOR_AGENT")
+
+
+def agent_marker() -> str:
+    """Name of the first agent-harness variable set in this environment ('' in a plain human shell)."""
+    extra = []
+    try:
+        extra = list((load_config().get("approval") or {}).get("agent_env_markers") or [])
+    except Exception:          # a broken config must not turn the check off
+        pass
+    for k in (*AGENT_ENV_MARKERS, *extra):
+        if os.environ.get(str(k)):
+            return str(k)
+    return ""
+
+
 def is_agent_session() -> bool:
-    """True when running inside an agent session (agents are required to set AIDLC_AGENT)."""
-    return bool(os.environ.get("AIDLC_AGENT"))
+    """True when running inside an agent session: AIDLC_AGENT is set, or a known agent harness's own marker is."""
+    return bool(agent_marker())
 
 
 # --------------------------------------------------------------------------------------------------

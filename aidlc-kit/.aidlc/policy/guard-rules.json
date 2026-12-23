@@ -57,7 +57,10 @@
     "(\\$\\(|`)[^)`]*\\b(base64\\s+(-d|-D|--decode)|xxd\\s+-r|openssl\\s+(enc|base64)\\s+-d)",
     "\\beval\\s+[\\\"']?\\$",
     "\\b(ba|z|da)?sh\\s+-c\\s+[\\\"']?\\$\\{?\\w",
-    "python[0-9.]*\\s+-c\\s+.*(exec|eval)\\(.*(b64decode|decode\\(|fromhex|codecs)"
+    "python[0-9.]*\\s+-c\\s+.*(exec|eval)\\(.*(b64decode|decode\\(|fromhex|codecs)",
+    "\\b(unset|env\\s+(-u|--unset)=?)\\s*(AIDLC_AGENT|CLAUDECODE|CLAUDE_CODE_ENTRYPOINT|AI_AGENT|GEMINI_CLI|CODEX_SANDBOX\\w*|CURSOR_AGENT)\\b",
+    "\\benv\\s+(-i|--ignore-environment|-)\\s",
+    "\\b(AIDLC_AGENT|CLAUDECODE|CLAUDE_CODE_ENTRYPOINT|AI_AGENT|GEMINI_CLI|CODEX_SANDBOX\\w*|CURSOR_AGENT)=(\\s|$)"
   ],
   "mutating_tools": [
     "Bash",

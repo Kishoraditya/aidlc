@@ -10,7 +10,7 @@
 | 2 | An evaluator runs before any human reads the change | `./aidlc evaluate TASK` | scope creep, stale evidence and weakened tests never reach your review |
 | 3 | Hold-out acceptance tests the builder cannot read | `./aidlc holdout add` | stops "pass the tests" without "meet the need" |
 | 4 | Per-task read and write boundaries, enforced on tool and shell reads | `./aidlc retrieval boundary TASK` | agents stay inside the task |
-| 5 | Human-only approvals bound to the diff, criteria, fresh verification and policy | `./aidlc approve TASK --by human:you` | an agent can never approve, and an approval goes stale when the code changes |
+| 5 | Human-only approvals bound to the diff, criteria, fresh verification and policy | `./aidlc approve TASK --by human:you` | refused in agent sessions (AIDLC_AGENT or the harness's own marker), GitHub-review-only with `approval.source: pr`, and an approval goes stale when the code changes |
 | 6 | Hash-chained ledger of every decision | `./aidlc audit` | tamper-evident record for reviews and audits |
 | 7 | Risk-scaled batching: one review per wave of small tasks | `./aidlc fast on`, `fast go` | fewer reviews without dropping a control |
 | 8 | Bisect a failing batch to the task that broke it | `./aidlc fast bisect` | drop one task instead of the batch |

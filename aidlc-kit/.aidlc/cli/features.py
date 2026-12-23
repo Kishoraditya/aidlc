@@ -13,6 +13,7 @@ the tests, so adding a feature without a test shows up as "Built (untested)" ins
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import unittest
@@ -302,6 +303,9 @@ ROW = re.compile(r"^\| (\d+\.\d+) \| (.+?) \| (.+?) \| (.+?) \|(?: .*\|)?$")
 def run_selftests() -> int:
     """Run the self-tests and record per-test results."""
     sys.path.insert(0, str(AIDLC / "tests"))
+    from core import AGENT_ENV_MARKERS
+    for k in AGENT_ENV_MARKERS:          # the suite models a plain human shell; tests that play an agent set these
+        os.environ.pop(k, None)
     suite = unittest.defaultTestLoader.discover(str(AIDLC / "tests"))
     res = {}
 
@@ -328,7 +332,6 @@ def run_selftests() -> int:
     hist[".".join(sys.version.split()[0].split(".")[:2])] = {"ts": now(), "ok": not (r.failures or r.errors),
                                                              "passed": sum(v == "pass" for v in res.values()), "total": len(res)}
     write_json(STATE / "selftest-pythons.json", hist)
-    import os
     if os.environ.get("GITHUB_ACTIONS") == "true" or os.environ.get("CI") == "true":
         write_json(STATE / "ci-evidence.json", {"ts": now(), "ok": not (r.failures or r.errors), "results": res,
                                                 "runner": os.environ.get("RUNNER_OS", ""), "python": sys.version.split()[0]})
