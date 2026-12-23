@@ -1,0 +1,33 @@
+# aidlc
+
+> aidlc is an open-source (MIT) governance kit for AI coding agents. Copied into a git repository, it runs each agent
+> change through a checked plan (Gate 1), a per-task read and write boundary, verification, an automatic evaluator and
+> one human review (Gate 2), and records who approved what in a hash-chained ledger. Stdlib-only Python, offline, free.
+> It works with Claude Code, Codex, Gemini CLI, OpenCode, Cursor, Aider and any MCP client.
+
+Key facts:
+- Approvals are refused inside agent sessions; with `approval.source: pr`, Gate 2 comes only from a CODEOWNER's GitHub review.
+- The MCP server (`./aidlc mcp serve`) has 17 tools and no approve tool.
+- `./aidlc try` runs a full governed change on a sample repo with no model, API key or network.
+- Risk classes XS to R scale plan depth and review; small tasks batch into one review (`./aidlc fast on`).
+
+## Docs
+
+- [README](https://github.com/Kishoraditya/aidlc/blob/main/README.md): what it is, install, five-command walkthrough, MCP setup, FAQ
+- [Getting started](https://github.com/Kishoraditya/aidlc/blob/main/docs/getting-started.md): install into your repository and run your first task
+- [First governed change](https://github.com/Kishoraditya/aidlc/blob/main/docs/tutorials/first-governed-change.md): step-by-step tutorial
+- [Concepts](https://github.com/Kishoraditya/aidlc/blob/main/docs/concepts.md): gates, task contracts, boundaries, evaluator, ledger
+- [Philosophy](https://github.com/Kishoraditya/aidlc/blob/main/docs/philosophy.md): why each control exists and what it trades away
+- [Architecture](https://github.com/Kishoraditya/aidlc/blob/main/docs/architecture.md): modules and data flow
+- [Agents, MCP and providers](https://github.com/Kishoraditya/aidlc/blob/main/docs/guides/agents-mcp-providers.md): connect Claude Code, Codex, Gemini CLI and MCP clients
+- [Fast lane](https://github.com/Kishoraditya/aidlc/blob/main/docs/guides/fast-lane.md): risk-scaled batching for small tasks
+- [Evaluation and hold-out tests](https://github.com/Kishoraditya/aidlc/blob/main/docs/guides/evaluation-and-holdout.md): checks before a human reviews
+- [Security and limits of local approvals](https://github.com/Kishoraditya/aidlc/blob/main/SECURITY.md)
+- [Troubleshooting](https://github.com/Kishoraditya/aidlc/blob/main/docs/troubleshooting.md)
+- [FAQ](https://github.com/Kishoraditya/aidlc/blob/main/docs/faq.md)
+
+## Optional
+
+- [Features](https://github.com/Kishoraditya/aidlc/blob/main/FEATURES.md): every feature with its test status
+- [Comparison](https://github.com/Kishoraditya/aidlc/blob/main/COMPARISON.md): aidlc beside 60+ agentic SDLC tools and methods
+- [Roadmap](https://github.com/Kishoraditya/aidlc/blob/main/ROADMAP.md)

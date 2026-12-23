@@ -16,6 +16,10 @@
        backend, "Z" timestamps on Python 3.9/3.10, and restoring a snapshot without tarfile's data filter
   B18  a headless build that fails before writing anything (an agent CLI that is not signed in) shows the agent's own
        last words, and the harness does not point to a findings file it never wrote
+  B19  an agent cannot approve its own work from its harness's shell even when it leaves AIDLC_AGENT unset (the
+       harness's own marker counts), and quoting or unsetting does not get the command past the guard
+  B20  approval.source = pr: Gate 2 only from a CODEOWNER's GitHub review, never from a terminal
+  B21  agents cannot edit the config that sets auto-approval (.aidlc/config.json, .aidlc.local/config.json)
 """
 from __future__ import annotations
 
@@ -189,6 +193,43 @@ class TestAgentFailure(unittest.TestCase):
         self.assertIn("not signed in", out)                                  # the agent's own words reach the human
         self.assertNotIn("feedback.md", out)                                 # no pointer to a file that was never written
         self.assertIn("not signed in", (d / f".aidlc/state/tasks/{tid}/log.md").read_text())
+
+
+class TestApprovalStaysWithYou(unittest.TestCase):
+    def test_b19_harness_shell_cannot_approve(self):
+        d = make_repo()
+        good_task(d, "Add subtract", "src/calc/ops.py,tests/test_ops.py")
+        sh("git add -A && git commit -qm plan", d)
+        for marker in ("CLAUDECODE", "GEMINI_CLI", "CODEX_SANDBOX"):
+            r = sh("./aidlc approve plan all --by human:lead --yes", d, env={marker: "1"}, check=False)
+            self.assertNotEqual(r.returncode, 0, marker)
+            self.assertIn("human-only", r.stdout + r.stderr)
+            self.assertIn(marker, r.stdout + r.stderr)
+        for cmd in ('./aidlc "approve" plan all --by human:lead --yes', "./aidlc ap\\prove plan all",
+                    "env -u CLAUDECODE ./aidlc status", "CLAUDECODE= ./aidlc status", "env -i bash -c true"):
+            g = subprocess.run([sys.executable, ".aidlc/policy/guard.py", "cmd", cmd], cwd=d, capture_output=True, text=True)
+            self.assertEqual(g.returncode, 2, cmd)
+        ok = subprocess.run([sys.executable, ".aidlc/policy/guard.py", "cmd", "./aidlc status"], cwd=d, capture_output=True, text=True)
+        self.assertEqual(ok.returncode, 0)
+        self.assertEqual(sh("./aidlc approve plan all --by human:lead --yes", d).returncode, 0)   # a plain human shell still can
+
+    def test_b20_pr_only_approvals(self):
+        d = make_repo()
+        cfg = json.loads((d / ".aidlc/config.json").read_text())
+        cfg.setdefault("approval", {})["source"] = "pr"
+        (d / ".aidlc/config.json").write_text(json.dumps(cfg))
+        r = sh("./aidlc approve TASK-0001 --by human:lead --yes", d, check=False)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("--from-pr", r.stdout + r.stderr)
+
+    def test_b21_agents_cannot_edit_auto_approval_config(self):
+        d = make_repo()
+        env = {k: v for k, v in os.environ.items() if not k.startswith("AIDLC_")} | {"CLAUDECODE": "1"}
+        for path in (".aidlc/config.json", ".aidlc.local/config.json"):
+            g = subprocess.run([sys.executable, ".aidlc/policy/guard.py"], cwd=d, env=env, capture_output=True, text=True,
+                               input=json.dumps({"tool_name": "Write", "tool_input": {"file_path": str(d / path), "content": "{}"}}))
+            self.assertEqual(g.returncode, 2, path + g.stderr)
+            self.assertIn("harness-protected", g.stderr)
 
 
 class TestSupport(unittest.TestCase):

@@ -38,7 +38,8 @@ CRED_RX = re.compile(POLICY["credential_pattern"])
 PROD_RX = [re.compile(x, re.I) for x in POLICY["production_markers"]]
 PROTECTED = [".aidlc/policy/**", ".aidlc/agents/registry.yaml", ".aidlc/framework.lock", ".aidlc/CONSTITUTION.md",
              ".aidlc/cli/**", ".aidlc/scripts/**", ".aidlc/state/approvals.jsonl", ".aidlc/state/ledger.jsonl",
-             ".aidlc/policy/extensions.lock", ".claude/settings.json", ".github/workflows/aidlc.yml", ".github/CODEOWNERS"]
+             ".aidlc/policy/extensions.lock", ".claude/settings.json", ".github/workflows/aidlc.yml", ".github/CODEOWNERS",
+             ".aidlc/config.json", ".aidlc.local/config.json"]
 FILE_WRITE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit", "str_replace_based_edit_tool", "create_file", "apply_patch"}
 READ_TOOLS = {"Read", "Grep", "Glob", "LS", "NotebookRead", "view"}
 

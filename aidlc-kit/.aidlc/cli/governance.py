@@ -320,7 +320,9 @@ def scan(kind: str, paths: list[str]) -> list[dict]:
 # =============================================================================== approvals / overrides / sync
 def _require_human(by: str, yes: bool) -> None:
     if is_agent_session():
-        raise SystemExit("❌ approvals/overrides are human-only (AIDLC_AGENT is set: this looks like an agent session)")
+        from core import agent_marker
+        raise SystemExit(f"❌ approvals/overrides are human-only ({agent_marker()} is set: this looks like an agent session).\n"
+                         "   Run it yourself in your own terminal, outside the agent.")
     if not by.startswith("human:"):
         raise SystemExit("❌ --by must be human:<name>")
     if not yes and sys.stdin.isatty():
@@ -359,6 +361,10 @@ def commit_approval(target: str, by: str) -> str:
 def approve(target: str, by: str, reject: bool = False, reason: str = "", yes: bool = False, explain: str = "", commit: bool = False) -> None:
     """Human approval for a task (Gate 2), a batch of tasks (BATCH-…), a plan (Gate 1: drafts → ready) or a release (Gate 3)."""
     _require_human(by, yes)
+    if (not reject and (target.startswith("TASK-") or target.startswith("BATCH-")) and not str(reason).startswith("PR #")
+            and (load_config().get("approval") or {}).get("source") == "pr"):
+        raise SystemExit(f"❌ approval.source is 'pr': Gate 2 comes from a CODEOWNER's review on GitHub, not this terminal.\n"
+                         f"   Approve the PR on GitHub, then: ./aidlc approve {target} --from-pr")
     if target.startswith("BATCH-"):
         import fast
         b = fast.load_batch(target)

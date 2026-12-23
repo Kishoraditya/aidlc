@@ -19,6 +19,23 @@ Known limits that are **not** vulnerabilities (they are documented): the guard d
 arbitrary code, variables or globs in shell commands; adapter flags can drift; the kit is a safety net, and
 unattended runs need a real sandbox.
 
+## Limits of local approvals
+
+aidlc refuses approvals, overrides, grants and budget extensions inside agent sessions. It knows it is in one when
+`AIDLC_AGENT` is set or when the agent harness's own marker is (for example `CLAUDECODE`, `GEMINI_CLI`,
+`CODEX_SANDBOX`; add others with `approval.agent_env_markers`). The guard hook also blocks `aidlc approve` in quoted
+or escaped forms and attempts to unset those markers, agents cannot edit `.aidlc/config.json` (where auto-approval
+is set), and the MCP server has no approve tool.
+
+This stops an agent that tries to approve its own work in the ordinary ways. It does not stop a program that runs as
+your operating-system user and deliberately hides what it is: on one machine, nothing local can fully tell that
+program from you. When you need a guarantee, set `"approval": {"source": "pr"}` in `.aidlc/config.json`. Gate 2 then
+comes only from an approving review by a CODEOWNER on the pull request's current commit (`./aidlc approve TASK
+--from-pr`); reviews by the PR author and by bots do not count, and GitHub itself does not let an author approve
+their own pull request. Run agents in a sandbox or container (`./aidlc sandbox`) for L3 and L4 autonomy.
+
+Reports of a way around these checks are welcome under the disclosure process below.
+
 ## Supported versions
 
 | Version | Supported |

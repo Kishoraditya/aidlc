@@ -8,6 +8,17 @@ Versioning: [SemVer](https://semver.org/). Each entry references its `TASK-####`
 ## [4.1.0] - 2026-12-23
 First public release.
 
+### Security (approvals stay with you)
+- Approvals, overrides, grants and budget extensions are refused when an agent harness's own marker is set
+  (`CLAUDECODE`, `CLAUDE_CODE_ENTRYPOINT`, `GEMINI_CLI`, `CODEX_SANDBOX`, `AI_AGENT`, `CURSOR_AGENT`), not only
+  when the agent sets `AIDLC_AGENT`. Teams add more with `approval.agent_env_markers`.
+- The guard hook reads commands with quotes and backslash escapes taken out, so `./aidlc "approve"` is blocked
+  like `./aidlc approve`, and it blocks unsetting or blanking those markers (`unset`, `env -u`, `env -i`, `X=`).
+- `.aidlc/config.json` and `.aidlc.local/config.json` are harness-protected: agents cannot turn on auto-approval.
+- Harness-protected paths are enforced in Claude Code sessions with no task active, not only when `AIDLC_AGENT` is set.
+- New `approval.source: pr`: Gate 2 only from a CODEOWNER's GitHub review (`./aidlc approve TASK --from-pr`).
+- Tests B19 to B21. SECURITY.md explains what local approvals can and cannot guarantee.
+
 ### Fixed (found while recording the demo)
 - A scope veto's advice in the pipeline output is no longer cut mid-sentence ("…or move the edit to its");
   long findings are shortened at a word, with an ellipsis.

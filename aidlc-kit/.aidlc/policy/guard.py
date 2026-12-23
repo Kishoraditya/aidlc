@@ -81,10 +81,26 @@ def _current_branch() -> str:
         return ""
 
 
+AGENT_ENV = ("AIDLC_AGENT", "CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", "AI_AGENT", "GEMINI_CLI",
+             "CODEX_SANDBOX", "CODEX_SANDBOX_NETWORK_DISABLED", "CURSOR_AGENT")   # same list as core.AGENT_ENV_MARKERS
+
+
+def _in_agent() -> bool:
+    """True when the call comes from an agent harness (AIDLC_AGENT, or the harness's own marker)."""
+    return any(os.environ.get(k) for k in AGENT_ENV)
+
+
+def _flat(cmd: str) -> str:
+    """The command with quotes, backslash escapes and repeated spaces taken out, so `./aidlc "approve"` and
+    `./aidlc ap\\prove` are read as `./aidlc approve`."""
+    return re.sub(r"\s+", " ", re.sub(r"[\"'`\\]", "", cmd))
+
+
 def check_command(cmd: str) -> str | None:
     """Return a denial reason if the shell command violates policy, else None."""
+    flat = _flat(cmd)
     for rx in RULES["blocked_regex"]:
-        if re.search(rx, cmd):
+        if re.search(rx, cmd) or re.search(rx, flat):
             return f"command matches blocked pattern /{rx}/. Destructive or human-only action (see .aidlc/policy/permissions.yaml)."
 
     # Pushing to a protected branch (explicitly, or implicitly while on it).
@@ -137,7 +153,7 @@ def evaluate(tool: str, tool_input: dict) -> str | None:
         return reason
     tid = caps.active_task()
     if not tid:
-        if not reason and os.environ.get("AIDLC_AGENT"):
+        if not reason and _in_agent():
             try:
                 reason = caps.check(tool, tool_input, "")      # harness-protected paths hold even with no task
             except Exception as e:
@@ -148,7 +164,7 @@ def evaluate(tool: str, tool_input: dict) -> str | None:
             import identity
             reason = identity.check(tool, tool_input, tid)
         except Exception as e:  # identity failures must fail closed for mutating calls
-            reason = f"identity check error: {e}" if os.environ.get("AIDLC_AGENT") else None
+            reason = f"identity check error: {e}" if _in_agent() else None
     if not reason:
         reason = caps.check(tool, tool_input, tid)
     if not reason and tool in {"Read", "NotebookRead", "Grep", "Glob"}:
