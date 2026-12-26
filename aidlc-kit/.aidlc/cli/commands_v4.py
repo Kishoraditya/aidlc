@@ -9,7 +9,8 @@
   harness agents|setup|run|decisions   deterministic loops around agent steps          harness.py
   outcomes              lead time, review wait, fix rounds, cost, reverts, drift         outcomes.py
 v4.1 (first users):
-  try [--keep|--pause]  ten-minute guided run of one governed change on a sample repo     tryout.py
+  try [--keep|--pause]  one-minute guided run of one governed change on a sample repo     tryout.py
+  export TASK [--out DIR|--stdout]  a task's full context to work on in another folder    export.py
   holdout add|list|run  acceptance tests the builder cannot read                          holdout.py
   commands [--for R]    the few commands each role needs (lite view)                      support.py
   feedback              anonymous local outcomes summary to paste into an issue           support.py

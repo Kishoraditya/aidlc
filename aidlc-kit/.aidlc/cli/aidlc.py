@@ -366,6 +366,8 @@ def main(argv=None) -> None:
     s.add_argument("--discovered-from"); s.add_argument("--allow-duplicate", action="store_true"); s.add_argument("--to"); s.add_argument("--by")
     s.add_argument("--reason"); s.add_argument("--force", action="store_true"); s.add_argument("--yes", action="store_true")
     s = sub.add_parser("context"); s.add_argument("id"); s.add_argument("--budget", type=int)
+    s = sub.add_parser("export", help="one task's full context as files (or --stdout) to use in another folder")
+    s.add_argument("id"); s.add_argument("--out"); s.add_argument("--stdout", action="store_true")
     s = sub.add_parser("compact"); s.add_argument("id"); s.add_argument("--keep", type=int, default=10)
     s = sub.add_parser("verify"); s.add_argument("id"); s.add_argument("--worktree", action="store_true")
     s = sub.add_parser("review"); s.add_argument("id"); s.add_argument("--agent")
@@ -459,6 +461,8 @@ def dispatch(a, plugins) -> None:
             for p in plugins:
                 if hasattr(p, "on_run"):
                     p.on_run(ctx)
+            if ctx.get("state") == "halted" and ctx.get("task"):
+                sys.exit(3)                      # a task halted or was blocked: fail CI and scripts instead of passing quietly
             if ctx.get("state") != "complete" or not a.run:
                 break
             a.task = None
@@ -471,6 +475,9 @@ def dispatch(a, plugins) -> None:
         elif a.action != "list" and not a.id:
             raise SystemExit("task id required")
         task_cmd(a)
+    elif c == "export":
+        import export as exm
+        sys.exit(exm.run(a))
     elif c == "context":
         pkg = cx.build_package(a.id, a.budget)
         say(f"✅ {a.id}: ≈{pkg['used_tokens']}/{pkg['budget_tokens']} tokens, {len(pkg['items'])} items, "

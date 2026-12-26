@@ -17,7 +17,7 @@
 | 9 | One policy across 10 agent CLIs and any MCP client | `./aidlc harness setup`, `./aidlc mcp serve` | the same rules whatever tool your team uses |
 | 10 | Pluggable model providers, no model id built in | `./aidlc models list` | Claude, OpenAI, Gemini, Bedrock, OpenRouter, Ollama and more |
 | 11 | Measured outcomes and a drift report | `./aidlc outcomes` | know whether it made you faster |
-| 12 | A ten-minute guided first run, offline | `./aidlc try` | see the whole loop before adopting it |
+| 12 | A one-minute guided first run, offline | `./aidlc try` | see the whole loop before adopting it |
 
 ## Areas
 

@@ -14,7 +14,7 @@ repository with one command, run `./aidlc init`, then learn five commands. A mod
 | An agent (optional) | Claude Code, Codex CLI, Gemini CLI, OpenCode, Aider, Goose, Cursor agent, Amp, OpenHands, mini-SWE-agent, or any MCP client | `./aidlc harness agents` |
 | A model key (optional) | only for `fast plan` (planner), the reviewer panel, the built-in `micro` builder, or embeddings | `./aidlc models list` |
 
-Nothing is installed with pip. Your project's own test tools (pytest, jest, go test, …) are what the gates run.
+Nothing is installed with pip. Your project's own test tools (pytest, jest, go test, …) are what the gates run. To run aidlc's own self-test, install pytest first: the bundled sample project's tests use it.
 
 ## 2. See the loop before you install anything
 

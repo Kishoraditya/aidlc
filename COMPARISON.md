@@ -1,6 +1,6 @@
 # aidlc compared with 109 AI-first development approaches
 
-**Bottom line:** most tools in this list are good *builders* (agents, IDEs, CLIs) or good *point controls* (review bots, guard hooks, sandboxes). aidlc is neither of those alone: it is the governed lifecycle around them. It is the only one here that combines plans that cannot pass Gate 1 as templates, an evaluator that runs before a human reads anything, hold-out tests the builder cannot read, per-task read and write boundaries, human-only approvals bound to the diff and fresh evidence, risk-scaled batching, and one policy across ten agent CLIs and any MCP client, in a stdlib-only kit you copy into a repository. It is weaker on ease of start, reach, polish and proof: it has no public benchmark yet, live provider and adapter runs are untested, and it is one maintainer's project.
+**Bottom line:** most tools in this list are good *builders* (agents, IDEs, CLIs) or good *point controls* (review bots, guard hooks, sandboxes). aidlc is neither of those alone: it is the governed lifecycle around them. None of the tools we read combines plans that cannot pass Gate 1 as templates, an evaluator that runs before a human reads anything, hold-out tests the builder cannot read, per-task read and write boundaries, human-only approvals bound to the diff and fresh evidence, risk-scaled batching, and the same gates and approvals across ten agent CLIs and any MCP client (the pre-tool guard runs in Claude Code and over MCP), in a stdlib-only kit you copy into a repository. It is weaker on ease of start, reach, polish and proof: it has no public benchmark yet, live provider and adapter runs are untested, and it is one maintainer's project.
 
 How to read this: **They do better** and **aidlc does better** are judgements made from each source on the date given [reasoning, not measurement]. Where a vendor wrote the source, the row says so. Corrections are welcome: open an issue with a source.
 
@@ -8,29 +8,20 @@ How to read this: **They do better** and **aidlc does better** are judgements ma
 - Rows 61 to 109 were researched for this file on 19 Dec 2026.
 
 
-## Capability matrix (the dozen most asked about)
+## Where aidlc fits
 
-✓ = built in · ◐ = partly, or with extra setup · – = not a goal of the tool · ? = could not confirm from the source. Rows other than aidlc are judgements from each tool's own docs.
+Most tools in this space do one of four jobs. aidlc does the fourth and works beside the other three.
 
-| Tool | Plan gate in code | Evaluator before human | Hold-out tests | Task read/write boundary | Human-only approval bound to evidence | Hash-chained ledger | Risk-scaled batching | Many agents, one policy | MCP control layer | Offline, no service |
-|---|---|---|---|---|---|---|---|---|---|---|
-| aidlc | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| AWS AI-DLC Workflows | ◐ | ✓ | – | – | ✓ | ◐ | – | ◐ | – | ✓ |
-| GitHub Spec Kit | ◐ | – | – | – | – | – | – | – | ◐ | ✓ |
-| Kiro | ◐ | ◐ | – | – | ◐ | – | ◐ | – | – | ◐ |
-| OpenSpec | ◐ | – | – | – | – | – | – | – | ◐ | ✓ |
-| BMAD Method | ◐ | ◐ | – | – | – | – | – | – | ◐ | ✓ |
-| Claude Code | – | ◐ | – | ◐ | ◐ | – | – | – | – | ✓ |
-| Codex CLI | – | ◐ | – | ◐ | ◐ | – | – | – | ◐ | ✓ |
-| Cursor | – | ◐ | – | ◐ | ◐ | – | – | – | ◐ | – |
-| GitHub Copilot coding agent | – | ◐ | – | ◐ | ◐ | – | – | – | ◐ | – |
-| Devin | ◐ | ◐ | – | ◐ | ◐ | – | – | – | – | – |
-| Factory Droids | ◐ | ◐ | – | ◐ | ◐ | – | ◐ | ◐ | – | – |
-| Superpowers / pstack | ◐ | ◐ | – | – | – | – | – | – | ◐ | ✓ |
-| CodeRabbit / Qodo / Greptile | – | ✓ | – | – | – | – | – | – | – | – |
-| Tracekit / Provenrail | – | – | – | – | ◐ | ✓ | – | ◐ | – | ✓ |
-| Agentic Control Plane | – | – | – | ◐ | ◐ | ◐ | – | ✓ | – | – |
+| Kind of tool | Examples | What it does | How aidlc relates |
+|---|---|---|---|
+| Spec and planning toolkits | GitHub Spec Kit, OpenSpec, Kiro, BMAD Method, AWS AI-DLC Workflows | Write specs, plans and steering prompts that the agent is asked to follow | aidlc can import their plans; it then checks the plan in code at Gate 1 and holds the agent to it afterwards |
+| Coding agents | Claude Code, Codex CLI, Cursor, Copilot coding agent, Devin, Gemini CLI | Write and run the code | aidlc drives them and does not replace them |
+| Review bots | CodeRabbit, Qodo, Greptile | Comment on a finished pull request | aidlc's evaluator runs before your review and can block; a bot can still review the PR afterwards |
+| Enforced gates | aidlc; in parts, ledgers like Tracekit or Provenrail and policy layers like Agentic Control Plane | Refuse or block a step in code rather than asking the agent to behave | Plan lint at Gate 1, the task boundary, the scope veto, hold-out tests, and approvals bound to the diff |
 
+These are our own readings of each tool's documentation, and tools change quickly. Corrections are welcome as an
+issue or a pull request. What aidlc enforces for each agent, and where it can only check afterwards, is in
+[Agents, MCP and model providers](docs/guides/agents-mcp-providers.md#what-is-enforced-for-each-agent).
 
 ## All approaches
 
@@ -176,6 +167,6 @@ v4 and v4.1 adopted one idea from many of these rows. The main ones:
 ## Method and limits
 
 - Each row was read from the linked source; several sources are vendors describing their own product. Feature claims about commercial tools change often: check the source's date.
-- The capability matrix compares built-in features only; most tools can be extended to do more with hooks or plugins.
+- The positioning table compares what each kind of tool does out of the box; most tools can be extended with hooks or plugins.
 - No row is a measurement of quality. The only measured comparison cited is the Uvik benchmark (vendor). aidlc has no public benchmark yet; one is on the roadmap.
 

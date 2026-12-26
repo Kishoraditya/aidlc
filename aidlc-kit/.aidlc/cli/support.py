@@ -32,6 +32,7 @@ ROLES = {
              ("./aidlc approve TASK|BATCH --by human:<you>", "Gate 2: approve a verified, evaluated change"),
              ("./aidlc outcomes", "lead time, review wait, fix rounds, cost and where agents drifted")],
     "builder": [("./aidlc card TASK", "the one page you need: goal, scope, criteria, boundary"),
+                ("./aidlc export TASK --out DIR", "the task's whole context as files, to work in another folder"),
                 ("./aidlc build-and-test next", "claim the next task, then run it again when you are done"),
                 ("./aidlc retrieval task TASK", "the files that matter for this task, with reasons"),
                 ("./aidlc retrieval expand TASK PATH --reason \"…\"", "read one more file, with a logged reason"),
