@@ -4,6 +4,19 @@
 (MCP tools, a headless adapter, or interactive), and give aidlc model roles only for the few steps that need one.
 Keys stay in environment variables or `.aidlc.local/`; no model id is built in.
 
+## What is enforced for each agent
+
+aidlc enforces in two places, and they cover agents differently. Say this plainly when you compare it with anything.
+
+| Check | Claude Code | Agents over MCP | The other headless adapters (Codex, Gemini CLI, Aider, OpenCode, Goose, Cursor, Amp, OpenHands, mini) |
+|---|---|---|---|
+| Pre-tool guard (blocks a command or a file edit before it runs: secrets, force-push, `aidlc approve`, protected paths, the read boundary) | yes, as a PreToolUse hook | yes, through the MCP tools | no: these CLIs have no hook aidlc can wire in, and they run with their own non-interactive flags (for example `--yolo`, `--yes-always`, `--force`) |
+| Plan gate (Gate 1), fresh verification, the evaluator's scope veto and test-integrity checks, hold-out tests | yes | yes | yes, after the agent's run and before any human looks |
+| Human approval bound to the diff (Gate 2), the ledger, `aidlc audit` | yes | yes | yes |
+
+So for a non-Claude adapter, aidlc cannot stop a bad command while it runs; it catches the result before it reaches
+you. Run those agents in `./aidlc sandbox` or a container when that matters.
+
 ## Three ways to connect an agent
 
 | Way | Best for | Setup |

@@ -309,6 +309,8 @@ def scan(kind: str, paths: list[str]) -> list[dict]:
                     s = m.group(0)
                     if name == "card" and not _luhn(s):
                         continue
+                    if name == "card" and (re.fullmatch(r"\d{8}[- ]\d{6}\s*", s) or re.search(r"[A-Za-z]-$", txt[max(0, m.start() - 2):m.start()])):
+                        continue      # aidlc's own ids (RUN-20261226-140501, A-…, TASK-…) are timestamps or ids, not cards
                     if name == "email" and re.search(r"(example\.|noreply|anthropic\.com|@users\.noreply)", s):
                         continue
                     if f.endswith(".jsonl") and re.search(r'"(by|stored_by|approver)"\s*:\s*"$', txt[max(0, m.start() - 20):m.start()]):
@@ -635,6 +637,14 @@ def audit() -> dict:
     approved_targets = {a["target"] for a in ap if a["status"] == "approved" and str(a.get("by", "")).startswith(("human:", "policy:"))}
     noapp = [tid for tid, t in tasks.items() if t["status"] in {"approved", "integrated", "done"} and tid not in approved_targets]
     c("every approved/done task has a recorded human approval", not noapp, ", ".join(noapp), "critical")
+    import integrity as ig                       # an approved task whose code, criteria or evidence changed since approval
+    stale = []
+    for tid, t in tasks.items():
+        if t["status"] == "approved" and (t["_dir"] / "approval-binding.json").exists():
+            ok, why = ig.check_approval(tid)
+            if not ok and why.startswith("changed after approval"):
+                stale.append(f"{tid}: {why}")
+    c("approved tasks are unchanged since approval", not stale, "; ".join(stale[:10]), "critical")
     forced = [f"{tid}: {h['from']}→{h['to']} ({h.get('reason')})" for tid in tasks for h in history(tid) if h.get("forced")]
     c("forced transitions are justified (listed for review)", all("(" in f and "()" not in f for f in forced), "; ".join(forced[:10]), "medium")
     ovr = [f"{tid}/{o['gate']} by {o['by']}" for tid in tasks for o in vmod.overrides(tid)]

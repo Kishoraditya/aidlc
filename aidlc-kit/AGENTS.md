@@ -1,6 +1,6 @@
 # AGENTS.md — Start Here (all AI agents)
 
-> This repository follows **AI-DLC / AI-First SDLC** (kit v4.0). AI leads the work, and humans approve decisions at gates.
+> This repository follows **AI-DLC / AI-First SDLC** (kit v4.1). AI leads the work, and humans approve decisions at gates.
 > This file follows the open [AGENTS.md](https://agents.md) standard. Tool-specific files (`CLAUDE.md`, `GEMINI.md`,
 > `.cursor/rules/`, `.kiro/steering/`, `.github/copilot-instructions.md`) only point here. **This file is the source of truth.**
 

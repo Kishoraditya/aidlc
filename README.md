@@ -51,7 +51,7 @@ want planning documents (Spec Kit, OpenSpec or Kiro; aidlc can import them later
 | Tests get weakened, or the builder writes code to pass visible tests | test-integrity checks plus hold-out tests the builder cannot read | `./aidlc holdout add` |
 | An agent approves its own work | approvals are refused in agent sessions and recorded in a hash-chained ledger; teams can take Gate 2 from GitHub reviews only | `./aidlc audit` |
 | One review per tiny task | risk-scaled batches: one review per wave of small tasks; bisect a failing batch | `./aidlc fast on` |
-| Every agent tool has its own rules | one policy over 10 agent CLIs and an MCP server (no approve tool) | `./aidlc mcp serve` |
+| Every agent tool has its own rules | one plan gate, evaluator and approval over 10 agent CLIs and MCP; the pre-tool guard runs in Claude Code and over MCP ([what applies where](docs/guides/agents-mcp-providers.md#what-is-enforced-for-each-agent)) | `./aidlc mcp serve` |
 | Nobody knows whether it made you faster | lead time, review wait, fix rounds, cost and a drift report | `./aidlc outcomes` |
 
 ## Questions people ask
@@ -111,6 +111,10 @@ No agent yet? Write the task yourself with `./aidlc task new --title "…" --tou
 `./aidlc mcp config claude` prints the snippet.
 For a backlog of small tasks: `./aidlc fast on --by human:you`, then `./aidlc fast plan "…"` and `./aidlc fast go`.
 
+Working in another folder or another tool? `./aidlc export TASK --out ../somewhere` copies one task's card,
+contract, criteria, context package and the files it may change, with a RETURN.md that says how to bring the change
+back so the gates still run. `--stdout` prints the same as one Markdown document to paste into a chat.
+
 ## Use aidlc as an MCP server
 
 aidlc ships a stdlib-only MCP server (stdio). Any MCP client can then claim tasks, read inside the task boundary,
@@ -146,8 +150,8 @@ A typical session: you run `./aidlc plan …` and approve the plan; the agent ca
 
 ## Features at a glance
 
-439 features in 53 areas; 391 are covered by a passing test. The full list, with what is tested and what is not, is
-in [FEATURES.md](FEATURES.md).
+What it covers, by area. [FEATURES.md](FEATURES.md) lists each feature with whether a passing test covers it, and
+which ones are built but not yet tested.
 
 | Area | What you get |
 |---|---|
@@ -166,7 +170,7 @@ in [FEATURES.md](FEATURES.md).
 
 | | State on 22 Dec 2026 |
 |---|---|
-| Self-tests | 218 pass on Linux, macOS and Windows, Python 3.9 and 3.13 (1 skipped outside this repository) (`./aidlc self-test`, about 10 minutes) |
+| Self-tests | 218 pass on Linux, macOS and Windows, Python 3.9 and 3.13 (1 skipped outside this repository) (`./aidlc self-test`, about 10 minutes; the kit itself needs no pip install, but the bundled sample project's tests use pytest, so install pytest to run the self-test) |
 | Guided first run | `./aidlc try` passes all 7 steps, in this repository and in an installed copy |
 | Agent adapter flags | checked against `--help` of Claude Code 2.1.353, Codex CLI 0.179.0, Gemini CLI 0.74.1, OpenCode 1.19.6, Amp and mini-SWE-agent 3.1.0 (no model call) |
 | Live builds through adapters | **not run**: needs your account and key |
@@ -190,8 +194,9 @@ in [FEATURES.md](FEATURES.md).
 | [Troubleshooting](docs/troubleshooting.md) | [Best practices](docs/best-practices.md) | [Security](SECURITY.md) |
 | [FAQ](docs/faq.md) | [Design decisions](docs/design/DECISIONS.md) | [Code of conduct](CODE_OF_CONDUCT.md) |
 | [Support](SUPPORT.md) | [AI usage policy](AI_USAGE.md) | [AGENTS.md: rules for AI contributors](AGENTS.md) |
+| [Environment variables](docs/guides/environment-variables.md) |  |  |
 
-Reference: [FEATURES.md](FEATURES.md) (439 features with status), [COMPARISON.md](COMPARISON.md) (109 approaches),
+Reference: [FEATURES.md](FEATURES.md) (every feature with its test status), [COMPARISON.md](COMPARISON.md) (109 approaches),
 [CHANGELOG](aidlc-kit/CHANGELOG.md), and the process documents in [`aidlc-kit/.aidlc/process/`](aidlc-kit/.aidlc/process/).
 All docs: [docs/README.md](docs/README.md), also browsable in the [wiki](https://github.com/Kishoraditya/aidlc/wiki).
 
@@ -203,7 +208,6 @@ All docs: [docs/README.md](docs/README.md), also browsable in the [wiki](https:/
 | [`docs/`](docs/) | developer documentation |
 | [`backlog/`](backlog/) | open tasks for contributors and AI agents, one file each |
 | [`get.sh`](get.sh), [`get.ps1`](get.ps1) | one-line installers |
-| [`releases/`](releases/) | zips of earlier releases (v2 to v3.5) |
 | [`scripts/`](scripts/) | maintainer scripts (regenerate the FEATURES.md summary) |
 | [`.github/`](.github/) | CI for this repository, issue forms and the pull request template |
 

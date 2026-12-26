@@ -8,7 +8,7 @@ Dates are targets, not promises; the plan moves with test reports.
 
 | Item | Why | State |
 |---|---|---|
-| CI on Linux, macOS, Windows × Python 3.9/3.13 | the pilot's top problem was Windows | Linux and macOS pass; Windows passes `aidlc try`, full self-test pending; CI runs automatically again (21 Dec 2026) |
+| CI on Linux, macOS, Windows × Python 3.9/3.13 | the pilot's top problem was Windows | Linux, macOS and Windows pass the full self-test on Python 3.9 and 3.13 (21 Dec 2026); CI runs on every push to main |
 | Live checks of 3 providers (Anthropic, OpenAI, one OpenAI-compatible or Ollama) | wire formats are mock-tested only | needs keys and a small budget |
 | End-to-end runs of 3 adapters (Claude Code, Codex, Gemini CLI) plus mini | flags checked, builds not run | needs accounts |
 | v4.1 on a real backlog, with `outcomes` before/after | the launch claim is "fewer reviews"; it needs numbers | not started |

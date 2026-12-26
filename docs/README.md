@@ -22,6 +22,7 @@ Pick the page for what you want to do. Every page opens with the point, then the
 | [Agents, MCP and model providers](guides/agents-mcp-providers.md) | driving Claude Code, Codex, Gemini CLI and others; MCP; provider roles |
 | [Evaluation and hold-out tests](guides/evaluation-and-holdout.md) | what the evaluator checks, reviewer models, hidden tests |
 | [Best practices](best-practices.md) | how to get the most from it in the first two weeks |
+| [Environment variables](guides/environment-variables.md) | every variable aidlc reads, including the agent markers that block approvals |
 | [Troubleshooting](troubleshooting.md) | real errors we hit, what they mean, how to fix them |
 
 ## Understand

@@ -1,6 +1,9 @@
-# Humans who must review changes (Gate 2). Replace @OWNER handles.
-*                       @OWNER/maintainers
-/.aidlc/process/        @OWNER/leads
-/.aidlc/state/decisions/ @OWNER/leads
-/AGENTS.md              @OWNER/leads
-/.github/               @OWNER/leads
+# Humans who must review changes (Gate 2), used by GitHub and by `./aidlc approve TASK --from-pr`.
+# Nothing here is active until you uncomment a line and put your own GitHub handles or teams in place of @OWNER.
+# Until then GitHub requests no code owners, and any human's approving PR review counts for --from-pr.
+#
+# *                        @OWNER/maintainers
+# /.aidlc/process/         @OWNER/leads
+# /.aidlc/state/decisions/ @OWNER/leads
+# /AGENTS.md               @OWNER/leads
+# /.github/                @OWNER/leads

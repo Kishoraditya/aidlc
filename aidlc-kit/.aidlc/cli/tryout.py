@@ -111,8 +111,10 @@ class Run:
         self.d, self.pause, self.quiet, self.steps, self.n = d, pause, quiet, [], 0
 
     def sh(self, cmd: str, agent: bool = False, check: bool = True) -> subprocess.CompletedProcess:
-        env = {k: v for k, v in os.environ.items() if not k.startswith(("AIDLC_AGENT", "AIDLC_TASK", "AIDLC_ROLE", "AIDLC_SESSION",
-                                                                          "AIDLC_ROOT", "AIDLC_MODEL"))}
+        from core import AGENT_ENV_MARKERS     # the demo plays both roles in a throwaway repo, so it starts from a clean
+        env = {k: v for k, v in os.environ.items()  # shell even inside Claude Code, Cursor, Codex or Gemini CLI
+               if not k.startswith(("AIDLC_AGENT", "AIDLC_TASK", "AIDLC_ROLE", "AIDLC_SESSION", "AIDLC_ROOT", "AIDLC_MODEL"))
+               and k not in AGENT_ENV_MARKERS}
         env.update({"GIT_AUTHOR_NAME": "Try Demo", "GIT_AUTHOR_EMAIL": "try@example.invalid", "GIT_COMMITTER_NAME": "Try Demo",
                     "GIT_COMMITTER_EMAIL": "try@example.invalid", "AIDLC_NO_UPDATE_CHECK": "1"})
         if agent:
@@ -205,7 +207,7 @@ def run_try(d: Path, pause: bool = False, quiet: bool = False) -> Run:
     vetoed = ev.get("verdict") == "block" and any(f.get("rule") == "scope" for f in ev.get("deterministic", []))
     r.step("The builder adds a drive-by edit; the evaluator vetoes it before a human looks",
            "changed files must stay inside the task's touches; review load drops when scope creep never reaches you",
-           f"./aidlc build-and-test next --task {tid}", vetoed,
+           f"./aidlc build-and-test next --task {tid}", vetoed and b1.returncode != 0,
            ("\n".join(f"{f['rule']}: {f['detail']}" for f in ev.get("deterministic", []) if f.get("severity", "block") == "block")[:600]
             or _grep(b1.stdout, "evaluat", "scope")) + ("" if vetoed else _tail(b1)))
 

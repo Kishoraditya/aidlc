@@ -8,6 +8,26 @@ Versioning: [SemVer](https://semver.org/). Each entry references its `TASK-####`
 ## [4.1.0] - 2026-12-23
 First public release.
 
+### Fixed (found by an outside pre-launch audit)
+- `aidlc try` passes when started inside Claude Code, Cursor, Codex or Gemini CLI: the demo's own human step no
+  longer inherits the agent harness's markers (a regression from the approval hardening below).
+- `aidlc audit` fails when an approved task's code, criteria or evidence changed after approval, as `aidlc approval
+  check` already did.
+- `aidlc build-and-test next` exits non-zero (3) when a task halts or the evaluator blocks it, so CI does not pass it.
+- The PII scan no longer reads aidlc's own run ids (`RUN-20261226-140501`) as card numbers; about 1 in 10 passed
+  the card checksum and failed `aidlc audit`.
+- Docs say plainly where the pre-tool guard runs (Claude Code and MCP) and that the plan gate, evaluator and Gate 2
+  cover every adapter; a new environment-variable reference; the comparison's self-graded matrix is replaced by a
+  plain positioning table.
+- The kit's CODEOWNERS ships commented out instead of with `@OWNER` placeholders that GitHub would try to use.
+- Stale lines: the roadmap's Windows status, the length of `aidlc try`, the kit version in AGENTS.md; the README and
+  getting started now say the self-test needs pytest for the sample project's tests.
+
+### Added
+- `aidlc export TASK [--out DIR | --stdout]`: one task's card, contract, criteria, context package and the files it
+  may change, to work on in another folder or tool, with RETURN.md on bringing the change back. Hold-out tests,
+  secret files and the ledger stay out. Test F9.
+
 ### Security (approvals stay with you)
 - Approvals, overrides, grants and budget extensions are refused when an agent harness's own marker is set
   (`CLAUDECODE`, `CLAUDE_CODE_ENTRYPOINT`, `GEMINI_CLI`, `CODEX_SANDBOX`, `AI_AGENT`, `CURSOR_AGENT`), not only

@@ -20,6 +20,11 @@
        harness's own marker counts), and quoting or unsetting does not get the command past the guard
   B20  approval.source = pr: Gate 2 only from a CODEOWNER's GitHub review, never from a terminal
   B21  agents cannot edit the config that sets auto-approval (.aidlc/config.json, .aidlc.local/config.json)
+  B22  `aidlc try` passes when started from an agent's terminal (the harness markers do not leak into its human step)
+  B23  `aidlc audit` fails when approved code changes after approval (it agreed with `approval check` only by luck)
+  B24  a build the evaluator blocks exits non-zero, so CI and scripts do not pass it quietly (checked in try step 4)
+  B25  the PII scan does not read aidlc's own run ids (RUN-20261226-140501) as card numbers (1 in 10 failed the audit)
+  F9   aidlc export: a task's whole context as files outside the repository, without hold-out tests, secrets or records
 """
 from __future__ import annotations
 
@@ -230,6 +235,64 @@ class TestApprovalStaysWithYou(unittest.TestCase):
                                input=json.dumps({"tool_name": "Write", "tool_input": {"file_path": str(d / path), "content": "{}"}}))
             self.assertEqual(g.returncode, 2, path + g.stderr)
             self.assertIn("harness-protected", g.stderr)
+
+
+class TestFirstRunInAgentShells(unittest.TestCase):
+    def test_b22_b23_try_in_agent_shell_and_audit_sees_post_approval_edits(self):
+        d = make_repo()
+        target = Path(tempfile.mkdtemp(prefix="aidlc-try-agent-")) / "calc"
+        r = sh(f"./aidlc try --json --dir {target}", d, env={"CLAUDECODE": "1", "CURSOR_AGENT": "1"}, check=False)
+        out = json.loads(r.stdout[r.stdout.index("{"):])
+        self.assertTrue(out["ok"], json.dumps(out["steps"], indent=1))
+        self.assertEqual(sh("./aidlc audit", target, check=False).returncode, 0)
+        ops = target / "src/calc/ops.py"
+        ops.write_text(ops.read_text() + "\n# changed after approval\n")
+        sh("git commit -qam 'edit after approval'", target)
+        a = sh("./aidlc audit", target, check=False)
+        self.assertNotEqual(a.returncode, 0)
+        self.assertIn("changed after approval", a.stdout + a.stderr)
+
+
+class TestRunIdsAreNotCards(unittest.TestCase):
+    def test_b25_run_ids_are_not_cards(self):
+        d = make_repo()
+        def luhn(x):
+            t = 0
+            for i, c in enumerate(reversed([int(c) for c in x if c.isdigit()])):
+                c = c * 2 - 9 if i % 2 and c * 2 > 9 else c * 2 if i % 2 else c
+                t += c
+            return t % 10 == 0
+        ids = [f"RUN-20261226-1405{s:02d}" for s in range(60)]
+        self.assertTrue(any(luhn(i[4:]) for i in ids))                  # some of them do pass the card checksum
+        (d / ".aidlc/state/runs").mkdir(parents=True, exist_ok=True)
+        (d / ".aidlc/state/runs/ids.json").write_text(json.dumps({"runs": ids}))
+        sh("git add -A && git commit -qm 'runs'", d)
+        out = py(d, "import governance, json; print(json.dumps(governance.scan('pii', ['.aidlc/state/runs/ids.json'])))").stdout
+        self.assertEqual(json.loads(out.strip().splitlines()[-1]), [])
+        (d / ".aidlc/state/runs/card.txt").write_text("card 4111 1111 1111 1111\n")
+        out = py(d, "import governance, json; print(json.dumps(governance.scan('pii', ['.aidlc/state/runs/card.txt'])))").stdout
+        self.assertEqual(json.loads(out.strip().splitlines()[-1])[0]["type"], "card")   # a real card is still found
+
+
+class TestExport(unittest.TestCase):
+    def test_f9_export_task_context(self):
+        d = make_repo()
+        tid = good_task(d, "Add subtract", "src/calc/ops.py,tests/test_ops.py")
+        (d / ".env").write_text("API_KEY=do-not-export\n")
+        out = Path(tempfile.mkdtemp(prefix="aidlc-export-")) / "x"
+        r = sh(f"./aidlc export {tid} --out {out}", d)
+        self.assertIn("RETURN.md", r.stdout)
+        for name in ("CARD.md", "CONTEXT.md", "RETURN.md", "contract.md", "export.json"):
+            self.assertTrue((out / name).exists(), name)
+        self.assertTrue((out / "files/src/calc/ops.py").exists())
+        listed = json.loads((out / "export.json").read_text())["files"]
+        self.assertFalse(any(f.startswith((".env", ".aidlc/holdout", ".aidlc/state/ledger")) for f in listed), listed)
+        self.assertIn(f"build-and-test next --task {tid}", (out / "RETURN.md").read_text())
+        md = sh(f"./aidlc export {tid} --stdout", d).stdout
+        self.assertIn("## File: src/calc/ops.py", md)
+        self.assertNotIn("do-not-export", md)
+        inside = sh(f"./aidlc export {tid} --out {d}/copy", d, check=False)
+        self.assertNotEqual(inside.returncode, 0)                       # never a copy that could be committed
 
 
 class TestSupport(unittest.TestCase):
