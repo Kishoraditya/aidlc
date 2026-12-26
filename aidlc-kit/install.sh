@@ -1,14 +1,33 @@
 #!/usr/bin/env bash
 # install.sh: drop the AI-DLC kit into an existing repository without overwriting anything.
 #
-# Usage:   bash path/to/aidlc-kit/install.sh [target-repo-dir]   (default: current dir)
+# Usage:   bash path/to/aidlc-kit/install.sh [--profile solo|team|regulated] [target-repo-dir]   (default: team, current dir)
+# Profiles: team      everything (default): community files, CODEOWNERS, issue templates, enterprise templates, kit tests
+#           solo      leaves out what only a team needs: CONTRIBUTING, CODE_OF_CONDUCT, CODEOWNERS, issue templates,
+#                     .aidlc/enterprise/ and the kit's own tests (about 40 fewer files). The gates are the same.
+#           regulated everything in team, and Gate 2 approvals come only from PR reviews (approval.source: pr)
+#           A reinstall or `aidlc upgrade` keeps the profile recorded in .aidlc/kit/profile unless you pass another.
 # Safe:    existing files are NEVER overwritten; a "*.aidlc-new" copy is written next to them instead.
 #          .gitignore is merged (appended once); README gets the AI-DLC section appended once.
 set -euo pipefail
 export PYTHONUTF8=1          # Windows consoles default to cp1252, which cannot print the ✅/❌ marks
 
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TARGET="$(cd "${1:-.}" && pwd)"
+PROFILE=""; ARG_TARGET=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --profile) PROFILE="${2:-}"; shift 2 ;;
+    --profile=*) PROFILE="${1#--profile=}"; shift ;;
+    -h|--help) sed -n '2,12p' "${BASH_SOURCE[0]}"; exit 0 ;;
+    *) ARG_TARGET="$1"; shift ;;
+  esac
+done
+TARGET="$(cd "${ARG_TARGET:-.}" && pwd)"
+[[ -z "$PROFILE" && -f "$TARGET/.aidlc/kit/profile" ]] && PROFILE="$(tr -d '[:space:]' < "$TARGET/.aidlc/kit/profile")"
+PROFILE="${PROFILE:-team}"
+case "$PROFILE" in solo|team|regulated) ;; *) echo "❌ unknown profile '$PROFILE' (use solo, team or regulated)"; exit 1 ;; esac
+# Kept in step with lifecycle.PROFILE_SKIP (the self-test checks that both agree).
+SOLO_SKIP_RE='^(CONTRIBUTING\.md|CODE_OF_CONDUCT\.md|\.github/CODEOWNERS|\.github/ISSUE_TEMPLATE/.*|\.aidlc/enterprise/.*|\.aidlc/tests/.*)$'
 [[ "$KIT" == "$TARGET" ]] && { echo "❌ Run from inside your repo or pass its path"; exit 1; }
 
 SKIP_RE='^(install\.sh|INSTALL\.md|README_APPEND\.md|\.gitignore\.aidlc|KIT_README\.md|\.gitattributes|KIT_MANIFEST\.json)$'
@@ -42,6 +61,7 @@ MAP="$(mktemp)"
 while IFS= read -r -d '' src; do
   rel="${src#"$KIT"/}"
   [[ "$rel" =~ $SKIP_RE ]] && continue
+  [[ "$PROFILE" == "solo" && "$rel" =~ $SOLO_SKIP_RE ]] && continue
   srcrel="$rel"
   # The kit's own tracker and history are not your project's: they go under .aidlc/kit/, never your repo root.
   case "$rel" in
@@ -87,6 +107,18 @@ for line in (t / ".aidlc/kit/installed-files.tsv").read_text().splitlines():
         out[dst] = old["files"][dst]
 (t / ".aidlc/kit/installed.json").write_text(json.dumps({"files": dict(sorted(out.items()))}, indent=1) + "\n")
 PY
+echo "$PROFILE" > "$TARGET/.aidlc/kit/profile"
+if [[ "$PROFILE" == "regulated" ]]; then        # Gate 2 approvals only from PR reviews by CODEOWNERS (SECURITY.md)
+  python3 -I -X utf8 - "$TARGET" <<'PY'
+import json, sys
+from pathlib import Path
+p = Path(sys.argv[1]) / ".aidlc" / "config.json"
+cfg = json.loads(p.read_text()) if p.exists() else {}
+cfg.setdefault("approval", {})["source"] = "pr"
+p.write_text(json.dumps(cfg, indent=2) + "\n")
+PY
+  echo "✅ regulated profile: Gate 2 approvals come from PR reviews (.aidlc/config.json approval.source = pr)"
+fi
 for f in install.sh README_APPEND.md .gitignore.aidlc .gitattributes INSTALL.md; do
   [[ -f "$KIT/$f" ]] && cp "$KIT/$f" "$TARGET/.aidlc/kit/src/$f"
 done
@@ -130,11 +162,11 @@ git -C "$TARGET" config commit.template .gitmessage 2>/dev/null && echo "✅ git
 
 echo ""
 KIT_VERSION="$(cat "$KIT/.aidlc/VERSION" 2>/dev/null || echo unknown)"
-echo "🎉 aidlc $KIT_VERSION installed: $copied files copied, $conflicts conflicts (*.aidlc-new)."
+echo "🎉 aidlc $KIT_VERSION installed ($PROFILE profile): $copied files copied, $conflicts conflicts (*.aidlc-new)."
 echo "Next (see INSTALL.md for the full checklist):"
 echo "  0. ./aidlc init && ./aidlc   (readiness and the next action) · new here? ./aidlc try · the five commands: ./aidlc commands"
 echo "  1. Fill in .aidlc/state/project-context.md, AGENTS.md §2 commands, .aidlc/agents/registry.yaml"
-echo "  2. Replace @OWNER in .github/CODEOWNERS; set contacts in SECURITY.md / CODE_OF_CONDUCT.md"
+[[ "$PROFILE" == "solo" ]] || echo "  2. Add owners in .github/CODEOWNERS; set contacts in SECURITY.md / CODE_OF_CONDUCT.md"
 echo "  3. GitHub: protect 'main' (PR + 'aidlc' checks + 1 review + CODEOWNERS); one bot identity/token per agent"
 echo "  4. pre-commit install && pre-commit install --hook-type commit-msg"
 echo "  5. Self-test guardrails: python3 .aidlc/policy/guard.py cmd 'git push -f origin main'   (expect: blocked)"

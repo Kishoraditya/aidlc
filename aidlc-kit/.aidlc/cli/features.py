@@ -302,6 +302,10 @@ ROW = re.compile(r"^\| (\d+\.\d+) \| (.+?) \| (.+?) \| (.+?) \|(?: .*\|)?$")
 
 def run_selftests() -> int:
     """Run the self-tests and record per-test results."""
+    if not (AIDLC / "tests").is_dir():
+        say("The kit's self-tests are not installed here (the solo install profile leaves them out).\n"
+            "Reinstall with `install.sh --profile team` to get them; the gates work the same either way.")
+        return 2
     sys.path.insert(0, str(AIDLC / "tests"))
     from core import AGENT_ENV_MARKERS
     for k in AGENT_ENV_MARKERS:          # the suite models a plain human shell; tests that play an agent set these

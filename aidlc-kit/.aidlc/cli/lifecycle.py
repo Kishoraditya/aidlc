@@ -161,14 +161,27 @@ def rollback(path: str | None = None) -> dict:
 SKIP = {"install.sh", "INSTALL.md", "README_APPEND.md", ".gitignore.aidlc", "KIT_README.md", ".gitattributes", "KIT_MANIFEST.json"}
 
 
-def kit_files(kit: Path) -> list[tuple[str, str]]:
+# Files the solo install profile leaves out; kept in step with SOLO_SKIP_RE in install.sh (a self-test checks both).
+PROFILE_SKIP = {"solo": r"^(CONTRIBUTING\.md|CODE_OF_CONDUCT\.md|\.github/CODEOWNERS|\.github/ISSUE_TEMPLATE/.*|"
+                        r"\.aidlc/enterprise/.*|\.aidlc/tests/.*)$"}
+
+
+def install_profile() -> str:
+    """The profile this repo was installed with (solo, team or regulated); team when none was recorded."""
+    p = AIDLC / "kit" / "profile"
+    return (p.read_text().strip() if p.exists() else "") or "team"
+
+
+def kit_files(kit: Path, profile: str | None = None) -> list[tuple[str, str]]:
     """(path in the kit, path in the project) for every file install.sh would copy, with the same remapping."""
+    import re
+    skip = PROFILE_SKIP.get(profile or install_profile())
     out = []
     for f in sorted(kit.rglob("*")):
         if not f.is_file() or {".git", ".aidlc.local", "__pycache__"} & set(f.relative_to(kit).parts):
             continue
         rel = f.relative_to(kit).as_posix()
-        if rel in SKIP:
+        if rel in SKIP or (skip and re.match(skip, rel)):
             continue
         dst = {"FEATURES.md": ".aidlc/kit/FEATURES.md", "CHANGELOG.md": ".aidlc/kit/CHANGELOG.md"}.get(rel, rel)
         out.append((rel, dst))                       # the project CHANGELOG template keeps its own path: never overwrite CHANGELOG.md

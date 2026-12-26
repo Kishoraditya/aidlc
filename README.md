@@ -8,7 +8,7 @@ who review them. It drives the agent you already use (Claude Code, Codex, Gemini
 others, or any MCP client) through one lifecycle: plan → Gate 1 → build inside a boundary → verify → evaluate → one
 human review → merge. Stdlib-only Python, offline, nothing to `pip install`, MIT-licensed.
 
-> **Status: v4.1.0, looking for testers.** All 221 self-tests pass on Linux; the CI matrix runs them on macOS and Windows (Python 3.9 and
+> **Status: v4.1.0, looking for testers.** All 226 self-tests pass on Linux; the CI matrix runs them on macOS and Windows (Python 3.9 and
 > 3.13). Not yet verified: live model-provider calls and live builds through agent adapters. See
 > [what is tested](#what-is-tested-and-what-is-not) and [help us test](docs/contributing/testing-tasks.md).
 
@@ -94,6 +94,10 @@ Windows (PowerShell, needs Git for Windows): `irm https://raw.githubusercontent.
 The installer verifies every file against `KIT_MANIFEST.json`, never overwrites a file of yours (it writes
 `*.aidlc-new` next to it) and refuses downgrades. Read the script before piping it into a shell.
 
+Working alone or trying it out? `… | bash -s -- --profile solo` leaves out the team-only files (CODEOWNERS,
+community files, enterprise templates, the kit's own tests). `--profile regulated` takes Gate 2 approvals only from PR
+reviews. Already have an AGENTS.md, CI or CODEOWNERS? See [adding aidlc to an existing repository](docs/guides/existing-repo.md).
+
 Full guide: [docs/getting-started.md](docs/getting-started.md).
 
 ## One governed change, in five commands
@@ -170,7 +174,7 @@ which ones are built but not yet tested.
 
 | | State on 22 Dec 2026 |
 |---|---|
-| Self-tests | 221 pass on Linux; CI runs them on macOS and Windows, Python 3.9 and 3.13 (1 skipped outside this repository) (`./aidlc self-test`, about 10 minutes; the kit itself needs no pip install, but the bundled sample project's tests use pytest, so install pytest to run the self-test) |
+| Self-tests | 226 pass on Linux; CI runs them on macOS and Windows, Python 3.9 and 3.13 (1 skipped outside this repository) (`./aidlc self-test`, about 10 minutes; the kit itself needs no pip install, but the bundled sample project's tests use pytest, so install pytest to run the self-test) |
 | Guided first run | `./aidlc try` passes all 7 steps, in this repository and in an installed copy |
 | Agent adapter flags | checked against `--help` of Claude Code 2.1.353, Codex CLI 0.179.0, Gemini CLI 0.74.1, OpenCode 1.19.6, Amp and mini-SWE-agent 3.1.0 (no model call) |
 | Live builds through adapters | **not run**: needs your account and key |

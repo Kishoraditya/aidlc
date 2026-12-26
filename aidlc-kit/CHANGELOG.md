@@ -27,6 +27,12 @@ First public release.
 - `aidlc export TASK [--out DIR | --stdout]`: one task's card, contract, criteria, context package and the files it
   may change, to work on in another folder or tool, with RETURN.md on bringing the change back. Hold-out tests,
   secret files and the ledger stay out. Test F9.
+- Install profiles: `install.sh --profile solo|team|regulated` (and `get.sh --profile`). Solo leaves out team-only
+  files (about 40); regulated sets `approval.source: pr`. The profile is kept on reinstall and upgrade. Test F10.
+- `aidlc inception start --file PRD.md` fills IDEA.md from an existing PRD's own sections; what it does not cover
+  stays a question, and the PRD is kept as `inception/source-prd.md`. Test F11.
+- Docs: adding aidlc to an existing repository (merging `.aidlc-new` files), and a design note on keeping task state
+  out of product commits and a global install (proposal, not built). AGENTS.md §2 is now ten commands and a pointer.
 
 ### Security (approvals stay with you)
 - Approvals, overrides, grants and budget extensions are refused when an agent harness's own marker is set
