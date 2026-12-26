@@ -39,32 +39,18 @@
 ## 2. Commands (project gates live in `.aidlc/config.json → gates`; set by `./aidlc init`)
 
 ```bash
-./aidlc build-and-test next            # THE command: the governed 15-step pipeline (run again after implementing)
-./aidlc status | explain TASK | doctor # where are we / why / is the environment ready
-./aidlc inception [check STAGE]  # new product: idea → plan (you draft; humans approve gates)
-./aidlc board | health                # Kanban board · project health at a glance
-./aidlc waves ; ./aidlc fast          # what can run side by side · build a wave of small tasks as ONE batch (one verify, PR, approval)
-./aidlc fast plan "<request>" | fast go   # v4 fast add-on (after a human ran `fast on`): plan an epic in one go, build wave after wave
-./aidlc card TASK · plan lint · retrieval task TASK · evaluate TASK · harness run TASK · outcomes   # v4 (process/42)
-./aidlc mcp serve                     # the same task state as MCP tools for any client (`mcp config claude|codex|cursor|gemini`)
-./aidlc report                        # STATUS.md: MVP scope, plan, blockers, approvals (for humans)
-./aidlc plan "<request>" ; ./aidlc task new --title "…" --touches "src/x/**" ; ./aidlc plan --validate
-./aidlc context TASK | compact TASK    # context package / log compaction
-./aidlc verify TASK [--worktree]       # independent verification (implemented → verified)
-./aidlc review TASK                    # deterministic review package
-./aidlc handoff TASK | resume          # portable handoff / continue interrupted work
-./aidlc research new "<q>" | blocker TASK --log F | knowledge add "<fact>" --source S
-./aidlc arch check|impact P | analyze | visualize | audit | scan secrets --changed
-./aidlc                                # (no args) the single next best action · ./aidlc next = build-and-test next
-./aidlc readiness | garden | retro     # repo agent-readiness · entropy/doc gardening · data-driven retro
-./aidlc learn add "<lesson>" --section pitfalls   # evolving playbook (fed into context packages)
-./aidlc env diagnose|bootstrap|health|verify  # make the repo runnable · sandbox status|test · exec-contract TASK · budget show TASK
-./aidlc intel build | impact TASK | contracts check | instructions --check | drift scan   # repository intelligence
-./aidlc ci inspect|diagnose · intake github#12 · pr open TASK · data verify · deploy plan vX · ops triage
-./aidlc usage TASK --tokens N --cost USD · caps request TASK <cap> --reason "…" · cancel TASK · recover
-./aidlc quality tests · mutate · deps check · lint · policy test · size · dor TASK · lead · symbols impact · workspace affected
-# human-only (refused in agent sessions): approve · inception approve|confirm|gate · autonomy preset|set|task · fast on|off · adr accept|reject|link · gate-override · unpause · lock · restore · task reject/unblock ·
-#   grant · budget extend · calibrate --apply · session issue · extensions pin · trust --apply · eject · upgrade
+./aidlc                               # where the repo stands and the one next action
+./aidlc build-and-test next           # THE command: select, isolate, build, verify, evaluate (run again after implementing)
+./aidlc card TASK                     # the one page you build from: goal, scope, steps, done-when, files you may touch
+./aidlc status | explain TASK | doctor
+./aidlc plan "<request>" ; ./aidlc plan --validate      # request → task contracts (Gate 1 is a human's)
+./aidlc verify TASK ; ./aidlc review TASK               # independent verification · deterministic review package
+./aidlc handoff TASK | resume         # portable handoff / continue interrupted work
+./aidlc export TASK                   # the task's context as a folder, for an agent working outside this repo
+./aidlc mcp serve                     # the same task state as MCP tools (no approve tool)
+./aidlc commands --all                # everything else (inception, fast, research, quality, ops…), grouped by role
+# human-only (refused in agent sessions): approve · inception approve|confirm|gate · autonomy · fast on|off · adr accept|reject ·
+#   gate-override · unpause · lock · restore · task reject/unblock · grant · budget extend · trust --apply · eject · upgrade
 ```
 
 ## 3. When the human says…

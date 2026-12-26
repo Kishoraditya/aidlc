@@ -26,6 +26,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from pathlib import Path
 
 from core import STATE, event, new_task, now, redact, say
 from clickdummy import build_clickdummy, feedback_add, feedback_import, feedback_summary, load_feedback, parse_screens  # noqa: F401
@@ -220,17 +221,72 @@ def gate(by: str, yes: bool = False) -> int:
     return 0
 
 
-def start(ptype: str) -> None:
+# Which PRD headings feed which IDEA.md section (matched as lower-case substrings of the heading).
+PRD_MAP = [("Why now", ("why now", "timing", "opportunity")),
+           ("Problem", ("problem", "pain", "background", "context", "motivation")),
+           ("Target users", ("user", "persona", "audience", "customer", "stakeholder")),
+           ("Success metric", ("metric", "success", "kpi", "okr", "measure")),
+           ("Current beliefs", ("assumption", "belief", "hypothes", "risk", "open question")),
+           ("Rough scope", ("scope", "requirement", "feature", "goal", "deliverable", "mvp"))]
+
+
+def import_prd(text: str, idea: str) -> tuple[str, list[str]]:
+    """Fill IDEA.md's <fill: …> sections from an existing PRD's sections. Returns the new IDEA text and the sections
+    filled. Nothing is invented: a section with no matching PRD heading stays <fill: …> and becomes a question."""
+    parts, head, buf = {}, None, []
+    for ln in text.splitlines():
+        m = re.match(r"^#{1,4}\s+(.+?)\s*#*\s*$", ln)
+        if m:
+            if head is not None:
+                parts.setdefault(head, []).append("\n".join(buf).strip())
+            head, buf = m.group(1).strip().lower(), []
+        elif head is not None:
+            buf.append(ln)
+    if head is not None:
+        parts.setdefault(head, []).append("\n".join(buf).strip())
+    taken, filled = set(), []
+    for section, keys in PRD_MAP:
+        body = []
+        for h, chunks in parts.items():
+            if h not in taken and any(k in h for k in keys):
+                taken.add(h)
+                body += [c for c in chunks if c]
+        if not body:
+            continue
+        lines = "\n\n".join(body).splitlines()
+        snippet = "\n".join(lines[:15]) + ("\n…(more in inception/source-prd.md)" if len(lines) > 15 else "")
+        new, n = re.subn(rf"(## {re.escape(section)}\n)<fill:[^>]*>", lambda m, t=snippet: m.group(1) + t, idea, count=1)
+        if n:
+            idea, _ = new, filled.append(section)
+    return idea, filled
+
+
+def start(ptype: str, prd: str | None = None) -> None:
     if ptype not in TYPES:
         raise SystemExit(f"❌ type must be one of {', '.join(TYPES)}")
+    idea = ROOT / "IDEA.md"
+    if prd:
+        src = Path(prd)
+        if not src.is_file():
+            raise SystemExit(f"❌ no such file: {prd}")
+        if idea.exists():
+            raise SystemExit("❌ IDEA.md already exists: merge the PRD into it by hand, or move IDEA.md away first")
     st = load_state()
     st["type"] = ptype
     INC.mkdir(exist_ok=True)
     save_state(st)
     made = scaffold("intake", ptype)
-    idea = ROOT / "IDEA.md"
     if made:
         idea.write_text(idea.read_text().replace("<fill: saas | consumer | internal>", ptype))
+    if prd and made:
+        text = Path(prd).read_text(encoding="utf-8", errors="replace")
+        (INC / "source-prd.md").write_text(text, encoding="utf-8")
+        new, filled = import_prd(text, idea.read_text())
+        idea.write_text(new.replace("# Idea\n", f"# Idea\n\n<!-- Imported from {Path(prd).name} (copy in inception/source-prd.md). "
+                                    "Check every section: the import copies text, it does not judge it. -->\n", 1))
+        left = 6 - len(filled)
+        say(f"📥 imported {Path(prd).name}: filled {', '.join(filled) or 'nothing'}"
+            + (f"; {left} section(s) still <fill: …> and become questions" if left else ""))
     say(f"✅ inception started ({ptype}). {'Created IDEA.md. ' if made else ''}Fill it in, then run ./aidlc inception")
 
 
@@ -250,7 +306,7 @@ def run(action: str | None, args) -> int:
         show(res)
         return 0 if not current(res) else 2
     if action == "start":
-        start(args.type or "saas")
+        start(args.type or "saas", getattr(args, "file", None))
         return 0
     if action == "status":
         res = evaluate()

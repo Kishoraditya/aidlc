@@ -18,6 +18,7 @@ Pick the page for what you want to do. Every page opens with the point, then the
 
 | Page | For |
 |---|---|
+| [Adding aidlc to an existing repository](guides/existing-repo.md) | install profiles, merging `.aidlc-new` files, the first task on existing code |
 | [Fast lane and batches](guides/fast-lane.md) | fewer reviews for small work, batch bisection |
 | [Agents, MCP and model providers](guides/agents-mcp-providers.md) | driving Claude Code, Codex, Gemini CLI and others; MCP; provider roles |
 | [Evaluation and hold-out tests](guides/evaluation-and-holdout.md) | what the evaluator checks, reviewer models, hidden tests |
@@ -32,6 +33,7 @@ Pick the page for what you want to do. Every page opens with the point, then the
 | [Architecture](architecture.md) | the layers, the modules, the state model and the trust model, with diagrams |
 | [The context layer](context-layer.md) | retrieval, task boundaries, the task card, expansions, shell reads |
 | [Design decisions](design/DECISIONS.md) and [adoption notes](design/ADOPTION.md) | why it is built this way, and what it took from 60 other approaches |
+| [State and global install (proposal)](design/state-and-global-install.md) | why task state is committed today, and the options for moving it |
 | [Process documents](../aidlc-kit/.aidlc/process/) | the 43 reference documents the kit installs (`00-start-here.md` first) |
 
 ## Take part

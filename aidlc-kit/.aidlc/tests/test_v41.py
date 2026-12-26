@@ -25,6 +25,9 @@
   B24  a build the evaluator blocks exits non-zero, so CI and scripts do not pass it quietly (checked in try step 4)
   B25  the PII scan does not read aidlc's own run ids (RUN-20261226-140501) as card numbers (1 in 10 failed the audit)
   F9   aidlc export: a task's whole context as files outside the repository, without hold-out tests, secrets or records
+  F10  install profiles: solo leaves out team-only files and still passes try; regulated takes Gate 2 from PRs; the
+       profile survives a reinstall; install.sh and the upgrader skip the same files
+  F11  inception start --file PRD.md fills IDEA.md from the PRD's own sections and invents nothing
 """
 from __future__ import annotations
 
@@ -430,6 +433,82 @@ class TestOneLineInstaller(unittest.TestCase):
         self.assertTrue((repo / "aidlc").exists() and (repo / ".aidlc/VERSION").exists())
         self.assertTrue((repo / "README.md").read_text().startswith("# mine"), "an existing file is never replaced")
         r = sh(f"bash {get} --dir {tmp / 'nope'}", tmp, env={"AIDLC_TARBALL": tar.as_posix()}, check=False)
+        self.assertNotEqual(r.returncode, 0)
+
+
+class TestInstallProfiles(unittest.TestCase):
+    def _install(self, profile: str | None) -> Path:
+        from test_framework import KIT
+        if not (KIT / "install.sh").exists():
+            self.skipTest("install profiles are tested from the kit source")
+        d = Path(tempfile.mkdtemp(prefix=f"aidlc-prof-{profile or 'default'}-"))
+        sh("git init -q", d)
+        sh(f"bash {(KIT / 'install.sh').as_posix()} {'--profile ' + profile if profile else ''} .", d)
+        return d
+
+    def test_f10_solo_profile_is_smaller_and_still_works(self):
+        d = self._install("solo")
+        self.assertEqual((d / ".aidlc/kit/profile").read_text().strip(), "solo")
+        for p in ("CONTRIBUTING.md", "CODE_OF_CONDUCT.md", ".github/CODEOWNERS", ".aidlc/enterprise", ".aidlc/tests"):
+            self.assertFalse((d / p).exists(), f"solo leaves out {p}")
+        for p in ("aidlc", "AGENTS.md", ".aidlc/cli/aidlc.py", ".aidlc/policy/guard.py", ".claude/settings.json"):
+            self.assertTrue((d / p).exists(), f"solo keeps {p}")
+        r = sh("./aidlc self-test", d, check=False)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("--profile team", r.stdout)
+        sh("git add -A && git -c user.email=t@t -c user.name=t commit -qm init", d)
+        r = sh("./aidlc try", d, check=False)
+        self.assertEqual(r.returncode, 0, r.stdout[-1500:])
+        self.assertIn("7/7", r.stdout)
+        sh(f"bash .aidlc/kit/src/install.sh . ", d, check=False)          # a reinstall with no flag keeps the profile
+        self.assertEqual((d / ".aidlc/kit/profile").read_text().strip(), "solo")
+
+    def test_f10_regulated_profile_takes_gate2_from_prs(self):
+        d = self._install("regulated")
+        self.assertTrue((d / "CONTRIBUTING.md").exists())
+        self.assertEqual(json.loads((d / ".aidlc/config.json").read_text())["approval"]["source"], "pr")
+        sh("./aidlc init", d)                                           # init keeps the setting while adding gates
+        cfg = json.loads((d / ".aidlc/config.json").read_text())
+        self.assertEqual(cfg["approval"]["source"], "pr")
+        self.assertTrue(cfg.get("gates"))
+
+    def test_f10_default_is_team_and_bad_profile_refused(self):
+        d = self._install(None)
+        self.assertEqual((d / ".aidlc/kit/profile").read_text().strip(), "team")
+        self.assertTrue((d / ".aidlc/tests").is_dir())
+        from test_framework import KIT
+        r = sh(f"bash {(KIT / 'install.sh').as_posix()} --profile tiny .", d, check=False)
+        self.assertNotEqual(r.returncode, 0)
+
+    def test_f10_installer_and_upgrader_skip_the_same_files(self):
+        import re
+        from test_framework import KIT
+        if not (KIT / "install.sh").exists():
+            self.skipTest("needs the kit source")
+        m = re.search(r"SOLO_SKIP_RE='([^']+)'", (KIT / "install.sh").read_text())
+        sys.path.insert(0, str(KIT / ".aidlc" / "cli"))
+        import lifecycle
+        self.assertEqual(m.group(1), lifecycle.PROFILE_SKIP["solo"])
+        solo = {s for s, _ in lifecycle.kit_files(KIT, "solo")}
+        team = {s for s, _ in lifecycle.kit_files(KIT, "team")}
+        self.assertTrue(solo < team)
+        self.assertNotIn("CONTRIBUTING.md", solo)
+
+
+class TestPrdImport(unittest.TestCase):
+    def test_f11_inception_start_from_a_prd(self):
+        d = make_repo()
+        prd = d / "docs-prd.md"
+        prd.write_text("# Recipe app\n## Background\nCooks lose recipes in chats.\n## Target users\nFamilies.\n"
+                       "## Goals\n- save from a link\n## Success metrics\n100 weekly families by March.\n")
+        r = sh(f"./aidlc inception start --type consumer --file {prd.name}", d)
+        self.assertIn("imported", r.stdout)
+        idea = (d / "IDEA.md").read_text()
+        self.assertIn("Cooks lose recipes in chats.", idea)
+        self.assertIn("100 weekly families by March.", idea)
+        self.assertIn("## Why now\n<fill:", idea, "a section the PRD does not cover stays a question")
+        self.assertTrue((d / "inception/source-prd.md").exists())
+        r = sh(f"./aidlc inception start --file {prd.name}", d, check=False)    # never overwrites IDEA.md
         self.assertNotEqual(r.returncode, 0)
 
 
