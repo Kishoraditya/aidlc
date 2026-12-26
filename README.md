@@ -8,7 +8,7 @@ who review them. It drives the agent you already use (Claude Code, Codex, Gemini
 others, or any MCP client) through one lifecycle: plan → Gate 1 → build inside a boundary → verify → evaluate → one
 human review → merge. Stdlib-only Python, offline, nothing to `pip install`, MIT-licensed.
 
-> **Status: v4.1.0, looking for testers.** All 218 self-tests pass on Linux, macOS and Windows (Python 3.9 and
+> **Status: v4.1.0, looking for testers.** All 221 self-tests pass on Linux; the CI matrix runs them on macOS and Windows (Python 3.9 and
 > 3.13). Not yet verified: live model-provider calls and live builds through agent adapters. See
 > [what is tested](#what-is-tested-and-what-is-not) and [help us test](docs/contributing/testing-tasks.md).
 
@@ -170,7 +170,7 @@ which ones are built but not yet tested.
 
 | | State on 22 Dec 2026 |
 |---|---|
-| Self-tests | 218 pass on Linux, macOS and Windows, Python 3.9 and 3.13 (1 skipped outside this repository) (`./aidlc self-test`, about 10 minutes; the kit itself needs no pip install, but the bundled sample project's tests use pytest, so install pytest to run the self-test) |
+| Self-tests | 221 pass on Linux; CI runs them on macOS and Windows, Python 3.9 and 3.13 (1 skipped outside this repository) (`./aidlc self-test`, about 10 minutes; the kit itself needs no pip install, but the bundled sample project's tests use pytest, so install pytest to run the self-test) |
 | Guided first run | `./aidlc try` passes all 7 steps, in this repository and in an installed copy |
 | Agent adapter flags | checked against `--help` of Claude Code 2.1.353, Codex CLI 0.179.0, Gemini CLI 0.74.1, OpenCode 1.19.6, Amp and mini-SWE-agent 3.1.0 (no model call) |
 | Live builds through adapters | **not run**: needs your account and key |
